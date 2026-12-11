@@ -8,6 +8,9 @@ The project investigates whether changes to visible text, captions, audio, video
 A proposed hidden textual marker or “chip” that directly instructs Instagram's algorithm is **unverified**. This repository distinguishes documented platform behavior from hypotheses and experimental observations.
 
 ## Start here
+- [REELMIND Master Skill](.claude/skills/reelmind-master/SKILL.md) — unified research and engineering entry point.
+- [System architecture and evidence gates](.claude/skills/reelmind-master/references/system-architecture-and-gates.md).
+- [Trusted Skills, tools, and models registry](.claude/skills/reelmind-master/references/trusted-skills-tools-and-models.md).
 - [Core Claude Skill](.claude/skills/reelmind-core/SKILL.md)
 - [Roadmap](ROADMAP.md)
 - [Research standards](documentation/RESEARCH_STANDARDS.md)
