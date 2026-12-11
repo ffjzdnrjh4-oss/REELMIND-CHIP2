@@ -78,3 +78,28 @@ The uploaded file `250712571v2-1_261210_170332.pdf` is byte-identical to `250712
 | Transformers | https://github.com/huggingface/transformers | Load research models for embeddings/classification | Apache-2.0 library; each model's weights/license must be reviewed separately |
 
 Tool inclusion in this register is a candidate shortlist, not an instruction to install everything. Audit maintenance, release, dependency security, model weights, license, hardware, and reproducibility before adoption.
+
+
+## Skills, engineering systems, and research infrastructure — audited 2026-12-11
+
+| ID | Resource | Publisher / maintainer | URL | Scope checked | License / adoption caveat |
+|---|---|---|---|---|---|
+| TOOL-001 | Agent Skills specification | Agent Skills project; originally developed by Anthropic | https://github.com/agentskills/agentskills | Portable Skill directory structure, progressive disclosure, references and scripts | Repository reports Apache-2.0 for code and CC-BY-4.0 for documentation; retain attribution and check individual assets |
+| SKILL-001 | Public Agent Skills repository | Anthropic | https://github.com/anthropics/skills | Official examples and Skill Creator workflow for drafting, evaluating and iterating Skills | Used as an official reference; individual Skill/package notices must be checked before copying or redistributing content |
+| SKILL-002 | Superpowers | Jesse Vincent / contributors | https://github.com/obra/superpowers | Composable coding-agent workflows; planning, test-driven development, systematic debugging | MIT license verified; REELMIND uses an attributed, independently written adaptation rather than wholesale vendoring |
+| TOOL-002 | TorchRec | Meta / PyTorch | https://github.com/meta-pytorch/torchrec | PyTorch recommendation-system primitives and large embedding/sharding infrastructure | BSD-3-Clause verified on repository; candidate, not installed |
+| TOOL-003 | Transformers4Rec | NVIDIA Merlin | https://github.com/NVIDIA-Merlin/Transformers4Rec | Sequential and session-based recommendation with PyTorch | Repository displays Apache-2.0; candidate, not installed |
+| TOOL-004 | DoWhy | PyWhy community | https://github.com/py-why/dowhy | Causal inference with explicit assumptions, causal graphs and refutation methods | MIT verified; a library cannot make an unidentified observational question causal |
+| TOOL-005 | MLflow | MLflow community | https://github.com/mlflow/mlflow | Experiment tracking, model evaluation, registry and observability | Apache-2.0 displayed on repository; optional when project experiment volume justifies it |
+| TOOL-006 | DVC | Iterative / Treeverse | https://github.com/treeverse/dvc | Data and artifact versioning; reproducible ML pipelines | Apache-2.0 displayed on repository; optional when dataset lineage requires it |
+| TOOL-007 | MMAction2 | OpenMMLab | https://github.com/open-mmlab/mmaction2 | Video action understanding research toolbox | Apache-2.0 verified; heavyweight dependency stack, optional |
+| TOOL-008 | PaddleOCR | PaddlePaddle | https://github.com/PaddlePaddle/PaddleOCR | OCR and image/PDF text extraction | Apache-2.0 verified for repository; verify model weights and assets independently |
+| TOOL-009 | Whisper | OpenAI | https://github.com/openai/whisper | Speech recognition and timestamped transcription | MIT code license verified; validate model/runtime and data constraints separately |
+| TOOL-010 | FFmpeg | FFmpeg project | https://ffmpeg.org/ ; https://github.com/FFmpeg/FFmpeg | Audio/video decode, encode, remux and stream inspection | Build configuration can affect LGPL/GPL obligations; inspect the exact binary/build |
+| TOOL-011 | FAISS | Meta / contributors | https://github.com/facebookresearch/faiss | Dense-vector similarity search and approximate nearest-neighbour retrieval | Candidate only; verify current license, release, build and target hardware before adoption |
+
+Registry notes:
+- Repository popularity/stars are discovery signals, not proof of quality or scientific validity.
+- "Reviewed" does not mean installed, security-certified, benchmarked on REELMIND data, or approved for production.
+- Model-weight, dataset, tokenizer, font, and bundled-asset terms may differ from the software repository license.
+- Re-check release activity, advisories, compatibility, and licenses before pinning any dependency.
