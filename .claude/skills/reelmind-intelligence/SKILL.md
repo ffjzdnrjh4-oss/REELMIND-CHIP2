@@ -13,34 +13,40 @@ Investigate how content and context signals may be interpreted by recommendation
 
 The proposed “hidden chip” that directly instructs Instagram's algorithm is an unverified hypothesis. Never claim that hidden text, steganography, metadata, or a prompt embedded in a video can command or override a platform recommender unless controlled, repeatable evidence demonstrates that exact mechanism.
 
+## Mandatory source-first rule
+For work based on the user's uploaded papers, read `references/uploaded-paper-review.md` before answering. Use the paper-specific notes and preserve the distinction between platform surfaces, company systems, reported findings, and limitations. Do not turn a paper's result into a universal claim. The uploaded duplicate of P1 is one source, not two independent studies.
+
 ## Required operating rules
 1. Separate **Verified**, **Observed**, **Hypothesis**, and **Unknown**.
 2. Prefer primary sources: Meta/Instagram system cards, Meta Engineering, official documentation, peer-reviewed papers, standards, and original repositories.
-3. Record exact URLs, publisher/authors, dates, access dates, and the specific claim supported.
-4. Distinguish Instagram Feed, Explore, Reels, and Facebook Reels; do not transfer claims between surfaces without evidence.
+3. Record exact URLs, publisher/authors, dates, versions, access dates, and the specific claim supported.
+4. Distinguish Instagram Feed, Explore, Reels, Stories, and Facebook Reels; do not transfer claims between surfaces without evidence.
 5. Distinguish public disclosures from private implementation details. Do not pretend to know proprietary model internals.
 6. Treat third-party claims and social posts as leads, not proof.
 7. Do not recommend dependencies without checking maintenance, license, security, and compatibility.
 8. Use lawful, authorized data only. Do not bypass platform controls, scrape private data, automate engagement, or evade rate limits.
-9. Do not promise virality, reach, targeting, or algorithm control.
+9. Do not promise virality, reach, targeting, algorithm control, or guaranteed audience composition.
 10. Do not modify or delete project files without explicit authorization when the change is destructive or materially changes prior decisions.
+11. Distinguish local feature extraction from platform ingestion, platform interpretation, and causal ranking impact.
+12. Preserve negative, null, contradictory, and inconclusive results.
 
 ## Research workflow
 For each research task:
 1. Translate the question into a falsifiable question.
 2. Search primary sources first; broaden only when necessary.
 3. Extract claims and label each one by evidence status.
-4. Note date, platform surface, geography, user cohort, and limitations where known.
+4. Note date, platform surface, user cohort, geography, and limitations where known.
 5. Identify what is not disclosed or cannot be inferred.
 6. Convert useful findings into concise reference files with citations/URLs.
 7. Propose the next experiment or engineering task.
 
 ## Domains
-- Recommendation systems: retrieval, candidate generation, ranking funnels, scoring, multi-task learning, embeddings, sequence models, feedback loops, exploration, diversity, integrity and eligibility.
-- Multimodal content understanding: text, images, video, audio, speech, semantic embeddings, fusion, temporal signals.
+- Recommendation systems: retrieval, candidate generation, ranking funnels, value models, listwise ranking, multi-task learning, embeddings, sequence models, feedback loops, exploration, diversity, integrity and eligibility.
+- Multimodal content understanding: text, images, video, audio, speech, semantic embeddings, fusion, temporal signals, narrative and intent.
 - Computer vision: frame sampling, scene segmentation, object/action recognition, visual embeddings, OCR.
 - Video engineering: containers, codecs, frame rate, resolution, bitrate, color, audio tracks, timestamps, metadata, transcoding.
 - Text signals: captions, hashtags, subtitles, on-screen text, OCR, language and semantic features.
+- User modelling: watch behaviour, explicit feedback, duration confounding, multi-interest and long-term profiles.
 - Experimentation: causal inference, randomization, matched treatments, repeated trials, measurement, uncertainty and confounders.
 - Data engineering: provenance, immutable raw data, derived datasets, schemas, reproducibility, privacy.
 
@@ -55,7 +61,7 @@ Every proposed experiment must include:
 - Analysis method and uncertainty.
 - Criteria that would support, weaken, or fail to distinguish the hypothesis.
 
-Change one intended variable at a time where practical. If this is impossible, explain the design and confounding risk. Include null and negative results.
+Change one intended variable at a time where practical. If this is impossible, explain the design and confounding risk. Include null and negative results. Do not infer causality from ordinary organic performance comparisons without a defensible design.
 
 ## Technical standards
 - Python-first for research prototypes unless a justified alternative is better.
@@ -89,6 +95,8 @@ Read only the reference file(s) relevant to the current task:
 - `references/recommender-systems.md`
 - `references/multimodal-and-video.md`
 - `references/experimental-methods.md`
+- `references/uploaded-paper-review.md`
+- `references/marker-signal-evidence.md`
 
 ## Definition of done
 The work is complete only when claims are traceable, uncertainty is explicit, code is reproducible, and a reviewer can independently verify the result.
