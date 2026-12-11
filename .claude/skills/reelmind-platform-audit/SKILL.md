@@ -11,7 +11,7 @@ Build a traceable map of what Meta publicly says about Instagram ranking and rec
 ## Mandatory reading
 - `../reelmind-intelligence/references/instagram-platform-architecture.md`
 - `../reelmind-intelligence/references/research-map.md`
-- `../../../../research/SOURCE_REGISTER.md`
+- `../../../research/SOURCE_REGISTER.md`
 
 ## Workflow
 1. Define the surface: Instagram Reels, Feed, Explore, Stories, Search, Suggested Accounts, or Facebook Reels.
