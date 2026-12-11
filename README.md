@@ -1,1 +1,27 @@
-# REELMIND-CHIP2
+# REELMIND CHIP
+
+An evidence-led research and engineering project studying how observable properties of short-form video may relate to content classification and recommendation on Instagram Reels.
+
+## Research premise
+The project investigates whether changes to visible text, captions, audio, video frames, and file-level metadata correlate with differences in distribution and audience composition.
+
+A proposed hidden textual marker or “chip” that directly instructs Instagram's algorithm is **unverified**. This repository distinguishes documented platform behavior from hypotheses and experimental observations.
+
+## Start here
+- [Core Claude Skill](.claude/skills/reelmind-core/SKILL.md)
+- [Roadmap](ROADMAP.md)
+- [Research standards](documentation/RESEARCH_STANDARDS.md)
+- [Experiment template](experiments/EXPERIMENT_TEMPLATE.md)
+- [Source register](research/SOURCE_REGISTER.md)
+- [Security policy](SECURITY.md)
+
+## Principles
+1. Measure before claiming.
+2. Change one variable at a time where feasible.
+3. Preserve raw observations and document transformations.
+4. Use reputable, maintained dependencies.
+5. Respect platform rules, privacy, and data access limits.
+6. Never promise reach, virality, or algorithmic control.
+
+## Initial status
+This repository is a research scaffold. No mechanism for directly controlling Instagram's recommendation system has been demonstrated by this project.
