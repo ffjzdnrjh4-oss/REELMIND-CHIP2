@@ -1,15 +1,18 @@
 # REELMIND CHIP Roadmap
 
 ## Phase 0 — Foundations
+- [x] Establish the REELMIND Master Skill and specialist project agents.
+- [x] Add mathematical, recommender, multimodal-marker, causal-experiment, orchestration, and engineering-quality playbooks.
+- [x] Audit initial upstream Skills, open-source tools, licenses, and adoption criteria.
 - [x] Create project repository and evidence-led core skill.
-- [ ] Establish source register and research standards.
+- [x] Establish source register and research standards.
 - [ ] Define a reproducible local development environment.
 - [ ] Create an experiment log and data dictionary.
 
 ## Phase 1 — Platform and recommender research
-- [ ] Collect official Instagram/Meta explanations of ranking and recommendation.
-- [ ] Review recommender-system fundamentals and multimodal content understanding.
-- [ ] Separate documented platform signals from assumptions about hidden internals.
+- [x] Collect official Instagram/Meta explanations of ranking and recommendation.
+- [x] Review recommender-system fundamentals and multimodal content understanding.
+- [x] Separate documented platform signals from assumptions about hidden internals.
 
 ## Phase 2 — Media analysis toolkit
 - [ ] Build a metadata inspection pipeline.
