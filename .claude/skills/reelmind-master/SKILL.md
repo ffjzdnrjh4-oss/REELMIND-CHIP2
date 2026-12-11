@@ -48,7 +48,14 @@ Read only the references required by the task, but always read the applicable so
 | Marker encoding, watermark, hidden-payload hypothesis | `.claude/skills/reelmind-marker-lab/SKILL.md` + `reelmind-intelligence/references/marker-signal-evidence.md` |
 | Causal testing, statistics, metrics | `.claude/skills/reelmind-experiment-statistics/SKILL.md` + `references/causal-experiments-and-statistics.md` |
 | Agent delegation | `.claude/skills/reelmind-agent-coordination/SKILL.md` + `references/agent-orchestration.md` |
-| Code, testing, debugging, dependencies | `.claude/skills/reelmind-engineering-quality/SKILL.md` + `references/engineering-quality-and-security.md` |
+| Code, testing, debugging, dependencies | `.claude/skills/reelmind-engineering-quality/SKILL.md` + `references/engineering-quality-and-security.md` + relevant ECC skills listed in `references/ecc-engineering-pack.md` |
+| Python implementation / pytest | `.claude/skills/python-patterns/SKILL.md` + `.claude/skills/python-testing/SKILL.md` |
+| New features / bug fixes / refactors | `.claude/skills/tdd-workflow/SKILL.md` |
+| Git branches, commits, PRs | `.claude/skills/git-workflow/SKILL.md` |
+| Security review / API / credentials | `.claude/skills/security-review/SKILL.md` |
+| ML engineering / model lifecycle | `.claude/skills/mle-workflow/SKILL.md` + `.claude/skills/ml-adoption-playbook/SKILL.md` |
+| Final verification after implementation | `.claude/skills/verification-loop/SKILL.md` |
+| Agent-driven implementation / eval-first workflow | `.claude/skills/agentic-engineering/SKILL.md` |
 | Tool / model / external Skill choice | `references/trusted-skills-tools-and-models.md` |
 
 Do not load every reference by default. Use progressive disclosure: start with this routing table, then open the smallest relevant set of materials.
