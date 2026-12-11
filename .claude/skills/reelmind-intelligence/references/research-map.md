@@ -63,3 +63,17 @@ Start with the uploaded-paper review before designing new experiments. The revie
 - LIGE-GR (arXiv:2609.18148v2) was re-uploaded and remains UP-003; do not count twice.
 - Combined corpus: 12 unique works. Batch 2 adds retrieval-serving infrastructure (SilverTorch), behavior-depth sequence modelling (GAMER) and an integrated generative ranking/reasoning stack (TGR).
 
+
+
+## Official Instagram / Meta architecture corpus
+Read `references/instagram-platform-architecture.md` for claim-level synthesis of Meta disclosures. Key sources include the Meta system-card family (2023), unconnected recommendations explanation (2023), Instagram Explore architecture (2023), Instagram's 1000-model infrastructure article (2025), and adjacent Facebook Reels UTIS work (2026). Preserve surface distinctions: Explore-specific and Facebook Reels disclosures are not automatically Instagram Reels facts.
+
+## Multimodal signal measurement
+Read `references/multimodal-signal-taxonomy.md` for local measurement families: technical/container, visual, OCR, audio/ASR, subtitles, semantic, temporal/narrative, and publication context. Local extraction is not evidence of platform ingestion or ranking use.
+
+## Controlled research program
+Read `references/experiment-program.md` before testing any marker or content signal. It separates asset encoding, signal survival, detection, platform ingestion, model use, causal effect, and controllability. Null and negative results are required outputs.
+
+## New Claude Code skills
+- `.claude/skills/reelmind-platform-audit/SKILL.md` — official-source audit and evidence discipline.
+- `.claude/skills/reelmind-media-lab/SKILL.md` — reproducible local video analysis and tool review.
