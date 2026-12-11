@@ -48,3 +48,33 @@ The uploaded file `250712571v2-1_261210_170332.pdf` is byte-identical to `250712
 - 260918148v2_261210_171336.pdf is LIGE-GR (arXiv:2609.18148v2), already registered as UP-003 in batch 1. Count once.
 - Batch 2 adds three unique works. Combined corpus total: 12 unique works.
 
+
+
+## Official platform and engineering sources — researched 2026-12-11
+
+| ID | Title | Publisher | Date | URL | Claim scope | Evidence / limitation |
+|---|---|---|---|---|---|---|
+| META-001 | Introducing 22 system cards that explain how AI powers experiences on Facebook and Instagram | Meta AI | 2023-06-29 | https://ai.meta.com/blog/how-ai-powers-experiences-facebook-instagram-system-cards/ | Meta describes multiple separate/cooperating AI systems, multiple models, system-card surfaces, broad signal families | Verified disclosure; not a full technical spec and not all surfaces share one model |
+| META-002 | The AI behind unconnected content recommendations on Facebook and Instagram | Meta AI | 2023-06-29 | https://ai.meta.com/blog/ai-unconnected-content-recommendations-facebook-instagram/ | Multimodal content understanding, retrieval/ranking, feedback, cold start, discovery | Verified Meta description; exact Instagram Reels feature extraction/weights remain undisclosed |
+| META-003 | Scaling the Instagram Explore recommendations system | Meta Engineering | 2023-08-09 | https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/ | Explore retrieval, Two-Tower embeddings, ANN, multi-stage ranking, reranking | Instagram Explore-specific; do not assume exact same Reels pipeline |
+| META-004 | Journey to 1000 models: Scaling Instagram's recommendation system | Meta Engineering | 2025-05-21 | https://engineering.fb.com/2025/05/21/production-engineering/journey-to-1000-models-scaling-instagrams-recommendation-system/ | Instagram model fleet, per-surface ranking funnel, sourcing/ESR/LSR, model registry and reliability | Instagram engineering disclosure; not a creator-facing feature guide or complete ranking formula |
+| META-005 | How AI Influences What You See on Facebook and Instagram | Meta Newsroom | 2023-06-29 | https://about.fb.com/news/2023/06/how-ai-ranks-content-on-facebook-and-instagram/ | Public explanation of AI ranking, transparency and user controls | High-level policy/technical disclosure; not model internals |
+| META-006 | Instagram Feed Ranking System Card | Meta AI | Updated 2022-02-23 | https://ai.meta.com/tools/system-cards/instagram-feed-ranking/ | Feed candidate sourcing, predictions, scoring, integrity and diversity | Feed-only and dated; not a current complete Reels specification |
+| META-007 | Powered by AI: Instagram's Explore recommender system | Meta AI | 2019-11-25 | https://ai.meta.com/blog/powered-by-ai-instagrams-explore-recommender-system/ | Explore candidate generation, embeddings, ranking funnel, IGQL | Historical Explore architecture; do not treat as current Reels internals |
+| META-008 | Adapting the Facebook Reels RecSys AI Model Based on User Feedback | Meta Engineering | 2026-01-14 | https://engineering.fb.com/2026/01/14/ml-applications/adapting-the-facebook-reels-recsys-ai-model-based-on-user-feedback/ | Facebook Reels UTIS, direct interest feedback, audio/style/mood/motivation | Facebook Reels, not Instagram Reels; useful adjacent research only |
+| META-009 | How Instagram suggests new content | Meta Engineering | 2020-12-10 | https://engineering.fb.com/2020/12/10/web/how-instagram-suggests-new-content/ | Feature families historically used in Instagram recommendations | Historical disclosure; not a current exhaustive signal list |
+
+## Tool candidates — not yet installed or approved
+
+| Tool | Official source | Intended role | License / review note |
+|---|---|---|---|
+| FFmpeg / ffprobe | https://ffmpeg.org/ ; https://github.com/FFmpeg/FFmpeg | Decode, transcode, inspect streams and metadata | Check exact build configuration and FFmpeg license (build-dependent) |
+| OpenCV | https://github.com/opencv/opencv | Frame processing and computer vision | Apache-2.0; pin version and inspect optional modules |
+| PySceneDetect | https://github.com/Breakthrough/PySceneDetect | Scene boundary detection and frame extraction | BSD-3-Clause per project; pin stable release |
+| PaddleOCR | https://github.com/PaddlePaddle/PaddleOCR | On-screen text OCR | Apache-2.0 code; separately inspect model licenses |
+| Tesseract | https://github.com/tesseract-ocr/tesseract | OCR baseline | Apache-2.0; language packs and performance need validation |
+| Whisper | https://github.com/openai/whisper | ASR/transcription baseline | MIT code; model/data terms and compute requirements still review |
+| librosa | https://github.com/librosa/librosa | Audio feature analysis | ISC; pin dependencies |
+| Transformers | https://github.com/huggingface/transformers | Load research models for embeddings/classification | Apache-2.0 library; each model's weights/license must be reviewed separately |
+
+Tool inclusion in this register is a candidate shortlist, not an instruction to install everything. Audit maintenance, release, dependency security, model weights, license, hardware, and reproducibility before adoption.
