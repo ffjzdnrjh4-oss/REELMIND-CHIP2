@@ -34,3 +34,17 @@ The uploaded file `250712571v2-1_261210_170332.pdf` is byte-identical to `250712
 - What are the limitations, cohort, platform surface, and conflicts of interest?
 - Is the claim current and relevant to the platform version being studied?
 - Is this source a duplicate or a distinct independent study?
+
+
+## Uploaded source set — batch 2 reviewed 2026-12-11
+
+| ID | Title | Publisher / author | Version/date in supplied PDF | URL / identifier | Project relevance | Evidence status / caveat |
+|---|---|---|---|---|---|---|
+| UP-010 | SilverTorch: A Unified Model-based System to Democratize Large-Scale Recommendation on GPUs | Xue et al.; Meta Platforms | arXiv:2511.14881v5, 2026-05-08; SIGIR '26; DOI 10.1145/3805712.3809755 | https://arxiv.org/abs/2511.14881 | ANN retrieval, GPU feature filtering and retrieval serving | Infrastructure paper; not Instagram content understanding or creator-side marker control |
+| UP-011 | Understanding the Core: Generative Temporal-Hierarchical Behavior Modeling for Recommendation (GAMER) | Wang et al.; Tsinghua University / Kuaishou Technology | arXiv:2511.03155v3, 2026-12-07 | https://arxiv.org/abs/2511.03155 ; https://github.com/wzf2000/GAMER | Temporal user histories, engagement-depth hierarchy, core-behavior retrieval and response prediction | Short-video advertising benchmark and advertising A/B; not organic Instagram Reels |
+| UP-012 | TGR: Advancing Industrial Recommendation from Generative-Paradigm Ranking toward Unified Generation and Reasoning | TGR Team; Tencent PCG | arXiv:2609.00986v1, 2026-09-01 | https://arxiv.org/abs/2609.00986 | Integrated generative ranking, item/slate generation and latent reasoning representations | Tencent technical report; not Instagram implementation or creator-side hidden-marker evidence |
+
+### Batch 2 duplicate handling
+- 260918148v2_261210_171336.pdf is LIGE-GR (arXiv:2609.18148v2), already registered as UP-003 in batch 1. Count once.
+- Batch 2 adds three unique works. Combined corpus total: 12 unique works.
+
