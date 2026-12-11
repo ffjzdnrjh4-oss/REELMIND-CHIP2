@@ -45,3 +45,13 @@ Use matched baseline/treatment designs, repeated trials, predefined metrics, and
 - Media inspection toolkit.
 - Experiment protocols and raw-data schemas.
 - Analysis reports including null findings.
+
+
+## Uploaded-paper knowledge base
+
+The first user-provided research batch has been reviewed and indexed:
+- `references/uploaded-paper-review.md` — paper-by-paper synthesis of nine unique studies, cross-paper model, signal taxonomy, limitations, and implementation priorities.
+- `references/marker-signal-evidence.md` — evidence ladder and falsification requirements for visible, textual, audiovisual, metadata, and hidden-payload hypotheses.
+- `research/SOURCE_REGISTER.md` — bibliographic register and duplicate handling.
+
+Start with the uploaded-paper review before designing new experiments. The review is a synthesis of the supplied PDFs; it does not certify every paper's external publication status. In particular, independently verify the bibliographic status and methods of the multimodal foundation-model paper before treating it as high-confidence evidence.
