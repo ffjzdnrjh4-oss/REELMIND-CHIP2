@@ -105,3 +105,8 @@ The work is complete only when claims are traceable, uncertainty is explicit, co
 ## Batch 2 uploaded-paper rule
 For second-batch material, read references/uploaded-paper-review-batch-2.md alongside the original review. The combined register contains 12 unique works. LIGE-GR is UP-003 and was re-uploaded in batch 2; do not double-count it. Preserve distinctions between Meta/Instagram Feed or Reels, Tencent systems, Kuaishou advertising and generic recommendation infrastructure. Internal semantic IDs/reason tokens are platform-side learned representations, not evidence that arbitrary creator-inserted hidden payloads can steer a recommender.
 
+
+
+## Platform audit and media-lab skills
+For official Instagram/Meta platform architecture and claim audits, invoke `.claude/skills/reelmind-platform-audit/SKILL.md`. For reproducible local video inspection, invoke `.claude/skills/reelmind-media-lab/SKILL.md`.
+Before making architecture claims, read `references/instagram-platform-architecture.md`. Before proposing extraction or marker experiments, read `references/multimodal-signal-taxonomy.md` and `references/experiment-program.md`.
