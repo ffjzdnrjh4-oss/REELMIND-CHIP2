@@ -100,3 +100,8 @@ Read only the reference file(s) relevant to the current task:
 
 ## Definition of done
 The work is complete only when claims are traceable, uncertainty is explicit, code is reproducible, and a reviewer can independently verify the result.
+
+
+## Batch 2 uploaded-paper rule
+For second-batch material, read references/uploaded-paper-review-batch-2.md alongside the original review. The combined register contains 12 unique works. LIGE-GR is UP-003 and was re-uploaded in batch 2; do not double-count it. Preserve distinctions between Meta/Instagram Feed or Reels, Tencent systems, Kuaishou advertising and generic recommendation infrastructure. Internal semantic IDs/reason tokens are platform-side learned representations, not evidence that arbitrary creator-inserted hidden payloads can steer a recommender.
+
