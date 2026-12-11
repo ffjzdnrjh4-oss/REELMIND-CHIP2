@@ -55,3 +55,11 @@ The first user-provided research batch has been reviewed and indexed:
 - `research/SOURCE_REGISTER.md` — bibliographic register and duplicate handling.
 
 Start with the uploaded-paper review before designing new experiments. The review is a synthesis of the supplied PDFs; it does not certify every paper's external publication status. In particular, independently verify the bibliographic status and methods of the multimodal foundation-model paper before treating it as high-confidence evidence.
+
+
+## Uploaded-paper knowledge base — batch 2
+
+- references/uploaded-paper-review-batch-2.md — detailed review of SilverTorch (UP-010), GAMER (UP-011) and TGR (UP-012), including comparisons with batch 1.
+- LIGE-GR (arXiv:2609.18148v2) was re-uploaded and remains UP-003; do not count twice.
+- Combined corpus: 12 unique works. Batch 2 adds retrieval-serving infrastructure (SilverTorch), behavior-depth sequence modelling (GAMER) and an integrated generative ranking/reasoning stack (TGR).
+
