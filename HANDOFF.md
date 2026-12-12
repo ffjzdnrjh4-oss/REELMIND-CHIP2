@@ -36,6 +36,7 @@ payload (48-bit, CRC-16) · spec/layout (key-derived) · DCT · embedder (SS, QI
 - **EXP-008** content signature: visual and audio AUC 1.0 over 12 segments under 6/4 transforms (one video, coarse); a hashed id is NOT stable -> id is a registry key + nearest-neighbour match.
 - **EXP-009** null Monte-Carlo of FEC+CRC16+version rule: 9 false detections in 2e7 Gaussian-null trials (4.5e-7; nominal 2^-20 = 9.5e-7). Multiplicity matters for alignment search (K=576 -> ~2.6e-4).
 - **EXP-010** scale vs bitrate: bitrate-dominated (360w@1500k 8/8 at alpha 8; 720w@400k 1/8 at alpha 8, 8/8 at alpha 12; 540w and 360w at 400k fail). My Nyquist-aliasing prediction was wrong.
+- **EXP-011** preflight autotune (`tune.py`): setting chosen on excerpt A, tested on disjoint excerpt B through other transforms: 98.7 % held-out exact on markable units vs 88.2 % for fixed alpha 8; 5/24 units labelled unsafe (gradients, one cellauto) and fixed alpha 8 recovered 1/20 there. The gain is entirely cellauto; margin rung unnecessary (H_T2 not supported).
 Controls so far: 0 false detections in all unmarked/wrong-key decodes (largest n: 1408; Wilson upper bounds 0.3-7 %; CRC-16 theory 2^-16 per decode).
 
 ## Candidate operating point (one source video; NOT a platform claim)

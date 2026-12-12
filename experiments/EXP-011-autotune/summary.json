@@ -1,0 +1,142 @@
+{
+ "units": {},
+ "tests": {
+  "H_T1": {
+   "margin_minus_fixed_points": 10.5,
+   "margin_only": 8,
+   "fixed_only": 0,
+   "mcnemar_p": 0.0078,
+   "supported": true
+  },
+  "H_T2": {
+   "minimal_rate": 0.987,
+   "margin_rate": 0.987,
+   "supported": false
+  },
+  "H_T3": {
+   "unsafe_units": 5,
+   "fixed_recovery_on_unsafe": "1/20",
+   "supported": true
+  },
+  "fixed_on_all_units": {
+   "real_dark": "16/16",
+   "real_inverted": "16/16",
+   "mandelbrot": "16/16",
+   "testsrc2": "16/16",
+   "gradients": "0/16",
+   "cellauto": "4/16"
+  },
+  "control_unmarked": {
+   "decodes": 48,
+   "false_detections": 0,
+   "wilson_upper": 0.0741
+  },
+  "sham_wrong_key": {
+   "decodes": 248,
+   "false_detections": 0,
+   "wilson_upper": 0.0153
+  }
+ },
+ "markable_units": 19,
+ "unsafe_units": 5,
+ "by_content": {
+  "real_dark": {
+   "ok": 4,
+   "unsafe": 0,
+   "first_pass": [
+    "6/0.05",
+    "6/0.05",
+    "6/0.05",
+    "8/0.05"
+   ]
+  },
+  "real_inverted": {
+   "ok": 4,
+   "unsafe": 0,
+   "first_pass": [
+    "8/0.05",
+    "8/0.05",
+    "8/0.05",
+    "8/0.05"
+   ]
+  },
+  "mandelbrot": {
+   "ok": 4,
+   "unsafe": 0,
+   "first_pass": [
+    "6/0.05",
+    "6/0.05",
+    "6/0.05",
+    "6/0.05"
+   ]
+  },
+  "testsrc2": {
+   "ok": 4,
+   "unsafe": 0,
+   "first_pass": [
+    "10/0.05",
+    "10/0.05",
+    "10/0.05",
+    "10/0.05"
+   ]
+  },
+  "gradients": {
+   "ok": 0,
+   "unsafe": 4,
+   "first_pass": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "cellauto": {
+   "ok": 3,
+   "unsafe": 1,
+   "first_pass": [
+    null,
+    "12/0.35",
+    "12/0.35",
+    "12/0.35"
+   ]
+  }
+ },
+ "markable_pooled": {
+  "fixed": {
+   "k": 67,
+   "n": 76,
+   "rate": 0.882,
+   "wilson": [
+    0.79,
+    0.936
+   ],
+   "ssim_y": 0.9804,
+   "psnr_y": 39.74,
+   "size": 1.864
+  },
+  "minimal": {
+   "k": 75,
+   "n": 76,
+   "rate": 0.987,
+   "wilson": [
+    0.929,
+    0.998
+   ],
+   "ssim_y": 0.9822,
+   "psnr_y": 39.59,
+   "size": 2.311
+  },
+  "margin": {
+   "k": 75,
+   "n": 76,
+   "rate": 0.987,
+   "wilson": [
+    0.929,
+    0.998
+   ],
+   "ssim_y": 0.9665,
+   "psnr_y": 38.26,
+   "size": 2.353
+  }
+ }
+}
