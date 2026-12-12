@@ -1,0 +1,178 @@
+{
+  "id": "EXP-037",
+  "title": "Pilot-constellation cost-robustness frontier: fewer, weaker and higher-frequency pilots, more averaged frames",
+  "status": "pre-registered (committed before the first run)",
+  "evidence_scope": "local lab, H0-H2; visibility by unvalidated proxies only (Watson D, SSIM, PSNR, size); H3-H5 NOT TESTED",
+  "motivation": "EXP-033: pilot geometry sync recovers the payload in 98% (closed-set 100%) of core cells but raises the Watson D proxy by +73% (amp 1.0) to +140% (amp 1.5) and file size by +24% / +39% (H_G4 falsified). This experiment looks for a cheaper configuration (the temporal-mean frame concentrates a static pilot coherently over many frames, so a much weaker pilot may suffice).",
+  "clips": [
+    [
+      "user",
+      12
+    ],
+    [
+      "user",
+      22
+    ],
+    [
+      "cockatoo",
+      0.5
+    ],
+    [
+      "cockatoo",
+      5
+    ],
+    [
+      "bbb",
+      0.2
+    ],
+    [
+      "bikes",
+      3.5
+    ]
+  ],
+  "clip_s": 3.0,
+  "marker": {
+    "alpha": 8.0,
+    "n_pos": 10,
+    "floor": 0.05,
+    "fec": true,
+    "temporal": "static",
+    "K_pilots": 12,
+    "export_crf": 18
+  },
+  "seed": 37,
+  "key_prefix": "exp037",
+  "arms": [
+    {
+      "name": "base",
+      "K": 0,
+      "amp": 0.0,
+      "band": null,
+      "sync_frames": 0,
+      "note": "visibility reference only (no decodes): same payload, no pilots"
+    },
+    {
+      "name": "K12_a1.0_f60",
+      "K": 12,
+      "amp": 1.0,
+      "band": [
+        0.075,
+        0.26
+      ],
+      "sync_frames": 60,
+      "note": "EXP-033 pilot1.0 with 60 instead of 30 averaged frames"
+    },
+    {
+      "name": "K12_a0.6",
+      "K": 12,
+      "amp": 0.6,
+      "band": [
+        0.075,
+        0.26
+      ],
+      "sync_frames": 60
+    },
+    {
+      "name": "K8_a0.8",
+      "K": 8,
+      "amp": 0.8,
+      "band": [
+        0.075,
+        0.26
+      ],
+      "sync_frames": 60
+    },
+    {
+      "name": "K6_a0.6",
+      "K": 6,
+      "amp": 0.6,
+      "band": [
+        0.075,
+        0.26
+      ],
+      "sync_frames": 60
+    },
+    {
+      "name": "K6_a0.9",
+      "K": 6,
+      "amp": 0.9,
+      "band": [
+        0.075,
+        0.26
+      ],
+      "sync_frames": 60
+    },
+    {
+      "name": "K6_a0.9_hi",
+      "K": 6,
+      "amp": 0.9,
+      "band": [
+        0.15,
+        0.34
+      ],
+      "sync_frames": 60,
+      "note": "pilots at higher spatial frequency (less visible per the CSF-like Watson table, more codec/scale fragile)"
+    },
+    {
+      "name": "K8_a0.8_hi",
+      "K": 8,
+      "amp": 0.8,
+      "band": [
+        0.15,
+        0.34
+      ],
+      "sync_frames": 60
+    }
+  ],
+  "transforms": [
+    "none",
+    "hflip",
+    "rot180",
+    "rot90",
+    "rot_p2",
+    "rot_m5",
+    "scale0.8_pad",
+    "zoom1.25",
+    "crop916",
+    "screen_record",
+    "rot3_s0.9_crf30",
+    "mirror_s0.75_crf33"
+  ],
+  "core_set": [
+    "hflip",
+    "rot180",
+    "rot90",
+    "rot_p2",
+    "rot_m5",
+    "scale0.8_pad",
+    "zoom1.25",
+    "crop916",
+    "screen_record"
+  ],
+  "controls": {
+    "arm": "K12_a0.6",
+    "transforms": [
+      "none",
+      "rot_p2",
+      "hflip",
+      "screen_record"
+    ],
+    "extra_decoy_keys": 8
+  },
+  "decoders": "decode_geometric(method=pilot, K, band, sync_frames) with blind exact + calibrated closed-set N=1000 (6 decoy keys)",
+  "hypotheses": {
+    "H_P1": "At least one pilot arm is cost-acceptable AND robust: core-set closed-set recovery >= 90% (n = 53) with mean Watson D <= +40% and mean size <= +15% versus the base arm.",
+    "H_P2": "K12_a0.6 recovers >= 80% of core cells (closed-set).",
+    "H_P3": "High band is cheaper per the proxy and nearly as robust: K6_a0.9_hi has mean Watson D <= 0.9 x K6_a0.9, and core closed-set recovery no more than 10 percentage points below K6_a0.9.",
+    "H_P4": "Averaging 60 frames instead of 30 does not hurt: K12_a1.0_f60 core exact >= EXP-033 pilot1.0 core exact (50/53, same clips, different marker key).",
+    "H_P5": "Controls: 0 closed-set acceptances and 0 extra-decoy null acceptances on unmarked masters.",
+    "H_P6": "Descriptive: which arms survive rot3_s0.9_crf30 and mirror_s0.75_crf33."
+  },
+  "decision_rule": "If H_P1 holds for several arms, pick the cheapest arm whose core closed-set recovery is >= 90%; if none holds, report the frontier and keep pilots out of the 'imperceptible' default (geometry sync stays an optional, clearly visible-cost mode).",
+  "limits": [
+    "6 clips from 4 sources, 3 s each",
+    "crf 26 for most transforms",
+    "proxy visibility only",
+    "pilot arms share clips with EXP-033, different key => not paired at file level with EXP-033"
+  ]
+}

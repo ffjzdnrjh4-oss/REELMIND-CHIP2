@@ -35,10 +35,10 @@ def pilot_constellation(key, K=8, rmin=0.075, rmax=0.26, min_sep=0.03, axis_guar
     return np.array(f), rng.uniform(0, 2 * np.pi, K)
 
 
-def pilot_image(shape, key, amp, K=8):
+def pilot_image(shape, key, amp, K=8, band=(0.075, 0.26)):
     """Sum of K cosines of amplitude `amp` (luma levels, before any gate); shape = (h, w)."""
     h, w = shape
-    f, phi = pilot_constellation(key, K)
+    f, phi = pilot_constellation(key, K, band[0], band[1])
     x = np.arange(w, dtype=np.float64); y = np.arange(h, dtype=np.float64)
     out = np.zeros((h, w), dtype=np.float64)
     for (fx, fy), ph in zip(f, phi):
@@ -63,10 +63,10 @@ def activity_gate(y, floor=0.15, win=16, ref=6.0, cap=2.0):
     return g
 
 
-def embed_pilots(y_marked_float, y_host, key, amp, K=8, floor=0.15, cap=2.0):
+def embed_pilots(y_marked_float, y_host, key, amp, K=8, floor=0.15, cap=2.0, band=(0.075, 0.26)):
     """Add the gated pilot image to a float luma plane (already carrying the payload); returns float32 (caller rounds/clips)."""
     g = activity_gate(y_host, floor, cap=cap) if floor < 1.0 or cap > 1.0 else 1.0
-    return y_marked_float + pilot_image(y_host.shape, key, amp, K) * g
+    return y_marked_float + pilot_image(y_host.shape, key, amp, K, band) * g
 
 
 # ----------------------------------------------------------------------------- detection
@@ -173,9 +173,9 @@ def match_constellation(f, peaks, tol_rel=0.012, tol_abs=0.0018, scale_range=(0.
     return best
 
 
-def estimate(mean_f, key, canvas, K=8, verbose=False):
+def estimate(mean_f, key, canvas, K=8, verbose=False, band=(0.075, 0.26)):
     """Estimate the affine map x' = A x + t (canonical canvas (w, h) -> received) from the temporal-mean luma. Returns dict or None."""
-    f, phi = pilot_constellation(key, K)
+    f, phi = pilot_constellation(key, K, band[0], band[1])
     mhp = _highpass(mean_f)
     peaks, snr, _ = find_peaks(mhp)
     if len(peaks) < 4:

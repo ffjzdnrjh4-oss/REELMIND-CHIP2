@@ -80,7 +80,7 @@ def decode_closed_set(path, p, canvas, ids, n_decoy_keys=8, alpha=1e-3, extra_nu
     return out
 
 
-def decode_geometric(path, p, canvas, ids=None, K=8, sync_frames=30, n_decoy_keys=8, alpha=1e-3, true_bits=None, method="pilot", extra_null_keys=0):
+def decode_geometric(path, p, canvas, ids=None, K=8, sync_frames=30, n_decoy_keys=8, alpha=1e-3, true_bits=None, method="pilot", extra_null_keys=0, band=(0.075, 0.26)):
     """Blind geometric recovery + decode: the pilot constellation (key-derived) gives x' = A x + t; every frame is resampled onto the canonical
     canvas and decoded with the standard detector. method="pilot" (geometry.py) or "tile" (geometry_tile.py, needs Params.tile).
     If `ids` is given a calibrated closed-set identification is also returned. Returns dict(sync (bool), A, t, detected, exact, mean_abs_z, ...)."""
@@ -93,7 +93,7 @@ def decode_geometric(path, p, canvas, ids=None, K=8, sync_frames=30, n_decoy_key
         raise RuntimeError("no frames decoded")
     idx = np.linspace(0, len(frames) - 1, min(sync_frames, len(frames))).astype(int)
     mf, _ = G.mean_frame([frames[i] for i in idx])
-    est = G.estimate(mf, p.key, canvas, K) if method == "pilot" else GT.estimate_tile(mf, p)
+    est = G.estimate(mf, p.key, canvas, K, band=band) if method == "pilot" else GT.estimate_tile(mf, p)
     out = {"sync": est is not None}
     if est is None:
         return out
