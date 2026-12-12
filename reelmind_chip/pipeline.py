@@ -53,7 +53,7 @@ def decode_aligned(path, p, canvas=None, search_frames=3, max_shift=3, true_bits
     return row
 
 
-def decode_closed_set(path, p, canvas, ids, n_decoy_keys=8, alpha=1e-3, extra_null_keys=0, weighting="none"):
+def decode_closed_set(path, p, canvas, ids, n_decoy_keys=8, alpha=1e-3, extra_null_keys=0, weighting="none", return_decoy_z=False):
     """Closed-set identification with per-file null calibration. One pass over the file: the true-key detector, `n_decoy_keys` decoy-key
     detectors (their z vectors give the null scale of THIS file) and optionally `extra_null_keys` further decoy keys used only to measure
     false alarms in experiments. Returns dict(id, score, threshold, accepted, sigma_null, runner_up, z, null_scores_accepted)."""
@@ -77,6 +77,8 @@ def decode_closed_set(path, p, canvas, ids, n_decoy_keys=8, alpha=1e-3, extra_nu
     thr = out["threshold"]
     out["null_accepts"] = int(sum(1 for z in zs[1 + n_decoy_keys:] if float((cb @ np.asarray(z, dtype=np.float32)).max()) > thr))
     out["null_tests"] = extra_null_keys
+    if return_decoy_z:                                    # all decoy-key z vectors (calibration first, then the extra null keys), e.g. for multimodal fusion nulls
+        out["decoy_z"] = [np.asarray(z, dtype=np.float64).tolist() for z in zs[1:]]
     return out
 
 
