@@ -46,6 +46,14 @@ CATALOG = {t.name: t for t in [
        ("-vf", "scale=540:960:flags=bicubic") + ABR("800k", "1000k", "2000k")),
     _t("abr_360w_400k", "Portrait -> 360x640, H.264 ABR 400k (maxrate 500k, bufsize 1000k)",
        ("-vf", "scale=360:640:flags=bicubic") + ABR("400k", "500k", "1000k")),
+    _t("scale_360w_crf15", "Portrait -> 360x640 with near-transparent H.264 CRF 15 (isolates the resolution loss from bitrate)",
+       ("-vf", "scale=360:640:flags=bicubic") + X264(15)),
+    _t("abr_360w_1500k", "Portrait -> 360x640, H.264 ABR 1500k (maxrate 1800k, bufsize 3000k): low resolution, high bitrate",
+       ("-vf", "scale=360:640:flags=bicubic") + ABR("1500k", "1800k", "3000k")),
+    _t("abr_720w_400k", "Portrait -> 720x1280, H.264 ABR 400k (maxrate 500k, bufsize 1000k): high resolution, low bitrate",
+       ("-vf", "scale=720:1280:flags=bicubic") + ABR("400k", "500k", "1000k")),
+    _t("abr_540w_400k", "Portrait -> 540x960, H.264 ABR 400k (maxrate 500k, bufsize 1000k)",
+       ("-vf", "scale=540:960:flags=bicubic") + ABR("400k", "500k", "1000k")),
     _t("combo_scale_fps_crf28", "Downscale 75% + 24 fps + H.264 CRF 28", ("-vf", SCALE75 + ",fps=24") + X264(28)),
 ]}
 

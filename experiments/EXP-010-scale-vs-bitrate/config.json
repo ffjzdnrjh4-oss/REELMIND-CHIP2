@@ -1,0 +1,26 @@
+{
+  "id": "EXP-010",
+  "title": "Scale vs bitrate: what breaks the marker at 360x640 @ 400k (EXP-007 boundary)",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+  "motivation": "EXP-007: 8/8 at 540x960@800k, 0/8 at 360x640@400k (BER ~0.45); resolution and bitrate were changed together. Resolution loss is a geometric low-pass: the marker uses DCT positions up to index 4 of 8 (0.25 cycles/pixel at the 1080-wide canvas); after a 3x downscale to 360 wide that frequency maps to 0.75 cycles/pixel, above the Nyquist limit (0.5), so it is aliased or removed regardless of bitrate. A 2x downscale puts index 4 exactly at Nyquist and a 1.5x downscale keeps it below (0.375).",
+  "source": {"sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false},
+  "contents": {
+    "real_portrait":     {"canvas": [1080, 1920], "build": "as EXP-007"},
+    "real_portrait_inv": {"canvas": [1080, 1920], "build": "as EXP-007"}
+  },
+  "export": {"codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p"},
+  "ss_base": {"n_pos": 10, "masking": true, "temporal": "static", "fec": true},
+  "conditions": [{"alpha": 8, "floor": 0.05}, {"alpha": 12, "floor": 0.05}],
+  "transforms": ["scale_360w_crf15", "abr_360w_1500k", "abr_720w_400k", "abr_540w_400k", "abr_360w_400k"],
+  "trials_per_content": 4, "seed": 10010, "key_prefix": "d10",
+  "hypotheses": {
+    "H_S1": "Scale-dominated: at alpha=8, scale_360w_crf15 recovers <= 2/8 AND abr_720w_400k recovers >= 6/8.",
+    "H_B1": "Bitrate-dominated: at alpha=8, abr_360w_1500k recovers >= 6/8 AND abr_720w_400k recovers <= 2/8.",
+    "H_M1": "If neither H_S1 nor H_B1 holds, the failure is a mix; report the cell values without a causal verdict.",
+    "H_A1": "Descriptive: alpha=12 vs 8 on the 360-wide profiles, recovery, SSIM_Y and size."
+  },
+  "controls": "wrong-key decode on every marked file; unmarked export of both contents through each transform decoded with 2 keys.",
+  "stop_rules": "Single run; no re-tuning.",
+  "known_limitations": ["generic x264 settings, not Instagram's", "one real source video", "n=8 per cell, so only large differences are interpretable", "video channel only", "local detection says nothing about H3"]
+}
