@@ -1,0 +1,62 @@
+{
+ "scenarios": {
+  "S1_abr540_400k_aac64": {
+   "video": "6/6",
+   "audio": "5/6",
+   "union": "6/6",
+   "id_disagreement": 0,
+   "audio_false_id": 0
+  },
+  "S2_abr360_400k_aac64": {
+   "video": "3/6",
+   "audio": "5/6",
+   "union": "5/6",
+   "id_disagreement": 0,
+   "audio_false_id": 0
+  },
+  "S3_crf38_aac64": {
+   "video": "3/6",
+   "audio": "5/6",
+   "union": "5/6",
+   "id_disagreement": 0,
+   "audio_false_id": 0
+  },
+  "S4_abr540_400k_audio_replaced": {
+   "video": "6/6",
+   "audio": "0/6",
+   "union": "6/6",
+   "id_disagreement": 0,
+   "audio_false_id": 0
+  },
+  "S5_abr360_400k_audio_replaced": {
+   "video": "3/6",
+   "audio": "0/6",
+   "union": "3/6",
+   "id_disagreement": 0,
+   "audio_false_id": 0
+  }
+ },
+ "tests": {
+  "H_M1": {
+   "S2_audio": 5,
+   "S2_video": 3,
+   "supported": true
+  },
+  "H_M2": {
+   "S4_video": 6,
+   "S4_audio": 0,
+   "S4_audio_detected": 0,
+   "supported": true
+  },
+  "wrong_key": {
+   "video_false": 0,
+   "audio_false": 0,
+   "decodes": 30
+  },
+  "control_unmarked": {
+   "decodes": 4,
+   "video_false": 0,
+   "audio_false": 0
+  }
+ }
+}

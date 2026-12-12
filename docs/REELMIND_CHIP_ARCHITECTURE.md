@@ -31,7 +31,8 @@ B3 (neural, Video Seal-class) is literature-only (WM-001/002): not installed; a 
 5. Band/position count (EXP-017..021): at equal PSNR/SSIM, 2-4 first positions survive starved delivery of 3-s clips far better than 10 (EXP-017/019: 26/36 vs 13/36 at equal proxy visibility); on landscape/synthetic content under CRF the benefit is mostly quality/size (EXP-020); on 12-s clips at lower strength there is no advantage (EXP-021). Lower-frequency bands raise |z| but also visibility, and near-DC positions fail through host interference (|z| is not a recoverability proxy).
 6. Identification: registry nearest-neighbour matching on content signatures (`registry.py`; EXP-022: 216/216 correct, 215/216 unregistered rejected; in-sample, one video).
 7. Audio channel (EXP-023/025): a separate DSSS marker with the same payload/FEC survives lossy re-encoding and resampling down to a host-to-watermark SNR of ~27.5 dB on one recording; needs >= 10.4 s of audio; lost when the audio track is replaced; audibility unmeasured.
-8. False-positive control: CRC-16 + version rule, 9/20M Gaussian-null trials (EXP-009); empirical 0 in several hundred control decodes per experiment.
+8. Multimodal union (EXP-026): the same registry id in both channels recovers where either survives; complementary failures (video starved vs audio replaced), common failure only when both occur.
+9. False-positive control: CRC-16 + version rule, 9/20M Gaussian-null trials (EXP-009); empirical 0 in several hundred control decodes per experiment.
 
 ## Costs and limits (observed)
 Marked CRF-18 export is 1.2-1.4x the unmarked size; export PSNR_Y 40-45 dB; imperceptibility is **not** established (no human test, no VMAF; Video Seal's authors state PSNR/SSIM/VMAF do not capture video artifacts). One real source video. Failure boundaries: CRF36 at low alpha, 360x640@400k, smooth content, unknown geometry.
