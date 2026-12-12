@@ -1,14 +1,14 @@
 """Marker encoder: embeds the 48 payload bits into the luma plane in the block-DCT domain.
 Methods: "ss" (additive spread spectrum, optional activity masking) and "qim" (dithered quantisation index modulation)."""
 import numpy as np
-from . import dct
+from . import dct, fec
 from .spec import Params, Layout, POSITIONS, BLOCK
 
 _LAYOUT_CACHE = {}
 
 
 def get_layout(p: Params) -> Layout:
-    key = (p.key, p.width, p.height, p.strength if p.method == "qim" else 0.0)
+    key = (p.key, p.width, p.height, p.strength if p.method == "qim" else 0.0, p.nbits)
     lay = _LAYOUT_CACHE.get(key)
     if lay is None:
         lay = _LAYOUT_CACHE[key] = Layout(p)
@@ -20,6 +20,8 @@ def embed_frame(y, bits, p: Params, frame_idx=0):
     assert y.shape == (p.height, p.width), "frame must match the canonical canvas"
     lay = get_layout(p)
     bits = np.asarray(bits, dtype=np.int8)
+    if p.fec and bits.shape[0] != p.nbits:
+        bits = fec.encode(bits)
     blocks = dct.to_blocks(y.astype(np.float32))
     coefs = dct.dct_blocks(blocks)
     b = bits[lay.bit_idx]                                          # (nby,nbx) bit value per block

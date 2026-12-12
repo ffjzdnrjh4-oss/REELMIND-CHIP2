@@ -2,7 +2,7 @@
 embedder; it never imports the encoder. It is BLIND: it needs the key and canvas geometry but not the original video."""
 from dataclasses import dataclass
 import numpy as np
-from . import dct, payload
+from . import dct, payload, fec
 from .spec import Params, Layout, POSITIONS, BLOCK
 
 
@@ -22,11 +22,14 @@ class Result:
 
 
 class Detector:
-    def __init__(self, p: Params):
+    def __init__(self, p: Params, weighting="none"):
+        """weighting: "none" (equal) or "inv_e" (ss only: each block's statistic is divided by e + mean(e), where e is the
+        block's energy at the used DCT positions, i.e. an estimate of host interference; blind, parameter-free)."""
         self.p = p
+        self.weighting = weighting
         self.lay = Layout(p)
-        self.S = np.zeros(payload.NBITS)
-        self.Q = np.zeros(payload.NBITS)
+        self.S = np.zeros(p.nbits)
+        self.Q = np.zeros(p.nbits)
         self.n = 0
 
     def coefs_for(self, y, phase=(0, 0)):
@@ -47,9 +50,13 @@ class Detector:
         idx, sg, dither = lay.bit_idx[sl], lay.signs[sl], lay.dither[sl]
         stat = np.zeros((nby, nbx), dtype=np.float64)
         if p.method == "ss":
+            e = np.zeros((nby, nbx), dtype=np.float64)
             for j, (u, v) in enumerate(POSITIONS[: p.n_pos]):
                 stat += sg[:, :, j] * coefs[:, :, u, v]
+                e += coefs[:, :, u, v].astype(np.float64) ** 2
             stat *= lay.tsign(frame_idx)
+            if self.weighting == "inv_e":
+                stat = stat / (e + e.mean() + 1e-9)
         else:
             step = p.strength
             for j, (u, v) in enumerate(POSITIONS[: p.n_pos]):
@@ -61,17 +68,22 @@ class Detector:
         return idx, stat
 
     def update(self, y, frame_idx=0, phase=(0, 0), shift=(0, 0)):
-        r = self._stat_from_coefs(self.coefs_for(y, phase), frame_idx, shift)
+        self.update_coefs(self.coefs_for(y, phase), frame_idx, shift)
+
+    def update_coefs(self, coefs, frame_idx=0, shift=(0, 0)):
+        r = self._stat_from_coefs(coefs, frame_idx, shift)
         if r is None:
             return
         idx, stat = r
-        self.S += np.bincount(idx.ravel(), weights=stat.ravel(), minlength=payload.NBITS)
-        self.Q += np.bincount(idx.ravel(), weights=(stat ** 2).ravel(), minlength=payload.NBITS)
+        self.S += np.bincount(idx.ravel(), weights=stat.ravel(), minlength=self.p.nbits)
+        self.Q += np.bincount(idx.ravel(), weights=(stat ** 2).ravel(), minlength=self.p.nbits)
         self.n += 1
 
     def result(self) -> Result:
-        bits = (self.S > 0).astype(np.int8)
         z = self.S / np.sqrt(np.maximum(self.Q, 1e-12))
+        bits = (self.S > 0).astype(np.int8)
+        if self.p.fec:
+            bits = fec.decode_soft(-z)             # z>0 means coded bit 1 -> soft input favours 1 when negative
         u = payload.unpack(bits)
         return Result(bits, z, u["crc_ok"], u["version"], u["content_id"], self.n, float(np.mean(np.abs(z))))
 
@@ -94,8 +106,8 @@ def search_alignment(p: Params, frames, max_shift=2):
                         if r is None:
                             continue
                         idx, stat = r
-                        d.S += np.bincount(idx.ravel(), weights=stat.ravel(), minlength=payload.NBITS)
-                        d.Q += np.bincount(idx.ravel(), weights=(stat ** 2).ravel(), minlength=payload.NBITS)
+                        d.S += np.bincount(idx.ravel(), weights=stat.ravel(), minlength=p.nbits)
+                        d.Q += np.bincount(idx.ravel(), weights=(stat ** 2).ravel(), minlength=p.nbits)
                         d.n += 1
                     if d.n == 0:
                         continue

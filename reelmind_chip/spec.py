@@ -4,6 +4,7 @@ import hashlib
 from dataclasses import dataclass
 import numpy as np
 from .payload import NBITS
+from . import fec as fec_mod
 
 SPEC_VERSION = 1
 BLOCK = 8
@@ -22,9 +23,14 @@ class Params:
     masking: bool = True        # ss only: scale by local block activity
     mask_ref: float = 6.0
     temporal: str = "static"    # "static" pattern or "pn" (pseudo-random per-frame sign)
+    fec: bool = False           # True: payload is convolutionally coded (rate 1/2, K=7) -> 108 transmitted symbols
+
+    @property
+    def nbits(self):
+        return fec_mod.coded_len(NBITS) if self.fec else NBITS
 
     def tag(self):
-        return f"{self.method}-s{self.strength:g}-p{self.n_pos}-{'m' if self.masking else 'n'}-{self.temporal}"
+        return f"{self.method}-s{self.strength:g}-p{self.n_pos}-{'m' if self.masking else 'n'}-{self.temporal}{'-fec' if self.fec else ''}"
 
 
 class Layout:
@@ -36,7 +42,7 @@ class Layout:
         rng = np.random.default_rng(seed)
         n = self.nby * self.nbx
         flat = np.empty(n, dtype=np.int16)
-        flat[rng.permutation(n)] = np.arange(n) % NBITS          # balanced random assignment of blocks to bits
+        flat[rng.permutation(n)] = np.arange(n) % p.nbits         # balanced random assignment of blocks to bits
         self.bit_idx = flat.reshape(self.nby, self.nbx)
         self.signs = rng.choice(np.array([-1, 1], dtype=np.int8), size=(self.nby, self.nbx, len(POSITIONS)))
         self.dither = rng.random((self.nby, self.nbx, len(POSITIONS))).astype(np.float32) * max(p.strength, 1e-6)
