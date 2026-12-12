@@ -1,0 +1,20 @@
+{
+  "id": "EXP-041",
+  "title": "Independent clean-room decoders (video luma marker and audio marker) written from docs/CLEAN_ROOM_SPEC.md only, on a blinded test set",
+  "status": "pre-registered (committed before the implementer was started and before any result existed)",
+  "evidence_scope": "local lab; upgrades the 'H2: independent decoder' gate from 'own detectors only' to 'an independently written decoder recovers the payload' for the tested conditions. H3-H5 NOT TESTED. Says nothing about any platform.",
+  "protocol": {
+    "implementer": "a separate agent with no access to the conversation, told to use ONLY docs/CLEAN_ROOM_SPEC.md (copied to /tmp/indep) and numpy + ffmpeg; it must not read the repository code (reelmind_chip/), the experiments, or /tmp/.indep_truth; any ambiguity or spec defect it hits must be reported",
+    "test_set": "make_testset.py: 14 video files (12 marked: 5 sources/windows x transforms none, crf28, crf33, crf36, scale75_crf28, abr_x0.667_800k, fps24_crf28; 1 unmarked control through crf28; 1 marked file given a WRONG key) and 10 audio files (8 marked: hosts user_a, user_b, speech_a, speech_b, flite, tonal at -20/-26/-32 dB through none/aac64/aac128/mp3_64; 1 unmarked control; 1 marked with WRONG key). Keys and canvases are in manifest.json; the ids are in a sealed truth file not shown to the implementer.",
+    "reference": "the project's own decoders on the same files: video pipeline.decode_file (blind exact), audio audio_marker.detect (v1) and audio_v2.symbol_stats (v2)",
+    "scoring": "exact recovery of the 28-bit content id; a detection on a control file is a false detection"
+  },
+  "hypotheses": {
+    "H_C1": "The independent video decoder recovers the exact id in >= 80% of the marked video files that the reference decoder recovers (and in at least 8 of the 12 marked files).",
+    "H_C2": "Controls: the independent decoders report 0 detections on the unmarked and wrong-key files (video 2 files, audio 2 files).",
+    "H_C3": "The independent audio decoder recovers the exact id in >= 60% of the marked audio files that the reference v2 detector recovers (the independent decoder may be simpler than the reference; a weaker detector is acceptable but must be reported).",
+    "H_C4": "Spec completeness (descriptive): the implementer's list of ambiguities / errors in the spec. Every item is fixed in docs/CLEAN_ROOM_SPEC.md before the project claims independent verification.",
+    "H_C5": "Descriptive: files where the independent and reference decoders disagree (either direction)."
+  },
+  "limits": ["one implementer, one session; 12 + 8 marked test files; the implementer shares the specification's PRNG/hash conventions by construction (the layout is part of the spec, so this tests the decoding principle and the spec, not the key-derivation primitive)", "reference results are computed AFTER the implementer finishes, so the implementer cannot tune to them"]
+}
