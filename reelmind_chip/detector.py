@@ -3,7 +3,7 @@ embedder; it never imports the encoder. It is BLIND: it needs the key and canvas
 from dataclasses import dataclass
 import numpy as np
 from . import dct, payload, fec
-from .spec import Params, Layout, POSITIONS, BLOCK, positions
+from .spec import Params, Layout, BLOCK, positions
 
 
 @dataclass

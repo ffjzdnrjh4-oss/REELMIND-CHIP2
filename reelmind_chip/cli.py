@@ -1,7 +1,7 @@
 """Command line: python -m reelmind_chip {embed,detect,preflight} ...
 Operating defaults = the measured candidate (SS, FEC, alpha 8). Defaults are NOT a platform claim: see docs/VALIDATION_REPORT.md
 and experiments/*/REPORT.md for what was and was not tested."""
-import argparse, json, os, sys, tempfile
+import argparse, json, os, tempfile
 import numpy as np
 from . import payload, video_io, transforms
 from .spec import Params

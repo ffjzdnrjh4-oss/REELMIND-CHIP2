@@ -2,7 +2,7 @@
 Methods: "ss" (additive spread spectrum, optional activity masking) and "qim" (dithered quantisation index modulation)."""
 import numpy as np
 from . import dct, fec
-from .spec import Params, Layout, POSITIONS, BLOCK, positions
+from .spec import Params, Layout, positions
 
 _LAYOUT_CACHE = {}
 

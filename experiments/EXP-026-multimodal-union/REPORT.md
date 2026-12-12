@@ -16,7 +16,7 @@ No file had both channels detecting with different ids (0 disagreements); 0 audi
 ## Verdicts
 - **H_M1 supported:** where the video channel is starved (S2: video 3/6) the audio channel recovers 5/6 and the union 5/6.
 - **H_M2 supported:** with the audio replaced (S4) the video marker still recovers 6/6 and the audio marker detects nothing (0/6).
-- **H_M3 (descriptive):** the union is never worse than the better channel and is better than either in none of the scenarios beyond the max (S1: 6/6 vs 6/6 and 5/6; S2/S3: 5/6 vs 3/6 and 5/6): the two channels fail in a mostly complementary way (video under starved bitrate/harsh CRF, audio under replacement), and S5 shows the case where both fail.
+- **H_M3 (descriptive):** the union is never worse than the better channel. In S1 it exceeds the audio channel alone (6/6 vs 5/6); in S2/S3 it equals the audio channel (5/6) while the video channel has 3/6; in S4 it equals the video channel (6/6). The channels fail in a mostly complementary way (video under starved bitrate/harsh CRF, audio under replacement); S5 is the case where both fail.
 
 ## Limits
 6 files per scenario; one source video; the audio channel failed on 1/6 files in every kept-audio scenario (not diagnosed); same key for both channels is a design choice; generic ffmpeg; no listening/visibility test; pink noise stands in for a library track. The audio marker needs ≥ 10.4 s of audio, so very short Reels carry the video channel only. This says nothing about any platform reading either channel.
