@@ -1,77 +1,199 @@
 {
-  "note": "Media files are NOT in the repository. Sources are used locally for lab tests only and are never redistributed. Licences are recorded as far as they could be verified; where unverified the item is local-test-only.",
-  "sources": {
-    "user": {
-      "file": "user.mp4",
-      "origin": "user-supplied upload (session-ephemeral)",
-      "sha256_prefix": "cc81f9d97e96230f",
-      "native": [
-        1280,
-        720
-      ],
-      "fps": 30,
-      "duration_s": 38.8,
-      "content": "dark monochrome kinetic typography, contains a person",
-      "licence": "owner-supplied, local use only"
-    },
-    "cockatoo": {
-      "file": "cockatoo.mp4",
-      "origin": "https://raw.githubusercontent.com/imageio/imageio-binaries/master/images/cockatoo.mp4",
-      "sha256_prefix": "5fde35f5a288ca86",
-      "native": [
-        1280,
-        720
-      ],
-      "fps": 20,
-      "duration_s": 14.0,
-      "content": "handheld natural footage, bird, indoor daylight, with audio",
-      "licence": "UNVERIFIED (distributed with the imageio test-image set); local test only"
-    },
-    "bbb": {
-      "file": "bbb.mp4",
-      "origin": "scikit-video 1.1.11 wheel skvideo/datasets/data/bigbuckbunny.mp4 (https://files.pythonhosted.org/ ... scikit_video-1.1.11-py2.py3-none-any.whl)",
-      "sha256_prefix": "f25b31f155970c46",
-      "native": [
-        1280,
-        720
-      ],
-      "fps": 25,
-      "duration_s": 5.3,
-      "content": "3D animation (Big Buck Bunny, Blender Foundation, CC-BY 3.0 as published by the project)",
-      "licence": "CC-BY 3.0 (Blender Foundation) for the film; the packaged excerpt was not independently verified"
-    },
-    "bikes": {
-      "file": "bikes.mp4",
-      "origin": "scikit-video 1.1.11 wheel skvideo/datasets/data/bikes.mp4",
-      "sha256_prefix": "91028f9d6c72cc81",
-      "native": [
-        640,
-        272
-      ],
-      "fps": 25,
-      "duration_s": 10.0,
-      "content": "aerial street footage, wide aspect, no audio",
-      "licence": "UNVERIFIED; local test only"
-    }
+ "note": "Media files are NOT in the repository. Sources are used locally for lab tests only and are never redistributed. Licences are recorded as far as they could be verified; where unverified the item is local-test-only.",
+ "sources": {
+  "user": {
+   "file": "user.mp4",
+   "origin": "user-supplied upload (session-ephemeral)",
+   "sha256_prefix": "cc81f9d97e96230f",
+   "native": [
+    1280,
+    720
+   ],
+   "fps": 30,
+   "duration_s": 38.8,
+   "content": "dark monochrome kinetic typography, contains a person",
+   "licence": "owner-supplied, local use only"
   },
-  "audio_sources": {
-    "user_audio": {
-      "file": "user.mp4 (audio track)",
-      "native": "AAC 48 kHz stereo",
-      "content": "music/voice mix from the user's video",
-      "licence": "owner-supplied, local use only"
-    },
-    "speech_diar": {
-      "file": "speech_diar.wav",
-      "origin": "https://raw.githubusercontent.com/tyiannak/pyAudioAnalysis/master/pyAudioAnalysis/data/diarizationExample.wav",
-      "native": "PCM 16 kHz mono, 42 s",
-      "content": "multi-speaker conversational speech",
-      "licence": "UNVERIFIED (file shipped in the Apache-2.0 pyAudioAnalysis repository); local test only"
-    },
-    "flite_speech": {
-      "file": "generated with ffmpeg lavfi flite",
-      "content": "synthetic text-to-speech, generated locally",
-      "licence": "generated, no third-party media"
-    }
+  "cockatoo": {
+   "file": "cockatoo.mp4",
+   "origin": "https://raw.githubusercontent.com/imageio/imageio-binaries/master/images/cockatoo.mp4",
+   "sha256_prefix": "5fde35f5a288ca86",
+   "native": [
+    1280,
+    720
+   ],
+   "fps": 20,
+   "duration_s": 14.0,
+   "content": "handheld natural footage, bird, indoor daylight, with audio",
+   "licence": "UNVERIFIED (distributed with the imageio test-image set); local test only"
+  },
+  "bbb": {
+   "file": "bbb.mp4",
+   "origin": "scikit-video 1.1.11 wheel skvideo/datasets/data/bigbuckbunny.mp4 (https://files.pythonhosted.org/ ... scikit_video-1.1.11-py2.py3-none-any.whl)",
+   "sha256_prefix": "f25b31f155970c46",
+   "native": [
+    1280,
+    720
+   ],
+   "fps": 25,
+   "duration_s": 5.3,
+   "content": "3D animation (Big Buck Bunny, Blender Foundation, CC-BY 3.0 as published by the project)",
+   "licence": "CC-BY 3.0 (Blender Foundation) for the film; the packaged excerpt was not independently verified"
+  },
+  "bikes": {
+   "file": "bikes.mp4",
+   "origin": "scikit-video 1.1.11 wheel skvideo/datasets/data/bikes.mp4",
+   "sha256_prefix": "91028f9d6c72cc81",
+   "native": [
+    640,
+    272
+   ],
+   "fps": 25,
+   "duration_s": 10.0,
+   "content": "aerial street footage, wide aspect, no audio",
+   "licence": "UNVERIFIED; local test only"
+  },
+  "car": {
+   "file": "car.mp4",
+   "origin": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/car-detection.mp4",
+   "sha256_prefix": "d31e0ebf194cc16e",
+   "native": [
+    768,
+    432
+   ],
+   "fps": 12.5,
+   "duration_s": 30.2,
+   "content": "fixed-camera traffic, with AAC audio",
+   "licence": "repository LICENSE = Creative Commons Attribution 4.0 (read 2026-12-12); per-video rights not independently verified; local test only, not redistributed",
+   "added_for": "EXP-042"
+  },
+  "pbc": {
+   "file": "pbc.mp4",
+   "origin": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/person-bicycle-car-detection.mp4",
+   "sha256_prefix": "452b11b7e0efbd01",
+   "native": [
+    768,
+    432
+   ],
+   "fps": 12,
+   "duration_s": 53.9,
+   "content": "street scene with people/bicycles/cars, 12 fps, AAC audio",
+   "licence": "repository LICENSE = Creative Commons Attribution 4.0 (read 2026-12-12); per-video rights not independently verified; local test only, not redistributed",
+   "added_for": "EXP-042"
+  },
+  "classroom": {
+   "file": "classroom.mp4",
+   "origin": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/classroom.mp4",
+   "sha256_prefix": "a69bd5e39ff0e742",
+   "native": [
+    1920,
+    1080
+   ],
+   "fps": 30,
+   "duration_s": 32.8,
+   "content": "indoor classroom, 1080p, yuvj420p (FULL range), no audio",
+   "licence": "repository LICENSE = Creative Commons Attribution 4.0 (read 2026-12-12); per-video rights not independently verified; local test only, not redistributed",
+   "added_for": "EXP-042"
+  },
+  "store": {
+   "file": "store.mp4",
+   "origin": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/store-aisle-detection.mp4",
+   "sha256_prefix": "3526fee39cac70d6",
+   "native": [
+    720,
+    404
+   ],
+   "fps": 59.94,
+   "duration_s": 65.4,
+   "content": "retail store aisle, 60 fps, AAC audio",
+   "licence": "repository LICENSE = Creative Commons Attribution 4.0 (read 2026-12-12); per-video rights not independently verified; local test only, not redistributed",
+   "added_for": "EXP-042"
+  },
+  "fruit": {
+   "file": "fruit.mp4",
+   "origin": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/fruit-and-vegetable-detection.mp4",
+   "sha256_prefix": "3b3b0ea658f4b581",
+   "native": [
+    960,
+    540
+   ],
+   "fps": 59.94,
+   "duration_s": 60.6,
+   "content": "close-up conveyor with produce, 60 fps, no audio",
+   "licence": "repository LICENSE = Creative Commons Attribution 4.0 (read 2026-12-12); per-video rights not independently verified; local test only, not redistributed",
+   "added_for": "EXP-042"
+  },
+  "faces": {
+   "file": "faces.mp4",
+   "origin": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/face-demographics-walking.mp4",
+   "sha256_prefix": "91af68da819a9c0c",
+   "native": [
+    768,
+    432
+   ],
+   "fps": 12,
+   "duration_s": 61.0,
+   "content": "people walking towards a camera, 12 fps, AAC audio",
+   "licence": "repository LICENSE = Creative Commons Attribution 4.0 (read 2026-12-12); per-video rights not independently verified; local test only, not redistributed",
+   "added_for": "EXP-042"
+  },
+  "bolt": {
+   "file": "bolt.mp4",
+   "origin": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/bolt-detection.mp4",
+   "sha256_prefix": "885ecc3333a93888",
+   "native": [
+    1024,
+    576
+   ],
+   "fps": 29.97,
+   "duration_s": 30.1,
+   "content": "industrial close-up of bolts, no audio",
+   "licence": "repository LICENSE = Creative Commons Attribution 4.0 (read 2026-12-12); per-video rights not independently verified; local test only, not redistributed",
+   "added_for": "EXP-042"
+  },
+  "classroom916": {
+   "file": "classroom916.mp4",
+   "origin": "local derivative of classroom.mp4 (vertical 9:16 stratum; same footage, NOT an independent content source)",
+   "native": [
+    576,
+    1024
+   ],
+   "fps": 30,
+   "content": "centre crop 608x1080 -> scale 576x1024 lanczos, libx264 crf12, no audio",
+   "licence": "as parent",
+   "added_for": "EXP-042"
+  },
+  "fruit916": {
+   "file": "fruit916.mp4",
+   "origin": "local derivative of fruit.mp4 (vertical 9:16 stratum; same footage, NOT an independent content source)",
+   "native": [
+    576,
+    1024
+   ],
+   "fps": 59.94,
+   "content": "centre crop 304x540 -> scale 576x1024 lanczos, libx264 crf12, no audio",
+   "licence": "as parent",
+   "added_for": "EXP-042"
   }
+ },
+ "audio_sources": {
+  "user_audio": {
+   "file": "user.mp4 (audio track)",
+   "native": "AAC 48 kHz stereo",
+   "content": "music/voice mix from the user's video",
+   "licence": "owner-supplied, local use only"
+  },
+  "speech_diar": {
+   "file": "speech_diar.wav",
+   "origin": "https://raw.githubusercontent.com/tyiannak/pyAudioAnalysis/master/pyAudioAnalysis/data/diarizationExample.wav",
+   "native": "PCM 16 kHz mono, 42 s",
+   "content": "multi-speaker conversational speech",
+   "licence": "UNVERIFIED (file shipped in the Apache-2.0 pyAudioAnalysis repository); local test only"
+  },
+  "flite_speech": {
+   "file": "generated with ffmpeg lavfi flite",
+   "content": "synthetic text-to-speech, generated locally",
+   "licence": "generated, no third-party media"
+  }
+ }
 }

@@ -1,0 +1,49 @@
+{
+  "id": "EXP-042",
+  "title": "Replication of the video marker (plain and pilot-geometry arms) on seven NEW independent sources plus two vertical derivatives",
+  "status": "pre-registered; this file is committed before the first marker is embedded in any of these sources. Selection: 7 of the 16 videos listed in the repository README were picked for content diversity (traffic, street, classroom, store, conveyor close-up, walking faces, industrial) from their thumbnails/names and probe metadata only; all 7 downloaded files are used and none was dropped or replaced afterwards.",
+  "evidence_scope": "local lab H0-H2 (own detectors, generic ffmpeg transforms). Says nothing about any platform (H3-H5 NOT TESTED). Visibility is reported only through the unvalidated proxies (PSNR_Y, SSIM_Y, Watson-style D), never as 'imperceptible'.",
+  "question": "Do the operating points (plain SS at alpha 8 / alpha 6, closed-set decoding) and the pilot geometry arm (pilot 1.5) established on four sources (EXP-029/033, one of them the user's own video) hold on seven sources with different content, resolution (432p..1080p), frame rate (12..60 fps), colour range (one full-range source) and on two vertical (9:16) derivatives?",
+  "sources": {
+    "car":       {"file": "car.mp4",       "origin": "intel-iot-devkit/sample-videos car-detection.mp4",                    "starts": [2, 14]},
+    "pbc":       {"file": "pbc.mp4",       "origin": "intel-iot-devkit/sample-videos person-bicycle-car-detection.mp4",     "starts": [5, 30]},
+    "classroom": {"file": "classroom.mp4", "origin": "intel-iot-devkit/sample-videos classroom.mp4 (1920x1080, yuvj420p = full range)", "starts": [4, 20]},
+    "store":     {"file": "store.mp4",     "origin": "intel-iot-devkit/sample-videos store-aisle-detection.mp4",            "starts": [5, 40]},
+    "fruit":     {"file": "fruit.mp4",     "origin": "intel-iot-devkit/sample-videos fruit-and-vegetable-detection.mp4",    "starts": [5, 35]},
+    "faces":     {"file": "faces.mp4",     "origin": "intel-iot-devkit/sample-videos face-demographics-walking.mp4",        "starts": [5, 40]},
+    "bolt":      {"file": "bolt.mp4",      "origin": "intel-iot-devkit/sample-videos bolt-detection.mp4",                   "starts": [3, 18]},
+    "classroom916": {"file": "classroom916.mp4", "origin": "derivative of classroom.mp4: centre crop 608x1080 -> scale 576x1024 (lanczos), crf12 (vertical stratum; same footage as classroom, NOT an independent content source)", "starts": [4]},
+    "fruit916":  {"file": "fruit916.mp4",  "origin": "derivative of fruit.mp4: centre crop 304x540 -> scale 576x1024 (lanczos), crf12 (vertical stratum; same footage as fruit)", "starts": [5]}
+  },
+  "landscape_sources": ["car", "pbc", "classroom", "store", "fruit", "faces", "bolt"],
+  "vertical_sources": ["classroom916", "fruit916"],
+  "licence_note": "the repository LICENSE file is Creative Commons Attribution 4.0 (read 2026-12-12); per-video rights were not independently verified, so the files are used locally only, never redistributed, never committed (see experiments/corpus/MANIFEST.json).",
+  "clip_s": 3.0,
+  "export_crf": 18,
+  "plain_arms": [
+    {"name": "a8",  "alpha": 8.0, "n_pos": 10, "floor": 0.05},
+    {"name": "a6",  "alpha": 6.0, "n_pos": 10, "floor": 0.05}
+  ],
+  "plain_transforms": ["crf28", "crf33", "crf36", "scale75_crf28", "fps24_crf28", "abr_x0.667_800k", "abr_x0.5_400k"],
+  "mild": ["crf28", "scale75_crf28", "fps24_crf28"],
+  "harsh": ["crf36", "abr_x0.5_400k"],
+  "geo_arm": {"name": "pilot1.5", "alpha": 8.0, "n_pos": 10, "floor": 0.05, "pilot_amp": 1.5, "K_pilots": 12},
+  "geo_transforms_core": ["hflip", "rot180", "rot90", "rot_p2", "rot_m5", "scale0.8_pad", "zoom1.25", "crop916", "screen_record"],
+  "geo_base_arm": "the a8 plain file decoded with decode_file + decode_aligned + closed-set (no sync), as in EXP-033's base arm",
+  "decoders": "blind exact (CRC + all 48 bits) and closed-set identification (N = 1000 ids, 6 per-file decoy keys, family-wise alpha 1e-3, per-file null scale; pipeline.decode_closed_set); pilot arm via pipeline.decode_geometric as in EXP-033. Primary success criterion = closed-set hit (accepted AND id correct); the blind exact rate is reported alongside.",
+  "controls": "for every clip: the unmarked export through crf28, crf36, rot_p2, hflip, screen_record decoded with the true key (closed-set, per-file null) and, for the plain arm, with 1 wrong key; counts of acceptances (a wrong id or an accepted unmarked decode is a false positive); pilot-arm controls use decode_geometric with 8 extra decoy keys",
+  "visibility_proxies": "PSNR_Y / SSIM_Y / size ratio of each marked export vs its unmarked export (metrics.compare) and the Watson-style D from perceptual.video_visibility (step 6, max 8 frames) for a8, a6 and pilot1.5; unvalidated proxies",
+  "seed": 42042,
+  "key_prefix": "exp042",
+  "hypotheses": {
+    "H_N1": "Plain a8, MILD transforms (crf28, scale75_crf28, fps24_crf28): pooled closed-set hit rate over the 14 landscape clips (n = 42 cells) is >= 90%. Falsified if < 80%. Per-source rates (n = 6 each) are reported; a source with < 5/6 is flagged as a failure source (not a falsification by itself).",
+    "H_N2": "Plain a8, HARSH transforms (crf36, abr_x0.5_400k): pooled closed-set hit rate over the 14 landscape clips (n = 28) is >= 70% (the clean EXP-029 harsh rate was 19/20 blind-exact on four sources; the new set includes 12-fps and 432p sources, so a lower bar is registered). Falsified if < 50%.",
+    "H_N3": "a6 vs a8 (paired exact McNemar, two-sided, all landscape cells x all 7 transforms, closed-set hit): no pre-registered direction; the test decides whether a6 is acceptable as a lower-visibility default (adopt a6 only if it is not significantly worse AND >= 85% on mild).",
+    "H_N4": "Pilot arm pilot1.5, geometric core set (9 transforms; crop916 only for sources with width >= 1000 as in EXP-033): pooled closed-set hit rate over all clips (landscape + vertical) is >= 80%, while the plain base arm on the same cells is <= 10%. Falsified if pilot1.5 < 60% or base > 25%. Failures by transform are reported (EXP-035 saw pip_75 failures on two sources).",
+    "H_N5": "Controls: 0 accepted closed-set decodes on unmarked clips and on wrong-key decodes (Wilson upper bound reported). Falsified by any wrong-id acceptance.",
+    "H_N6": "Full-range source: the classroom clips behave like the other sources: plain a8 mild >= 5/6 cells. (A descriptive probe of the range question that the clean-room implementer raised; limited vs full range is neutralised by the lab's read path, which converts to limited-range yuv420p.)",
+    "H_N7": "Visibility proxies (descriptive replication of EXP-032): the max/min ratio of the per-source mean Watson D at a8 across the 7 landscape sources is reported and compared with the EXP-032 clean-source value 1.9x; a fixed alpha is expected NOT to be a fixed visual cost (ratio > 1.5)."
+  },
+  "analysis": "rates per (source, arm, transform) with Wilson 95% intervals; pooled rates; exact McNemar; per-source failure list; proxies per source; every anomaly (crashes, ffmpeg errors) listed in the report; no cell is excluded after the run except for documented harness errors (counted).",
+  "limits": ["3-s clips only (short clips are the harder case; long clips decode more easily, EXP-013)", "generic ffmpeg transforms, not the Instagram pipeline", "sources are surveillance/demo-style footage (CC-BY sample videos), not Reels-style creator content", "two vertical derivatives share footage with their landscape parents"]
+}
