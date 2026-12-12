@@ -11,24 +11,31 @@ from reelmind_chip.spec import Params
 from reelmind_chip.embedder import embed_frame
 
 CONTENTS = [("user", 12.0), ("cockatoo", 5.0), ("bbb", 0.2), ("bikes", 3.5)]
-LEVELS = {"std_a3": {"alpha": 3.0}, "std_a4.5": {"alpha": 4.5}, "std_a6": {"alpha": 6.0}, "std_a8": {"alpha": 8.0}, "a4.5_pilot1.0": {"alpha": 4.5, "pilot": 1.0}}
-AUDIO_LEVELS_DB = [-50.0, -44.0, -38.0, -32.0, -26.0]   # -26 = old v1 working point; -32 = EXP-034 v2 default; lower = EXP-036 candidates
+# Video levels (names are experimenter-only; participants get opaque file names). Block-DCT spread spectrum at alpha 3/4.5/6/8 (alpha 4.5 is the
+# closed-set operating point of EXP-032, alpha 8 the blind-decoder default); "+K12" adds the pilot constellation of EXP-037/043 on top of alpha 8
+# (K12_a0.6 = candidate, K12_a1.0 = EXP-033 pilot1.0-class cost); "pilots_only" isolates the pilot visibility (no payload).
+LEVELS = {"std_a3": {"alpha": 3.0}, "std_a4.5": {"alpha": 4.5}, "std_a6": {"alpha": 6.0}, "std_a8": {"alpha": 8.0},
+          "a8_K12_0.6": {"alpha": 8.0, "pilot": 0.6, "K": 12}, "a8_K12_1.0": {"alpha": 8.0, "pilot": 1.0, "K": 12},
+          "pilots_only_K12_0.6": {"alpha": 0.0, "pilot": 0.6, "K": 12}}
+# Audio levels, dB re local RMS. -26 = old v1 working point, -32 = EXP-034 v2 default, -38/-44/-50 = EXP-036 sync-limited range; the
+# autotune (`--audio-db auto`, EXP-040) lands at about -46 dB on average (range roughly -50...-38 depending on the host), so -44/-50 cover it.
+AUDIO_LEVELS_DB = [-50.0, -44.0, -38.0, -32.0, -26.0]
 
 
-def build_video(out, rng):
+def build_video(out, rng, contents=None):
     os.makedirs(os.path.join(out, "media"), exist_ok=True); trials, key = [], []
-    for ci, (src, st) in enumerate(CONTENTS):
+    for ci, (src, st) in enumerate([c for c in CONTENTS if contents is None or c[0] in contents]):
         canvas = lab.native_canvas(src); W, H = canvas
         clip = os.path.join(out, f"_clip_{src}.mp4"); lab.make_clip(src, st, 3.0, clip, canvas)
         fps = video_io.probe(clip)["fps"]; unmarked = os.path.join(out, "media", f"{src}_orig.mp4")
         video_io.write_video(video_io.read_frames(clip), unmarked, W, H, fps, crf=18)
         bits = payload.pack(int(rng.integers(0, 1 << 28)))
         for lvl, cfg in LEVELS.items():
-            p = Params(key=f"kit-{src}", width=W, height=H, strength=cfg["alpha"], n_pos=10, masking=True, mask_floor=0.05, fec=True)
+            p = Params(key=f"kit-{src}", width=W, height=H, strength=max(cfg["alpha"], 1.0), n_pos=10, masking=True, mask_floor=0.05, fec=True)
             def emb(y, i, p=p, cfg=cfg):
-                o = embed_frame(y, bits, p, i)
+                o = embed_frame(y, bits, p, i) if cfg["alpha"] > 0 else y
                 if cfg.get("pilot"):
-                    o = np.clip(np.rint(G.embed_pilots(o.astype(np.float32), y, p.key, cfg["pilot"], 12)), 0, 255).astype(np.uint8)
+                    o = np.clip(np.rint(G.embed_pilots(o.astype(np.float32), y, p.key, cfg["pilot"], cfg.get("K", 12), band=(0.075, 0.26))), 0, 255).astype(np.uint8)
                 return o
             m = os.path.join(out, "media", f"{src}_{lvl}.mp4"); lab.mark_clip(clip, m, emb, W, H, crf=18, fps=fps)
             side = rng.choice(["left", "right"]); tid = f"v{ci}_{lvl}"
@@ -66,9 +73,10 @@ def build_audio(out, rng):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--seed", type=int, default=7); ap.add_argument("--video-only", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--seed", type=int, default=7); ap.add_argument("--video-only", action="store_true")
+    ap.add_argument("--contents", help="comma-separated subset of the lab contents (smoke tests)"); a = ap.parse_args()
     rng = np.random.default_rng(a.seed); os.makedirs(a.out, exist_ok=True)
-    vt, vk = build_video(a.out, rng); at, ak = ([], []) if a.video_only else build_audio(a.out, rng)
+    vt, vk = build_video(a.out, rng, a.contents.split(",") if a.contents else None); at, ak = ([], []) if a.video_only else build_audio(a.out, rng)
     json.dump({"video": vt, "audio": at}, open(os.path.join(a.out, "trials.json"), "w"))
     json.dump({"trials": vk + ak, "seed": a.seed}, open(os.path.join(a.out, "key.json"), "w"))
     for t in ("index.html", "audio.html"):

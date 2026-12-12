@@ -1,0 +1,128 @@
+{
+ "H_N1 a8 mild": {
+  "closed": [
+   42,
+   42
+  ],
+  "exact": [
+   42,
+   42
+  ],
+  "verdict": "supported",
+  "failure_sources": []
+ },
+ "H_N2 a8 harsh": {
+  "closed": [
+   28,
+   28
+  ],
+  "exact": [
+   26,
+   28
+  ],
+  "verdict": "supported"
+ },
+ "H_N3": {
+  "a8_only": 0,
+  "a6_only": 0,
+  "p": 1.0,
+  "a6_mild": [
+   42,
+   42
+  ],
+  "a8_all": [
+   98,
+   98
+  ],
+  "a6_all": [
+   98,
+   98
+  ],
+  "a6_acceptable": true
+ },
+ "H_N4": {
+  "pilot": [
+   130,
+   132
+  ],
+  "base": [
+   0,
+   132
+  ],
+  "verdict": "supported",
+  "failures": [
+   [
+    "classroom",
+    4,
+    "screen_record",
+    true
+   ],
+   [
+    "classroom",
+    20,
+    "screen_record",
+    true
+   ]
+  ],
+  "by_transform": {
+   "hflip": [
+    16,
+    16
+   ],
+   "rot180": [
+    16,
+    16
+   ],
+   "rot90": [
+    16,
+    16
+   ],
+   "rot_p2": [
+    16,
+    16
+   ],
+   "rot_m5": [
+    16,
+    16
+   ],
+   "scale0.8_pad": [
+    16,
+    16
+   ],
+   "zoom1.25": [
+    16,
+    16
+   ],
+   "screen_record": [
+    14,
+    16
+   ],
+   "crop916": [
+    4,
+    4
+   ]
+  }
+ },
+ "H_N5": {
+  "controls": 96,
+  "accepted": 0,
+  "tests": 328,
+  "wilson_hi": 0.01157660763448585
+ },
+ "H_N6": [
+  6,
+  6
+ ],
+ "H_N7": {
+  "ratio": 4.498790276801559,
+  "D": {
+   "car": 2.5095116308122734,
+   "pbc": 2.203882750763225,
+   "classroom": 3.767233387622724,
+   "store": 7.207803102824036,
+   "fruit": 3.0398057358067536,
+   "faces": 2.8895016456397524,
+   "bolt": 9.91480629034427
+  }
+ }
+}
