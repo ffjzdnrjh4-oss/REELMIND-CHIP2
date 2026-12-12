@@ -61,6 +61,8 @@ Read only the references required by the task, but always read the applicable so
 | ML engineering / model lifecycle | `.claude/skills/mle-workflow/SKILL.md` + `.claude/skills/ml-adoption-playbook/SKILL.md` |
 | Final verification after implementation | `.claude/skills/verification-loop/SKILL.md` |
 | Agent-driven implementation / eval-first workflow | `.claude/skills/agentic-engineering/SKILL.md` |
+| Autonomous research-to-prototype orchestration | `.claude/skills/reelmind-autonomous-rd/SKILL.md` + `docs/RESEARCH_TOOLCHAIN.md` |
+| Bounded metric-driven iteration | `.claude/skills/autoresearch/SKILL.md` + `.claude/commands/autoresearch.md` |
 | Tool / model / external Skill choice | `references/trusted-skills-tools-and-models.md` |
 
 Do not load every reference by default. Use progressive disclosure: start with this routing table, then open the smallest relevant set of materials.
