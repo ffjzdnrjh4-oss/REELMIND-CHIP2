@@ -1,0 +1,107 @@
+{
+ "id": "EXP-019",
+ "title": "Equal-visibility-proxy comparison of band/position count (V_rel = 1)",
+ "preregistered_before_any_run": true,
+ "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+ "motivation": "EXP-018: low n_pos 2 is the most robust at equal energy but more visible by the analytic proxy; mid n_pos 2/3 are less visible. Compare arms at equal proxy V_rel = 1.0 (the reference arm mid n10 alpha 8) and add a third content from a different scene to check content dependence of the low band (host interference).",
+ "source": {
+  "sha256_prefix": "cc81f9d97e96230f",
+  "stored_in_repo": false
+ },
+ "contents": {
+  "real_portrait": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "user video from 24 s, crop=405:720 centre, scale=1080:1920 bicubic, first D seconds"
+  },
+  "real_portrait_inv": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "same, then negate"
+  },
+  "real_portrait_b": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "user video from 8 s (different scene), crop=405:720 centre, scale 1080:1920 bicubic, first 3 s"
+  }
+ },
+ "durations_s": [
+  3
+ ],
+ "export": {
+  "codec": "libx264",
+  "crf": 18,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "ss_base": {
+  "n_pos": 10,
+  "masking": true,
+  "temporal": "static",
+  "fec": true
+ },
+ "conditions": [
+  {
+   "band": "mid",
+   "n_pos": 10,
+   "alpha": 8.0,
+   "floor": 0.05
+  },
+  {
+   "band": "mid",
+   "n_pos": 3,
+   "alpha": 11.25,
+   "floor": 0.05
+  },
+  {
+   "band": "mid",
+   "n_pos": 2,
+   "alpha": 14.35,
+   "floor": 0.05
+  },
+  {
+   "band": "low",
+   "n_pos": 3,
+   "alpha": 8.45,
+   "floor": 0.05
+  },
+  {
+   "band": "low",
+   "n_pos": 2,
+   "alpha": 10.79,
+   "floor": 0.05
+  }
+ ],
+ "transforms": [
+  "abr_720w_400k",
+  "abr_540w_400k",
+  "abr_360w_400k",
+  "x264_crf38"
+ ],
+ "trials_per_content": 3,
+ "seed": 19019,
+ "key_prefix": "d19",
+ "hypotheses": {
+  "H_E1": "At equal V_rel = 1, low n_pos 2 recovers at least 6 more files than mid n_pos 10, pooled over the 4 transforms (36 files per arm).",
+  "H_E2": "At equal V_rel = 1, low n_pos 2 recovers at least as many files as mid n_pos 2 on every one of the three contents (no content on which the low band breaks).",
+  "H_E3": "Descriptive: PSNR_Y, SSIM_Y, size per arm at equal V_rel."
+ },
+ "controls": "wrong-key decode on every marked file; unmarked export of each content x duration through each transform decoded with 2 keys.",
+ "stop_rules": "Single run; no re-tuning.",
+ "known_limitations": [
+  "3-s clips, one source video",
+  "V is a crude proxy",
+  "equal energy not equal visibility",
+  "generic x264",
+  "n=8 per cell",
+  "local only"
+ ],
+ "energy": "alpha chosen so that V_rel = 1.0 for every arm (V as defined in EXP-018)",
+ "visibility_proxy": "V = sqrt(sum_j (alpha/Q_j)^2) with Q the JPEG luminance quantisation table entry at each used DCT position (u,v), normalised to V of the EXP-017 reference arm (mid, n_pos 10, alpha 8) = 1. An analytic ASSUMPTION-LEVEL proxy for contrast sensitivity; not validated against human viewers. Masking gain not included."
+}
