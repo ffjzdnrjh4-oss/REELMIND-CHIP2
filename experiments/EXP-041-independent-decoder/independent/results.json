@@ -1,0 +1,146 @@
+[
+ {
+  "file": "V01.mp4",
+  "detected": true,
+  "content_id": 178278395,
+  "notes": "native=1280x720 frames=90 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V02.mp4",
+  "detected": true,
+  "content_id": 222481162,
+  "notes": "native=1280x720 frames=90 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V03.mp4",
+  "detected": true,
+  "content_id": 190059122,
+  "notes": "native=1280x720 frames=60 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V04.mp4",
+  "detected": true,
+  "content_id": 68232705,
+  "notes": "native=960x540 frames=75 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V05.mp4",
+  "detected": true,
+  "content_id": 89629401,
+  "notes": "native=640x272 frames=74 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V06.mp4",
+  "detected": true,
+  "content_id": 47366214,
+  "notes": "native=852x480 frames=90 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V07.mp4",
+  "detected": true,
+  "content_id": 261801603,
+  "notes": "native=1280x720 frames=90 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V08.mp4",
+  "detected": true,
+  "content_id": 224431863,
+  "notes": "native=1280x720 frames=72 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V09.mp4",
+  "detected": true,
+  "content_id": 17691867,
+  "notes": "native=1280x720 frames=75 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V10.mp4",
+  "detected": true,
+  "content_id": 134364950,
+  "notes": "native=480x204 frames=74 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V11.mp4",
+  "detected": true,
+  "content_id": 264782834,
+  "notes": "native=1280x720 frames=90 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V12.mp4",
+  "detected": true,
+  "content_id": 90154310,
+  "notes": "native=1280x720 frames=75 scaler=bicubic stat=baseline"
+ },
+ {
+  "file": "V13.mp4",
+  "detected": false,
+  "content_id": null,
+  "notes": "no valid payload (CRC/version) with any statistic; native=1280x720 frames=75"
+ },
+ {
+  "file": "V14.mp4",
+  "detected": false,
+  "content_id": null,
+  "notes": "no valid payload (CRC/version) with any statistic; native=1280x720 frames=90"
+ },
+ {
+  "file": "A01.m4a",
+  "detected": true,
+  "content_id": 59023185,
+  "notes": "prep=white+env sync=pre z=30.7 start=0 (0.000s) repeats=False slots/sym>=1"
+ },
+ {
+  "file": "A02.m4a",
+  "detected": true,
+  "content_id": 179407982,
+  "notes": "prep=white+env sync=pre z=25.8 start=0 (0.000s) repeats=False slots/sym>=1"
+ },
+ {
+  "file": "A03.mp3",
+  "detected": true,
+  "content_id": 135249484,
+  "notes": "prep=white+env sync=pre z=23.6 start=0 (0.000s) repeats=False slots/sym>=1"
+ },
+ {
+  "file": "A04.m4a",
+  "detected": true,
+  "content_id": 250833561,
+  "notes": "prep=white+env sync=pre z=18.3 start=0 (0.000s) repeats=False slots/sym>=1"
+ },
+ {
+  "file": "A05.wav",
+  "detected": true,
+  "content_id": 208881557,
+  "notes": "prep=white+env sync=pre z=11.7 start=0 (0.000s) repeats=False slots/sym>=1"
+ },
+ {
+  "file": "A06.m4a",
+  "detected": true,
+  "content_id": 194541113,
+  "notes": "prep=white+env sync=pre z=30.9 start=0 (0.000s) repeats=False slots/sym>=1"
+ },
+ {
+  "file": "A07.m4a",
+  "detected": true,
+  "content_id": 103805345,
+  "notes": "prep=white+env sync=pre z=17.3 start=0 (0.000s) repeats=False slots/sym>=1"
+ },
+ {
+  "file": "A08.m4a",
+  "detected": true,
+  "content_id": 248046501,
+  "notes": "prep=white+env sync=pre z=20.5 start=0 (0.000s) repeats=False slots/sym>=1"
+ },
+ {
+  "file": "A09.m4a",
+  "detected": false,
+  "content_id": null,
+  "notes": "no valid payload (CRC/version) after 62 sync/despread hypotheses"
+ },
+ {
+  "file": "A10.m4a",
+  "detected": false,
+  "content_id": null,
+  "notes": "no valid payload (CRC/version) after 54 sync/despread hypotheses"
+ }
+]

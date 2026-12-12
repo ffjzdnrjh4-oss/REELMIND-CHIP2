@@ -1,0 +1,198 @@
+{
+ "video": {
+  "V01": {
+   "id": 178278395,
+   "role": "marked",
+   "src": "user",
+   "start": 12,
+   "transform": "none",
+   "true_key": "indep-key-V01-1024511945"
+  },
+  "V02": {
+   "id": 222481162,
+   "role": "marked",
+   "src": "user",
+   "start": 22,
+   "transform": "crf28",
+   "true_key": "indep-key-V02-824560803"
+  },
+  "V03": {
+   "id": 190059122,
+   "role": "marked",
+   "src": "cockatoo",
+   "start": 0.5,
+   "transform": "crf33",
+   "true_key": "indep-key-V03-135260059"
+  },
+  "V04": {
+   "id": 68232705,
+   "role": "marked",
+   "src": "bbb",
+   "start": 0.2,
+   "transform": "scale75_crf28",
+   "true_key": "indep-key-V04-887971695"
+  },
+  "V05": {
+   "id": 89629401,
+   "role": "marked",
+   "src": "bikes",
+   "start": 3.5,
+   "transform": "crf28",
+   "true_key": "indep-key-V05-911684196"
+  },
+  "V06": {
+   "id": 47366214,
+   "role": "marked",
+   "src": "user",
+   "start": 12,
+   "transform": "abr_x0.667_800k",
+   "true_key": "indep-key-V06-375576461"
+  },
+  "V07": {
+   "id": 261801603,
+   "role": "marked",
+   "src": "user",
+   "start": 22,
+   "transform": "crf36",
+   "true_key": "indep-key-V07-549121484"
+  },
+  "V08": {
+   "id": 224431863,
+   "role": "marked",
+   "src": "cockatoo",
+   "start": 0.5,
+   "transform": "fps24_crf28",
+   "true_key": "indep-key-V08-646929350"
+  },
+  "V09": {
+   "id": 17691867,
+   "role": "marked",
+   "src": "bbb",
+   "start": 0.2,
+   "transform": "crf33",
+   "true_key": "indep-key-V09-363822291"
+  },
+  "V10": {
+   "id": 134364950,
+   "role": "marked",
+   "src": "bikes",
+   "start": 3.5,
+   "transform": "scale75_crf28",
+   "true_key": "indep-key-V10-667659539"
+  },
+  "V11": {
+   "id": 264782834,
+   "role": "marked",
+   "src": "user",
+   "start": 22,
+   "transform": "none",
+   "true_key": "indep-key-V11-786499429"
+  },
+  "V12": {
+   "id": 90154310,
+   "role": "marked",
+   "src": "bbb",
+   "start": 0.2,
+   "transform": "crf28",
+   "true_key": "indep-key-V12-924586500"
+  },
+  "V13": {
+   "id": null,
+   "role": "unmarked",
+   "src": "bbb",
+   "start": 0.2,
+   "transform": "crf28",
+   "true_key": "indep-key-V13-362736180"
+  },
+  "V14": {
+   "id": null,
+   "role": "wrongkey",
+   "src": "user",
+   "start": 12,
+   "transform": "crf28",
+   "true_key": "indep-key-V14-460945816"
+  }
+ },
+ "audio": {
+  "A01": {
+   "id": 59023185,
+   "role": "marked",
+   "host": "user_a",
+   "level_db": -26,
+   "codec": "aac64",
+   "true_key": "indep-akey-A01-637997357"
+  },
+  "A02": {
+   "id": 179407982,
+   "role": "marked",
+   "host": "flite",
+   "level_db": -26,
+   "codec": "aac64",
+   "true_key": "indep-akey-A02-1047626204"
+  },
+  "A03": {
+   "id": 135249484,
+   "role": "marked",
+   "host": "tonal",
+   "level_db": -26,
+   "codec": "mp3_64",
+   "true_key": "indep-akey-A03-996291939"
+  },
+  "A04": {
+   "id": 250833561,
+   "role": "marked",
+   "host": "speech_a",
+   "level_db": -20,
+   "codec": "aac64",
+   "true_key": "indep-akey-A04-62795080"
+  },
+  "A05": {
+   "id": 208881557,
+   "role": "marked",
+   "host": "speech_b",
+   "level_db": -26,
+   "codec": "none",
+   "true_key": "indep-akey-A05-821435924"
+  },
+  "A06": {
+   "id": 194541113,
+   "role": "marked",
+   "host": "user_b",
+   "level_db": -26,
+   "codec": "aac128",
+   "true_key": "indep-akey-A06-169162764"
+  },
+  "A07": {
+   "id": 103805345,
+   "role": "marked",
+   "host": "flite",
+   "level_db": -32,
+   "codec": "aac64",
+   "true_key": "indep-akey-A07-298008732"
+  },
+  "A08": {
+   "id": 248046501,
+   "role": "marked",
+   "host": "tonal",
+   "level_db": -32,
+   "codec": "aac128",
+   "true_key": "indep-akey-A08-626679019"
+  },
+  "A09": {
+   "id": null,
+   "role": "unmarked",
+   "host": "user_a",
+   "level_db": -26,
+   "codec": "aac64",
+   "true_key": "indep-akey-A09-836871039"
+  },
+  "A10": {
+   "id": null,
+   "role": "wrongkey",
+   "host": "flite",
+   "level_db": -26,
+   "codec": "aac64",
+   "true_key": "indep-akey-A10-186193331"
+  }
+ }
+}
