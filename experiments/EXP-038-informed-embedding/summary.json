@@ -1,0 +1,12 @@
+{
+ "rel_ser_reduction_pct": -7.476635514018696,
+ "sign_test_p": 0.2890625,
+ "harsh_closed": {
+  "inf6": 18,
+  "plain6": 18,
+  "plain8": 18
+ },
+ "dD_pct": 0.12212649409455434,
+ "dSize_pct": -0.06407045947661727,
+ "adopt": false
+}
