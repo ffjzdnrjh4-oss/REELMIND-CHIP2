@@ -12,7 +12,7 @@ from reelmind_chip.embedder import embed_frame
 
 CONTENTS = [("user", 12.0), ("cockatoo", 5.0), ("bbb", 0.2), ("bikes", 3.5)]
 LEVELS = {"std_a3": {"alpha": 3.0}, "std_a4.5": {"alpha": 4.5}, "std_a6": {"alpha": 6.0}, "std_a8": {"alpha": 8.0}, "a4.5_pilot1.0": {"alpha": 4.5, "pilot": 1.0}}
-AUDIO_LEVELS_DB = [-32.0, -26.0, -20.0]
+AUDIO_LEVELS_DB = [-50.0, -44.0, -38.0, -32.0, -26.0]   # -26 = old v1 working point; -32 = EXP-034 v2 default; lower = EXP-036 candidates
 
 
 def build_video(out, rng):
@@ -42,21 +42,26 @@ def build_video(out, rng):
 
 
 def build_audio(out, rng):
-    from reelmind_chip import audio_marker as AM
+    """ABX trials: original vs the v2/v1-identical embedding at AUDIO_LEVELS_DB on three host types (music/voice mix, speech, synthetic speech);
+    each trial plays 7 s inside the marked 10.4 s layout. Uses the local excerpts built by experiments/EXP-034-audio-whitened/make_sources.py."""
+    from reelmind_chip import audio_v2 as A2
+    src_dir = "/tmp/aud_corpus"
+    if not os.path.exists(os.path.join(src_dir, "user_a.f32")):
+        subprocess.run([sys.executable, os.path.join(ROOT, "experiments", "EXP-034-audio-whitened", "make_sources.py")], check=True)
     os.makedirs(os.path.join(out, "audio"), exist_ok=True); fs = 48000; trials, key = [], []
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", lab.corpus_path("user"), "-vn", "-ac", "1", "-ar", str(fs), "-f", "f32le", "-"], capture_output=True).stdout
-    x = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
     for li, db in enumerate(AUDIO_LEVELS_DB):
-        for k in range(3):
-            start = int((2 + 12 * k) * fs); seg = x[start:start + 12 * fs]
-            y = AM.embed(seg, fs, payload.pack(int(rng.integers(0, 1 << 28))), f"kit-a{k}", db)
-            peak = max(np.abs(seg).max(), np.abs(y).max(), 1.0); a, b = (seg / peak * 0.9), (y / peak * 0.9)
-            ta, tb = f"audio/o_{li}_{k}.wav", f"audio/m_{li}_{k}.wav"
-            for name, sig in ((ta, a), (tb, b)):
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(fs), "-ac", "1", "-i", "-", "-t", "8", "-c:a", "pcm_s16le", os.path.join(out, name)], input=sig[: 8 * fs].astype(np.float32).tobytes(), check=True)
-            xis = str(rng.choice(["A", "B"])); tid = f"a{li}_{k}"
-            trials.append({"id": tid, "kind": "audio_abx", "A": ta, "B": tb, "X": ta if xis == "A" else tb})
-            key.append({"id": tid, "kind": "audio_abx", "level": f"audio_{db:g}dB", "x_is": xis})
+        for si, name in enumerate(("user_a", "speech_a", "flite")):
+            x = np.fromfile(os.path.join(src_dir, name + ".f32"), dtype=np.float32).astype(np.float64)
+            y = A2.embed(x, fs, payload.pack(int(rng.integers(0, 1 << 28))), f"kit-a{si}", db)
+            for j in range(2):
+                s0 = int((0.5 + 2.5 * j) * fs); seg, ym = x[s0:s0 + 7 * fs], y[s0:s0 + 7 * fs]
+                peak = max(np.abs(seg).max(), np.abs(ym).max(), 1.0); a_, b_ = (seg / peak * 0.9), (ym / peak * 0.9)
+                ta, tb = f"audio/o_{li}_{si}_{j}.wav", f"audio/m_{li}_{si}_{j}.wav"
+                for nm, sig in ((ta, a_), (tb, b_)):
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(fs), "-ac", "1", "-i", "-", "-c:a", "pcm_s16le", os.path.join(out, nm)], input=sig.astype(np.float32).tobytes(), check=True)
+                xis = str(rng.choice(["A", "B"])); tid = f"a{li}_{si}_{j}"
+                trials.append({"id": tid, "kind": "audio_abx", "A": ta, "B": tb, "X": ta if xis == "A" else tb})
+                key.append({"id": tid, "kind": "audio_abx", "level": f"audio_{db:g}dB", "host": name, "x_is": xis})
     return trials, key
 
 
@@ -78,6 +83,14 @@ def main():
         os.replace(os.path.join(a.out, old), os.path.join(a.out, new))
     for t in vt:
         t["left"], t["right"] = opaque[t["left"]], opaque[t["right"]]
+    aop = {}
+    for t in at:                                           # opaque audio names too (the level index is otherwise visible in the file name)
+        for k in ("A", "B"):
+            aop.setdefault(t[k], "audio/x%03d.wav" % len(aop))
+    for old, new in aop.items():
+        os.replace(os.path.join(a.out, old), os.path.join(a.out, new))
+    for t in at:
+        t["X"] = aop[t["X"]]; t["A"] = aop[t["A"]]; t["B"] = aop[t["B"]]
     json.dump({"video": vt, "audio": at}, open(os.path.join(a.out, "trials.json"), "w"))
     print("kit written to", a.out, "- give participants everything EXCEPT key.json")
 

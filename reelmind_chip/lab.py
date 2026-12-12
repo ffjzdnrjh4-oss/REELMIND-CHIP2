@@ -39,11 +39,15 @@ def make_clip(name, start, dur, out, canvas=None, fps=None, crop_to_canvas=True)
             vf.append(f"scale={W}:{H}:flags=bicubic")
     if fps:
         vf.append(f"fps={fps}")
-    cmd = FF + ["-ss", str(start), "-i", corpus_path(name), "-t", str(dur)]
+    # OUTPUT-side seek (-ss after -i): the decoder runs from the start of the file. Input-side seek into the 4:4:4 cockatoo source produced
+    # "error while decoding MB ..." concealment glitches (EXP-029..033 cockatoo@5 and @10 were affected; see experiments/ERRATA-cockatoo-seek.md).
+    cmd = FF + ["-i", corpus_path(name), "-ss", str(start), "-t", str(dur)]
     if vf:
         cmd += ["-vf", ",".join(vf)]
     cmd += ["-an", "-c:v", "libx264", "-preset", "medium", "-crf", "10", "-pix_fmt", "yuv420p", out]
-    subprocess.run(cmd, check=True)
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode or "error while decoding" in r.stderr:
+        raise RuntimeError(f"make_clip({name}, {start}): decode errors in the source excerpt: " + r.stderr[-300:])
     return (W, H)
 
 
@@ -144,7 +148,13 @@ def wilson(k, n, z=1.96):
 
 
 def load_rows(path):
-    return [json.loads(l) for l in open(path) if l.strip() and json.loads(l).get("kind") != "env"]
+    """Rows of a results.jsonl. Env var REELMIND_EXCLUDE="source:start,source:start" drops rows of those clips (used to re-analyse without the
+    clips found to be corrupted by input-side seeking, experiments/ERRATA-cockatoo-seek.md)."""
+    ex = {tuple(x.split(":")) for x in os.environ.get("REELMIND_EXCLUDE", "").split(",") if x}
+    rows = [json.loads(l) for l in open(path) if l.strip() and json.loads(l).get("kind") != "env"]
+    if ex:
+        rows = [r for r in rows if (str(r.get("source")), str(r.get("start"))) not in ex]
+    return rows
 
 
 def mcnemar_exact(b, c):
