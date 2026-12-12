@@ -150,9 +150,24 @@ def build_jobs(only=None):
     return jobs
 
 
+def completed_jobs():
+    """(source, start, arm) of jobs whose rows are already in a results*.jsonl next to this file (a job returns all its rows at once; its quality row marks it complete).
+    Used to resume after the worker process was killed (EXP-042 lost 16 of 48 jobs to a session restart)."""
+    import glob
+    done = set()
+    for f in glob.glob(os.path.join(HERE, "results*.jsonl")):
+        for line in open(f):
+            if line.strip():
+                r = json.loads(line)
+                if r.get("kind") == "quality": done.add((r["source"], r["start"], r["arm"]))
+    return done
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--workers", type=int, default=3); ap.add_argument("--only", default=""); ap.add_argument("--out", default=os.path.join(HERE, "results.jsonl")); ap.add_argument("--mem-gb", type=float, default=6.0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--skip-done", action="store_true", help="skip jobs already present in results*.jsonl (resume)"); ap.add_argument("--workers", type=int, default=3); ap.add_argument("--only", default=""); ap.add_argument("--out", default=os.path.join(HERE, "results.jsonl")); ap.add_argument("--mem-gb", type=float, default=6.0); a = ap.parse_args()
     only = [s for s in a.only.split(",") if s]; jobs = build_jobs(only)
+    if a.skip_done:
+        done = completed_jobs(); jobs = [j for j in jobs if (j["src"], j["start"], j["arm"]["name"]) not in done]; print(len(jobs), "jobs left after skipping completed ones", flush=True)
     lab.run_jobs(jobs, job, a.out, a.workers, header=lab.env_header({"exp": "EXP-042", "jobs": len(jobs)}), label="rep", mem_gb=a.mem_gb)
     print("done")
 

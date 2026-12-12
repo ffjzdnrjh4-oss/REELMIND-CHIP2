@@ -30,6 +30,6 @@ By audio category (independent / reference of n): plain 3/3 of 3, start offset 6
 5. One implementer per round; 16 + 14 marked files; the geometry (pilot) stage, closed-set rules and fusion are not in the spec and not tested here.
 
 ## Decision
-- H2 statement upgraded: **two independently written clean-room decoders (different implementers, different sessions) recovered the payload on 36/36 marked test files that the specification covers (EXP-041 20/20, EXP-041b 30/30 incl. a −44 dB file) and produced 0 false detections on 24 controls** (local lab; partial isolation guarantees).
+- H2 statement upgraded: **two independently written clean-room decoders (different implementers, different sessions) recovered the payload on 50/50 marked test files that the specification covers (EXP-041 20/20, EXP-041b 30/30 incl. a −44 dB file) and produced 0 false detections on 24 controls** (local lab; partial isolation guarantees).
 - The reference audio detector gets a wider/negative-start search (EXP-044).
 - The spec (revision 2.1) is the document of record for a third implementation.
