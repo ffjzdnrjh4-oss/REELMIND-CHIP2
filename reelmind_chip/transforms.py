@@ -4,6 +4,7 @@ import os, subprocess, tempfile
 from dataclasses import dataclass
 
 X264 = lambda crf: ("-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-pix_fmt", "yuv420p", "-an")
+ABR = lambda b, m, buf: ("-c:v", "libx264", "-preset", "medium", "-b:v", b, "-maxrate", m, "-bufsize", buf, "-g", "60", "-pix_fmt", "yuv420p", "-an")
 SCALE75 = "scale=trunc(iw*0.75/2)*2:trunc(ih*0.75/2)*2:flags=bicubic"
 
 
@@ -37,6 +38,14 @@ CATALOG = {t.name: t for t in [
     _t("scale_0.5_crf23", "Downscale to 50% (bicubic) then H.264 CRF 23", ("-vf", "scale=trunc(iw*0.5/2)*2:trunc(ih*0.5/2)*2:flags=bicubic") + X264(23)),
     _t("scale_0.667_crf28", "Downscale to 2/3 (e.g. 1080x1920 -> 720x1280) then H.264 CRF 28",
        ("-vf", "scale=trunc(iw*2/3/2)*2:trunc(ih*2/3/2)*2:flags=bicubic") + X264(28)),
+    _t("abr_720w_1500k", "Portrait 1080x1920 -> 720x1280, H.264 one-pass ABR 1500k (maxrate 1800k, bufsize 3000k), GOP 60",
+       ("-vf", "scale=720:1280:flags=bicubic") + ABR("1500k", "1800k", "3000k")),
+    _t("abr_720w_800k", "Portrait -> 720x1280, H.264 ABR 800k (maxrate 1000k, bufsize 2000k)",
+       ("-vf", "scale=720:1280:flags=bicubic") + ABR("800k", "1000k", "2000k")),
+    _t("abr_540w_800k", "Portrait -> 540x960, H.264 ABR 800k (maxrate 1000k, bufsize 2000k)",
+       ("-vf", "scale=540:960:flags=bicubic") + ABR("800k", "1000k", "2000k")),
+    _t("abr_360w_400k", "Portrait -> 360x640, H.264 ABR 400k (maxrate 500k, bufsize 1000k)",
+       ("-vf", "scale=360:640:flags=bicubic") + ABR("400k", "500k", "1000k")),
     _t("combo_scale_fps_crf28", "Downscale 75% + 24 fps + H.264 CRF 28", ("-vf", SCALE75 + ",fps=24") + X264(28)),
 ]}
 

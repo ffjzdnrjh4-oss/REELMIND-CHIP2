@@ -1,0 +1,25 @@
+{
+  "id": "EXP-007",
+  "title": "Rate-controlled (ABR) low-bitrate re-encoding on a 9:16 canvas: platform-like delivery profiles",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+  "motivation": "EXP-001..006 used constant-quality (CRF) re-encodes. Real delivery uses rate-controlled encodes at lower resolution/bitrate. These ABR profiles are ILLUSTRATIVE stand-ins and are not claimed to replicate Instagram's ladder (which is not known to this project).",
+  "source": {"sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false},
+  "contents": {
+    "real_portrait":     {"canvas": [1080, 1920], "build": "user video 31-34 s, crop=405:720 centre, scale=1080:1920 bicubic (as EXP-005)"},
+    "real_portrait_inv": {"canvas": [1080, 1920], "build": "same, followed by negate"}
+  },
+  "export": {"codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p"},
+  "ss_base": {"n_pos": 10, "masking": true, "temporal": "static", "fec": true},
+  "conditions": [{"alpha": 8, "floor": 0.05}, {"alpha": 8, "floor": 0.35}, {"alpha": 10, "floor": 0.05}],
+  "transforms": ["abr_720w_1500k", "abr_720w_800k", "abr_540w_800k", "abr_360w_400k"],
+  "trials_per_content": 4, "seed": 9009, "key_prefix": "d7",
+  "hypotheses": {
+    "H_R1": "At alpha=8 (either floor), exact recovery on abr_720w_1500k and abr_540w_800k pooled over both contents is >= 14/16 per transform.",
+    "H_R2": "Descriptive: report the lowest-rate profile (abr_360w_400k, abr_720w_800k) results to locate the failure boundary; no pass threshold.",
+    "H_R3": "Descriptive: alpha=10 vs alpha=8 recovery and SSIM_Y/size at the boundary profiles."
+  },
+  "controls": "wrong-key decode on every marked file; unmarked export of both contents through each transform decoded with 2 keys.",
+  "stop_rules": "Single run; no re-tuning.",
+  "known_limitations": ["ABR profiles are generic x264 settings, not Instagram's", "One real source video", "Video channel only", "Local detection says nothing about H3"]
+}
