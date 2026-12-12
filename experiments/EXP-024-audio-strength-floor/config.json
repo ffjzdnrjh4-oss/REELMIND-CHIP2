@@ -1,0 +1,70 @@
+{
+ "id": "EXP-024",
+ "title": "Audio marker: weakest working strength (continuation of EXP-023, which saturated at -20 dB)",
+ "preregistered_before_any_run": true,
+ "evidence_stage_targeted": "H0-H2 on the audio channel only (local). H3/H4/H5 NOT TESTED. Instagram documents audio matching for originality (META-011); nothing documented reads a creator-defined audio marker. Audibility is NOT tested (objective SNR only).",
+ "source": {
+  "sha256_prefix": "cc81f9d97e96230f",
+  "stored_in_repo": false,
+  "audio": "AAC 48 kHz stereo of the user's video, mixed to mono"
+ },
+ "design": {
+  "segments_s": [
+   [
+    0,
+    14
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    24,
+    14
+   ]
+  ],
+  "keys_per_segment": 3,
+  "seed": 24024,
+  "key_prefix": "d24",
+  "marker": {
+   "band_hz": [
+    500,
+    4000
+   ],
+   "symbol_s": 0.09,
+   "preamble_symbols": 8,
+   "fec": "rate-1/2 K=7 soft Viterbi (same as video)",
+   "start_s": 0.4
+  },
+  "strength_db": [
+   -26,
+   -30,
+   -34,
+   -38
+  ],
+  "transforms": [
+   "none",
+   "aac_48k",
+   "aac_24k_22k05",
+   "mp3_128k",
+   "resample_16k",
+   "trim_0.3s"
+  ],
+  "decode": "blind: key + sample rate; preamble sync within +-2 s of the nominal start; CRC-16 + version rule"
+ },
+ "hypotheses": {
+  "H_A1": "At -30 dB exact recovery is >= 8/9 on none, aac_48k and mp3_128k.",
+  "H_A2": "Descriptive: lowest strength with >= 8/9 on every listed transform; objective SNR at that strength; failure pattern (BER/z) below it."
+ },
+ "controls": "unmarked excerpts through every transform decoded with 2 keys; wrong-key decode of every marked file.",
+ "stop_rules": "Single run; no re-tuning.",
+ "known_limitations": [
+  "one source recording (speech/music mix unknown), 3 segments",
+  "mono mix; stereo handling untested",
+  "SNR is not audibility; no listening test, no PESQ/ViSQOL",
+  "generic ffmpeg codecs",
+  "Reels audio is often replaced by library tracks, which removes this marker entirely",
+  "local only"
+ ],
+ "motivation": "EXP-023 was at ceiling at -20 dB (SNR 18.7 dB). Find where the marker stops working to quantify the margin and the lowest-SNR operating point."
+}

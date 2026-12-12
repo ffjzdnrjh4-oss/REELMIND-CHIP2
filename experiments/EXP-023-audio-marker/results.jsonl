@@ -1,0 +1,541 @@
+{"kind": "env", "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers", "python": "3.13.18", "numpy": "2.5.3", "src_sha256": "cc81f9d97e96230f4a5f28e9c89427bcbf2bf879e0d29ef45629f4a9ff00a8fa"}
+{"kind": "control_unmarked", "seg": 0, "transform": "none", "detected": false, "mean_abs_z": 0.806}
+{"kind": "control_unmarked", "seg": 0, "transform": "none", "detected": false, "mean_abs_z": 0.735}
+{"kind": "control_unmarked", "seg": 0, "transform": "aac_128k", "detected": false, "mean_abs_z": 0.795}
+{"kind": "control_unmarked", "seg": 0, "transform": "aac_128k", "detected": false, "mean_abs_z": 0.726}
+{"kind": "control_unmarked", "seg": 0, "transform": "aac_48k", "detected": false, "mean_abs_z": 0.724}
+{"kind": "control_unmarked", "seg": 0, "transform": "aac_48k", "detected": false, "mean_abs_z": 0.767}
+{"kind": "control_unmarked", "seg": 0, "transform": "aac_24k_22k05", "detected": false, "mean_abs_z": 0.693}
+{"kind": "control_unmarked", "seg": 0, "transform": "aac_24k_22k05", "detected": false, "mean_abs_z": 0.762}
+{"kind": "control_unmarked", "seg": 0, "transform": "mp3_128k", "detected": false, "mean_abs_z": 0.806}
+{"kind": "control_unmarked", "seg": 0, "transform": "mp3_128k", "detected": false, "mean_abs_z": 0.736}
+{"kind": "control_unmarked", "seg": 0, "transform": "volume_0.5", "detected": false, "mean_abs_z": 0.792}
+{"kind": "control_unmarked", "seg": 0, "transform": "volume_0.5", "detected": false, "mean_abs_z": 0.73}
+{"kind": "control_unmarked", "seg": 0, "transform": "volume_2_clip", "detected": false, "mean_abs_z": 0.785}
+{"kind": "control_unmarked", "seg": 0, "transform": "volume_2_clip", "detected": false, "mean_abs_z": 0.722}
+{"kind": "control_unmarked", "seg": 0, "transform": "resample_16k", "detected": false, "mean_abs_z": 0.803}
+{"kind": "control_unmarked", "seg": 0, "transform": "resample_16k", "detected": false, "mean_abs_z": 0.734}
+{"kind": "control_unmarked", "seg": 0, "transform": "trim_0.3s", "detected": false, "mean_abs_z": 0.806}
+{"kind": "control_unmarked", "seg": 0, "transform": "trim_0.3s", "detected": false, "mean_abs_z": 0.735}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -12, "transform": "none", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.233}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -12, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -12, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 14.858}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -12, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -12, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.605}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -12, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -12, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 14.687}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -12, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -12, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.216}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -12, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -12, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 14.992}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -12, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -12, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.777}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -12, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -12, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.227}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -12, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -12, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.233}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -12, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -16, "transform": "none", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.716}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -16, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -16, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.464}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -16, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -16, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 10.084}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -16, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -16, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.427}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -16, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -16, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.71}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -16, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -16, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.567}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -16, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -16, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 10.135}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -16, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -16, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.657}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -16, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -16, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.716}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -16, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -20, "transform": "none", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.114}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -20, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -20, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 5.951}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -20, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -20, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.351}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -20, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -20, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.027}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -20, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -20, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.107}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -20, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -20, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 5.992}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -20, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -20, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.383}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -20, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -20, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.073}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -20, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 0, "strength_db": -20, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.114}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 0, "strength_db": -20, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -12, "transform": "none", "detected": true, "exact": true, "snr_db": 12.83, "mean_abs_z": 15.384}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -12, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -12, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 12.83, "mean_abs_z": 14.975}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -12, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -12, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 12.83, "mean_abs_z": 15.75}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -12, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -12, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 12.83, "mean_abs_z": 14.873}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -12, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -12, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 12.83, "mean_abs_z": 15.366}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -12, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -12, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 12.83, "mean_abs_z": 15.161}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -12, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -12, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 12.83, "mean_abs_z": 15.899}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -12, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -12, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 12.83, "mean_abs_z": 15.392}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -12, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -12, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 12.83, "mean_abs_z": 15.384}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -12, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -16, "transform": "none", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.891}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -16, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -16, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.635}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -16, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -16, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 10.169}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -16, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -16, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.689}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -16, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -16, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.882}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -16, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -16, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.702}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -16, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -16, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 10.304}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -16, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -16, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.88}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -16, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -16, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.891}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -16, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -20, "transform": "none", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.299}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -20, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -20, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.129}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -20, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -20, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.469}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -20, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -20, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.223}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -20, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -20, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.289}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -20, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -20, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.17}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -20, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -20, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.578}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -20, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -20, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.288}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -20, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 1, "strength_db": -20, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.299}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 1, "strength_db": -20, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -12, "transform": "none", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.34}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -12, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -12, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 14.965}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -12, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -12, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.719}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -12, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -12, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 14.82}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -12, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -12, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.318}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -12, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -12, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.104}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -12, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -12, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.845}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -12, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -12, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.354}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -12, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -12, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 12.82, "mean_abs_z": 15.34}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -12, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -16, "transform": "none", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.845}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -16, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -16, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.584}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -16, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -16, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 10.211}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -16, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -16, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.64}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -16, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -16, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.83}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -16, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -16, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.649}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -16, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -16, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 10.293}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -16, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -16, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.837}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -16, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -16, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 15.45, "mean_abs_z": 9.845}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -16, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -20, "transform": "none", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.253}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -20, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -20, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.09}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -20, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -20, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.49}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -20, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -20, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.176}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -20, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -20, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.248}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -20, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -20, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.11}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -20, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -20, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.564}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -20, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -20, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.23}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -20, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 0, "trial": 2, "strength_db": -20, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 17.21, "mean_abs_z": 6.253}
+{"kind": "sham_wrong_key", "seg": 0, "trial": 2, "strength_db": -20, "transform": "trim_0.3s", "detected": false}
+{"kind": "control_unmarked", "seg": 1, "transform": "none", "detected": false, "mean_abs_z": 0.759}
+{"kind": "control_unmarked", "seg": 1, "transform": "none", "detected": false, "mean_abs_z": 0.705}
+{"kind": "control_unmarked", "seg": 1, "transform": "aac_128k", "detected": false, "mean_abs_z": 0.724}
+{"kind": "control_unmarked", "seg": 1, "transform": "aac_128k", "detected": false, "mean_abs_z": 0.642}
+{"kind": "control_unmarked", "seg": 1, "transform": "aac_48k", "detected": false, "mean_abs_z": 0.769}
+{"kind": "control_unmarked", "seg": 1, "transform": "aac_48k", "detected": false, "mean_abs_z": 0.713}
+{"kind": "control_unmarked", "seg": 1, "transform": "aac_24k_22k05", "detected": false, "mean_abs_z": 0.846}
+{"kind": "control_unmarked", "seg": 1, "transform": "aac_24k_22k05", "detected": false, "mean_abs_z": 0.692}
+{"kind": "control_unmarked", "seg": 1, "transform": "mp3_128k", "detected": false, "mean_abs_z": 0.76}
+{"kind": "control_unmarked", "seg": 1, "transform": "mp3_128k", "detected": false, "mean_abs_z": 0.705}
+{"kind": "control_unmarked", "seg": 1, "transform": "volume_0.5", "detected": false, "mean_abs_z": 0.776}
+{"kind": "control_unmarked", "seg": 1, "transform": "volume_0.5", "detected": false, "mean_abs_z": 0.702}
+{"kind": "control_unmarked", "seg": 1, "transform": "volume_2_clip", "detected": false, "mean_abs_z": 0.699}
+{"kind": "control_unmarked", "seg": 1, "transform": "volume_2_clip", "detected": false, "mean_abs_z": 0.718}
+{"kind": "control_unmarked", "seg": 1, "transform": "resample_16k", "detected": false, "mean_abs_z": 0.763}
+{"kind": "control_unmarked", "seg": 1, "transform": "resample_16k", "detected": false, "mean_abs_z": 0.717}
+{"kind": "control_unmarked", "seg": 1, "transform": "trim_0.3s", "detected": false, "mean_abs_z": 0.812}
+{"kind": "control_unmarked", "seg": 1, "transform": "trim_0.3s", "detected": false, "mean_abs_z": 0.651}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -12, "transform": "none", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.582}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -12, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -12, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.202}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -12, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -12, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.62}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -12, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -12, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.328}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -12, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -12, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.576}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -12, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -12, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.409}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -12, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -12, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 16.195}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -12, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -12, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.414}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -12, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -12, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.582}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -12, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -16, "transform": "none", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 10.012}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -16, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -16, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.778}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -16, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -16, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 10.094}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -16, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -16, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.958}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -16, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -16, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 10.005}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -16, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -16, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.893}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -16, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -16, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 10.428}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -16, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -16, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.867}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -16, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -16, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 10.012}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -16, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -20, "transform": "none", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.362}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -20, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -20, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.193}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -20, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -20, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.408}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -20, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -20, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.397}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -20, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -20, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.355}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -20, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -20, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.272}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -20, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -20, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.646}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -20, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -20, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.259}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -20, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 0, "strength_db": -20, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.362}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 0, "strength_db": -20, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -12, "transform": "none", "detected": true, "exact": true, "snr_db": 13.15, "mean_abs_z": 15.547}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -12, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -12, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 13.15, "mean_abs_z": 15.182}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -12, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -12, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 13.15, "mean_abs_z": 15.57}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -12, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -12, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 13.15, "mean_abs_z": 15.305}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -12, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -12, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 13.15, "mean_abs_z": 15.529}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -12, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -12, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 13.15, "mean_abs_z": 15.374}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -12, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -12, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 13.15, "mean_abs_z": 16.132}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -12, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -12, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 13.15, "mean_abs_z": 15.375}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -12, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -12, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 13.15, "mean_abs_z": 15.547}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -12, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -16, "transform": "none", "detected": true, "exact": true, "snr_db": 16.39, "mean_abs_z": 9.983}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -16, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -16, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 16.39, "mean_abs_z": 9.722}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -16, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -16, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 16.39, "mean_abs_z": 10.027}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -16, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -16, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 16.39, "mean_abs_z": 9.902}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -16, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -16, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 16.39, "mean_abs_z": 9.976}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -16, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -16, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 16.39, "mean_abs_z": 9.846}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -16, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -16, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 16.39, "mean_abs_z": 10.398}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -16, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -16, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 16.39, "mean_abs_z": 9.847}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -16, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -16, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 16.39, "mean_abs_z": 9.983}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -16, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -20, "transform": "none", "detected": true, "exact": true, "snr_db": 18.96, "mean_abs_z": 6.339}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -20, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -20, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 18.96, "mean_abs_z": 6.164}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -20, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -20, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 18.96, "mean_abs_z": 6.383}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -20, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -20, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 18.96, "mean_abs_z": 6.31}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -20, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -20, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 18.96, "mean_abs_z": 6.328}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -20, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -20, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 18.96, "mean_abs_z": 6.275}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -20, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -20, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 18.96, "mean_abs_z": 6.535}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -20, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -20, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 18.96, "mean_abs_z": 6.233}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -20, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 1, "strength_db": -20, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 18.96, "mean_abs_z": 6.339}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 1, "strength_db": -20, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -12, "transform": "none", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.341}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -12, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -12, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 14.965}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -12, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -12, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.361}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -12, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -12, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.109}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -12, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -12, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.326}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -12, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -12, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.181}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -12, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -12, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.971}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -12, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -12, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.188}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -12, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -12, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 13.13, "mean_abs_z": 15.341}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -12, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -16, "transform": "none", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.771}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -16, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -16, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.513}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -16, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -16, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.875}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -16, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -16, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.769}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -16, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -16, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.762}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -16, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -16, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.643}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -16, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -16, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 10.161}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -16, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -16, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.606}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -16, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -16, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 16.38, "mean_abs_z": 9.771}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -16, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -20, "transform": "none", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.123}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -20, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -20, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 5.963}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -20, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -20, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.196}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -20, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -20, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.145}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -20, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -20, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.115}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -20, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -20, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.052}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -20, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -20, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.324}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -20, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -20, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.01}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -20, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 1, "trial": 2, "strength_db": -20, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 18.95, "mean_abs_z": 6.123}
+{"kind": "sham_wrong_key", "seg": 1, "trial": 2, "strength_db": -20, "transform": "trim_0.3s", "detected": false}
+{"kind": "control_unmarked", "seg": 2, "transform": "none", "detected": false, "mean_abs_z": 0.627}
+{"kind": "control_unmarked", "seg": 2, "transform": "none", "detected": false, "mean_abs_z": 0.808}
+{"kind": "control_unmarked", "seg": 2, "transform": "aac_128k", "detected": false, "mean_abs_z": 0.628}
+{"kind": "control_unmarked", "seg": 2, "transform": "aac_128k", "detected": false, "mean_abs_z": 0.795}
+{"kind": "control_unmarked", "seg": 2, "transform": "aac_48k", "detected": false, "mean_abs_z": 0.646}
+{"kind": "control_unmarked", "seg": 2, "transform": "aac_48k", "detected": false, "mean_abs_z": 0.805}
+{"kind": "control_unmarked", "seg": 2, "transform": "aac_24k_22k05", "detected": false, "mean_abs_z": 0.653}
+{"kind": "control_unmarked", "seg": 2, "transform": "aac_24k_22k05", "detected": false, "mean_abs_z": 0.839}
+{"kind": "control_unmarked", "seg": 2, "transform": "mp3_128k", "detected": false, "mean_abs_z": 0.624}
+{"kind": "control_unmarked", "seg": 2, "transform": "mp3_128k", "detected": false, "mean_abs_z": 0.812}
+{"kind": "control_unmarked", "seg": 2, "transform": "volume_0.5", "detected": false, "mean_abs_z": 0.627}
+{"kind": "control_unmarked", "seg": 2, "transform": "volume_0.5", "detected": false, "mean_abs_z": 0.794}
+{"kind": "control_unmarked", "seg": 2, "transform": "volume_2_clip", "detected": false, "mean_abs_z": 0.64}
+{"kind": "control_unmarked", "seg": 2, "transform": "volume_2_clip", "detected": false, "mean_abs_z": 0.785}
+{"kind": "control_unmarked", "seg": 2, "transform": "resample_16k", "detected": false, "mean_abs_z": 0.623}
+{"kind": "control_unmarked", "seg": 2, "transform": "resample_16k", "detected": false, "mean_abs_z": 0.798}
+{"kind": "control_unmarked", "seg": 2, "transform": "trim_0.3s", "detected": false, "mean_abs_z": 0.627}
+{"kind": "control_unmarked", "seg": 2, "transform": "trim_0.3s", "detected": false, "mean_abs_z": 0.808}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -12, "transform": "none", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.562}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -12, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -12, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.206}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -12, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -12, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.645}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -12, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -12, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.4}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -12, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -12, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.552}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -12, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -12, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.349}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -12, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -12, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 16.328}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -12, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -12, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.399}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -12, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -12, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.562}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -12, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -16, "transform": "none", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 10.066}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -16, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -16, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 9.835}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -16, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -16, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 10.156}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -16, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -16, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 10.031}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -16, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -16, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 10.058}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -16, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -16, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 9.962}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -16, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -16, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 10.604}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -16, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -16, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 9.947}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -16, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -16, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 10.066}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -16, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -20, "transform": "none", "detected": true, "exact": true, "snr_db": 20.07, "mean_abs_z": 6.468}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -20, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -20, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 20.07, "mean_abs_z": 6.298}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -20, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -20, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 20.07, "mean_abs_z": 6.522}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -20, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -20, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 20.07, "mean_abs_z": 6.518}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -20, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -20, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 20.07, "mean_abs_z": 6.46}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -20, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -20, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 20.07, "mean_abs_z": 6.396}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -20, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -20, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 20.07, "mean_abs_z": 6.835}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -20, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -20, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 20.07, "mean_abs_z": 6.371}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -20, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 0, "strength_db": -20, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 20.07, "mean_abs_z": 6.468}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 0, "strength_db": -20, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -12, "transform": "none", "detected": true, "exact": true, "snr_db": 13.61, "mean_abs_z": 15.249}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -12, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -12, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 13.61, "mean_abs_z": 14.905}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -12, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -12, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 13.61, "mean_abs_z": 15.333}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -12, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -12, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 13.61, "mean_abs_z": 15.211}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -12, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -12, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 13.61, "mean_abs_z": 15.243}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -12, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -12, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 13.61, "mean_abs_z": 15.065}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -12, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -12, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 13.61, "mean_abs_z": 16.011}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -12, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -12, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 13.61, "mean_abs_z": 15.092}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -12, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -12, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 13.61, "mean_abs_z": 15.249}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -12, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -16, "transform": "none", "detected": true, "exact": true, "snr_db": 17.09, "mean_abs_z": 9.74}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -16, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -16, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 17.09, "mean_abs_z": 9.48}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -16, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -16, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 17.09, "mean_abs_z": 9.835}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -16, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -16, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 17.09, "mean_abs_z": 9.807}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -16, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -16, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 17.09, "mean_abs_z": 9.725}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -16, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -16, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 17.09, "mean_abs_z": 9.63}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -16, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -16, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 17.09, "mean_abs_z": 10.299}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -16, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -16, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 17.09, "mean_abs_z": 9.584}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -16, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -16, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 17.09, "mean_abs_z": 9.74}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -16, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -20, "transform": "none", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.137}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -20, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -20, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 5.971}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -20, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -20, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.233}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -20, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -20, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.201}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -20, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -20, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.128}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -20, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -20, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.059}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -20, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -20, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.443}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -20, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -20, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.044}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -20, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 1, "strength_db": -20, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.137}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 1, "strength_db": -20, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -12, "transform": "none", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.327}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -12, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -12, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 14.94}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -12, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -12, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.412}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -12, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -12, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.239}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -12, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -12, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.313}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -12, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -12, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.082}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -12, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -12, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 16.073}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -12, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -12, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.172}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -12, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -12, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 13.62, "mean_abs_z": 15.327}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -12, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -16, "transform": "none", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 9.827}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -16, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -16, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 9.577}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -16, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -16, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 9.917}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -16, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -16, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 9.853}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -16, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -16, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 9.82}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -16, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -16, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 9.703}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -16, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -16, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 10.344}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -16, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -16, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 9.668}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -16, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -16, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 17.1, "mean_abs_z": 9.827}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -16, "transform": "trim_0.3s", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -20, "transform": "none", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.267}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -20, "transform": "none", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -20, "transform": "aac_128k", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.101}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -20, "transform": "aac_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -20, "transform": "aac_48k", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.3}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -20, "transform": "aac_48k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -20, "transform": "aac_24k_22k05", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.313}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -20, "transform": "aac_24k_22k05", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -20, "transform": "mp3_128k", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.261}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -20, "transform": "mp3_128k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -20, "transform": "volume_0.5", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.203}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -20, "transform": "volume_0.5", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -20, "transform": "volume_2_clip", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.606}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -20, "transform": "volume_2_clip", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -20, "transform": "resample_16k", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.152}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -20, "transform": "resample_16k", "detected": false}
+{"kind": "marked", "seg": 2, "trial": 2, "strength_db": -20, "transform": "trim_0.3s", "detected": true, "exact": true, "snr_db": 20.06, "mean_abs_z": 6.267}
+{"kind": "sham_wrong_key", "seg": 2, "trial": 2, "strength_db": -20, "transform": "trim_0.3s", "detected": false}
