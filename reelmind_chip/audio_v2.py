@@ -263,3 +263,28 @@ def decode_z(z):
     bits = fec.decode_soft(-np.asarray(z))
     u = payload.unpack(bits)
     return bits, bool(u["crc_ok"] and u["version"] == payload.VERSION), int(u["content_id"])
+
+
+def autotune_level(x, fs, bits, key, levels=None, panel=("aac64", "aac32", "mp3_64"), margin_db=4.0, repeats=1):
+    """Closed-loop level search (EXP-040): embed at increasing levels (dB re local RMS), push each through the codec `panel` and decode with the
+    v2 detector; L* is the lowest level at which EVERY panel codec yields the exact payload. Returns dict(level, found, suitable, margin_db, trace)
+    with level = min(L* + margin_db, loudest grid level). If no grid level passes, the host is flagged UNSUITABLE (suitable False) and level is the
+    loudest grid level. A lab protocol: it uses the same detector it is judged by and says nothing about audibility or any platform."""
+    from . import audio_codecs, payload
+    levels = sorted(float(v) for v in (levels if levels is not None else range(-64, -19, 4)))
+    cid = payload.unpack(np.asarray(bits))["content_id"]
+    trace = []
+    for L in levels:
+        y = embed(x, fs, bits, key, L, 0.0, repeats=repeats)
+        ok_all = True
+        for codec in panel:
+            z, lag, _ = symbol_stats(audio_codecs.roundtrip(y, fs, codec), fs, key, 0.0, True, max_copies=max(repeats, 1))
+            ok = False
+            if z is not None:
+                _, det, got = decode_z(z); ok = bool(det and got == cid)
+            trace.append((L, codec, ok))
+            if not ok:
+                ok_all = False; break
+        if ok_all:
+            return {"level": float(min(L + margin_db, levels[-1])), "found": L, "suitable": True, "margin_db": margin_db, "trace": trace}
+    return {"level": levels[-1], "found": None, "suitable": False, "margin_db": margin_db, "trace": trace}

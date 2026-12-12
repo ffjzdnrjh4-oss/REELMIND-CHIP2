@@ -53,3 +53,15 @@ def test_shaped_embedding_roundtrip_and_power_preserved():
     assert 0.5 < e1 / e0 < 2.0
     z, lag, sc = a2.symbol_stats(y1, FS, "sk", 0.7, True)
     assert a2.decode_z(z)[1]
+
+
+def test_autotune_level_finds_low_level_for_tonal_host_and_flags_noise_host():
+    from reelmind_chip import payload
+    fs = 48000; n = int(11 * fs); t = np.arange(n) / fs
+    tonal = 0.2 * (np.sin(2 * np.pi * 220 * t) + 0.5 * np.sin(2 * np.pi * 330 * t + 1.0)) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.3 * t) ** 2)
+    bits = payload.pack(2468)
+    r = a2.autotune_level(tonal, fs, bits, "tune-key", levels=[-56, -44, -32], panel=("aac64",), margin_db=4.0)
+    assert r["suitable"] and r["found"] <= -32 and r["level"] == min(r["found"] + 4.0, -32)
+    noise = np.random.default_rng(3).standard_normal(n) * 0.1
+    r2 = a2.autotune_level(noise, fs, bits, "tune-key", levels=[-64, -56], panel=("aac64",))
+    assert (not r2["suitable"]) and r2["level"] == -56.0 and r2["found"] is None
