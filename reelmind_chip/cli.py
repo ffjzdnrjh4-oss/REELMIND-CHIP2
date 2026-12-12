@@ -35,16 +35,16 @@ def _parse_canvas(txt):
     return (w, h)
 
 
-def _params(info, key, strength, floor):
+def _params(info, key, strength, floor, n_pos=10, band="mid"):
     w, h = info["width"], info["height"]
     if w % 8 or h % 8:
         raise SystemExit(f"frame size {w}x{h} must be a multiple of 8 in both dimensions (re-export the video first)")
-    return Params(method="ss", strength=float(strength), key=key, width=w, height=h, n_pos=10, masking=True, temporal="static", fec=True, mask_floor=float(floor))
+    return Params(method="ss", strength=float(strength), key=key, width=w, height=h, n_pos=int(n_pos), band=band, masking=True, temporal="static", fec=True, mask_floor=float(floor))
 
 
-def embed(src, dst, key, content_id, strength, floor, start=None, duration=None, crf=18):
+def embed(src, dst, key, content_id, strength, floor, start=None, duration=None, crf=18, n_pos=10, band="mid"):
     info = video_io.probe(src)
-    p = _params(info, key, strength, floor)
+    p = _params(info, key, strength, floor, n_pos, band)
     bits = payload.pack(content_id)
     frames = ((embed_frame(y, bits, p, i), u, v) for i, (y, u, v) in enumerate(video_io.read_frames(src, start, duration)))
     video_io.write_video(frames, dst, info["width"], info["height"], info["fps"], crf=crf, audio_src=src if info["audio"] else None,
@@ -52,10 +52,10 @@ def embed(src, dst, key, content_id, strength, floor, start=None, duration=None,
     return {"out": dst, "params": p.tag(), "content_id": content_id}
 
 
-def detect(path, key, strength, floor, canvas=None):
+def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid"):
     info = video_io.probe(path)
     canvas = canvas or (info["width"], info["height"])
-    p = Params(method="ss", strength=float(strength), key=key, width=canvas[0], height=canvas[1], n_pos=10, masking=True, temporal="static", fec=True, mask_floor=float(floor))
+    p = Params(method="ss", strength=float(strength), key=key, width=canvas[0], height=canvas[1], n_pos=int(n_pos), band=band, masking=True, temporal="static", fec=True, mask_floor=float(floor))
     from .detector import Detector
     d = Detector(p)
     for i, (y, _, _) in enumerate(video_io.read_frames(path, scale_to=None if (info["width"], info["height"]) == canvas else canvas)):
@@ -64,7 +64,7 @@ def detect(path, key, strength, floor, canvas=None):
     return {"detected": res.detected, "content_id": int(res.content_id) if res.detected else None, "mean_abs_z": round(res.mean_abs_z, 2), "frames": res.n_frames}
 
 
-def preflight(src, key, strength, floor, start=0.0, duration=3.0, profiles=PREFLIGHT_PROFILES):
+def preflight(src, key, strength, floor, start=0.0, duration=3.0, profiles=PREFLIGHT_PROFILES, n_pos=10, band="mid"):
     """Embed a short excerpt of YOUR video, push it through generic re-encodes and report exact recovery. Local lab result for this
     excerpt only; it predicts nothing about a platform."""
     info = video_io.probe(src)
@@ -73,8 +73,8 @@ def preflight(src, key, strength, floor, start=0.0, duration=3.0, profiles=PREFL
     with tempfile.TemporaryDirectory() as d:
         marked = os.path.join(d, "m.mp4")
         cid = 123456
-        embed(src, marked, key, cid, strength, floor, start, duration)
-        p = _params(info, key, strength, floor)
+        embed(src, marked, key, cid, strength, floor, start, duration, n_pos=n_pos, band=band)
+        p = _params(info, key, strength, floor, n_pos, band)
         bits = payload.pack(cid)
         for tn in profiles:
             tf = os.path.join(d, tn + ".mp4")
@@ -97,6 +97,8 @@ def main(argv=None):
         if name == "preflight":
             s.add_argument("--start", type=float, default=0.0); s.add_argument("--duration", type=float, default=3.0)
         s.add_argument("--key", help="secret string (visible in process list; prefer --key-file or REELMIND_KEY); never commit it")
+        s.add_argument("--n-pos", type=int, default=10, help="DCT positions per block (EXP-017/019: 2-3 survive starved delivery better at equal proxy visibility; use the same value for embed and detect: a mismatch dilutes the detection statistic)")
+        s.add_argument("--band", default="mid", choices=("mid", "low", "vlow"))
         s.add_argument("--key-file", help="file whose first line is the secret key (keep it outside the repository)")
         s.add_argument("--strength", type=float, default=DEFAULT["strength"]); s.add_argument("--floor", type=float, default=DEFAULT["floor"])
         if name == "detect":
@@ -104,11 +106,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
     a.key = resolve_key(a.key, a.key_file)
     if a.cmd == "embed":
-        res = embed(a.input, a.output, a.key, a.id, a.strength, a.floor, a.start, a.duration)
+        res = embed(a.input, a.output, a.key, a.id, a.strength, a.floor, a.start, a.duration, n_pos=a.n_pos, band=a.band)
     elif a.cmd == "detect":
-        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None)
+        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band)
     else:
-        res = preflight(a.input, a.key, a.strength, a.floor, a.start, a.duration)
+        res = preflight(a.input, a.key, a.strength, a.floor, a.start, a.duration, n_pos=a.n_pos, band=a.band)
     print(json.dumps(res, indent=1))
 
 

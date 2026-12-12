@@ -64,3 +64,12 @@ def test_odd_sized_and_corrupt_input(tmp_path):
     bad = tmp_path / "bad.mp4"; bad.write_bytes(b"not a video")
     with pytest.raises(Exception):
         cli.detect(str(bad), "k", 8.0, 0.05)
+
+
+def test_n_pos_option_roundtrip_and_dilution(tmp_path):
+    src, out = str(tmp_path / "s.mp4"), str(tmp_path / "m.mp4")
+    _make_clip(src)
+    cli.embed(src, out, "np-key", 77, 14.0, 0.05, n_pos=2)
+    assert cli.detect(out, "np-key", 14.0, 0.05, n_pos=2)["content_id"] == 77
+    ok, mis = cli.detect(out, "np-key", 14.0, 0.05, n_pos=2), cli.detect(out, "np-key", 14.0, 0.05, n_pos=10)
+    assert ok["mean_abs_z"] > mis["mean_abs_z"]      # a mismatched position count only dilutes the statistic (it may still decode on a clean file)

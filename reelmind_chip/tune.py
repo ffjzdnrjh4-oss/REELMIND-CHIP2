@@ -11,11 +11,11 @@ LADDER_LONG = ((4.0, 0.05), (5.0, 0.05), (6.0, 0.05), (8.0, 0.05), (8.0, 0.35), 
 # lost crf38. List the harshest delivery you need to survive; weaker-than-listed margin is traded away for visual quality.
 
 
-def autotune(src, key, start=0.0, duration=3.0, ladder=LADDER, profiles=cli.PREFLIGHT_PROFILES, margin=1):
+def autotune(src, key, start=0.0, duration=3.0, ladder=LADDER, profiles=cli.PREFLIGHT_PROFILES, margin=1, n_pos=10, band="mid"):
     trace = []
     first = None
     for i, (alpha, floor) in enumerate(ladder):
-        r = cli.preflight(src, key, alpha, floor, start, duration, profiles)
+        r = cli.preflight(src, key, alpha, floor, start, duration, profiles, n_pos=n_pos, band=band)
         trace.append({"alpha": alpha, "floor": floor, "all_exact": r["all_exact"], "per_profile": {k: v for k, v in r.items() if isinstance(v, dict)}})
         if r["all_exact"]:
             first = i
