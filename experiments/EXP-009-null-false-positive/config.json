@@ -1,0 +1,14 @@
+{
+  "id": "EXP-009",
+  "title": "Null false-positive rate of the FEC + CRC-16 + version detector (Monte-Carlo, model-based)",
+  "preregistered_before_any_run": true,
+  "type": "SIMULATION of the decision rule only (not video, not platform). Input = i.i.d. N(0,1) soft values for the 108 coded symbols, i.e. the null of 'no marker / wrong key' under a Gaussian model of the per-symbol statistic. Real wrong-key statistics may be non-Gaussian; the empirical controls in EXP-001..008 (0 detections in several thousand decodes) are the video-level evidence.",
+  "decision_rule": "detected = CRC-16 valid AND version field == 1 after soft Viterbi decoding",
+  "theory": "If decoded info bits were uniform: P = 2^-16 * 2^-4 = 2^-20 = 9.54e-7 per decode.",
+  "trials": 20000000, "batch": 20000, "seed": 424242,
+  "hypotheses": {
+    "H_N1": "Observed false-detection rate is within a factor 3 of 2^-20 (Poisson 95% interval of the count overlaps [0.33, 3] x expected). Departures (Viterbi output is not uniform) would require a larger CRC.",
+    "H_N2": "Multiplicity: report P(at least one false detection among K hypotheses) = 1-(1-p)^K for K = 1, 64, 576 (alignment search sizes), using the observed p (or its Poisson upper bound if zero)."
+  },
+  "known_limitations": ["Gaussian null only", "Does not test adversarial inputs", "Rate at ~1e-6 needs ~1e7 trials to resolve; resolution of the check is coarse"]
+}

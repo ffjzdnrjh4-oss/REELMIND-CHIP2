@@ -101,3 +101,15 @@ def test_mask_floor_zero_leaves_flat_blocks_untouched():
     bits = payload.pack(1)
     assert np.array_equal(embed_frame(y, bits, Params(method="ss", strength=8.0, key="k", mask_floor=0.0), 0), y)
     assert not np.array_equal(embed_frame(y, bits, Params(method="ss", strength=8.0, key="k"), 0), y)
+
+
+def test_vectorised_viterbi_matches_reference_on_noisy_inputs():
+    rng = np.random.default_rng(11)
+    for _ in range(25):
+        info = rng.integers(0, 2, 48).astype(np.int8)
+        s = (1.0 - 2.0 * fec.encode(info)) + rng.normal(0, 1.3, 108)
+        assert np.array_equal(fec.decode_soft(s), fec._decode_soft_reference(s))
+    pure_noise = rng.normal(0, 1, (5, 108))
+    batch = fec.decode_soft_batch(pure_noise)
+    for k in range(5):
+        assert np.array_equal(batch[k], fec._decode_soft_reference(pure_noise[k]))
