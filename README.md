@@ -29,7 +29,7 @@ A proposed hidden textual marker or “chip” that directly instructs Instagram
 6. Never promise reach, virality, or algorithmic control.
 
 ## Current status (2026-12-12)
-A local marker prototype exists (`reelmind_chip/`, 53 tests) with 22 pre-registered experiments (`experiments/EXP-001…022`). Evidence ladder: H0 encoded VERIFIED; H1 survives re-encodes PARTIAL (generic ffmpeg/ABR only); H2 independent decode PARTIAL (own detector only); **H3 platform ingestion, H4 controlled effect, H5 repeatability NOT TESTED**. No mechanism for directly controlling Instagram's recommendation system has been demonstrated, and no documented platform reader for a creator-defined marker was found (`research/SOURCE_REGISTER.md`, META-010/011).
+A local marker prototype exists (`reelmind_chip/`, 57 tests) with 28 pre-registered experiments (`experiments/EXP-001…028`). Evidence ladder: H0 encoded VERIFIED; H1 survives re-encodes PARTIAL (generic ffmpeg/ABR only); H2 independent decode PARTIAL (own detector only); **H3 platform ingestion, H4 controlled effect, H5 repeatability NOT TESTED**. No mechanism for directly controlling Instagram's recommendation system has been demonstrated, and no documented platform reader for a creator-defined marker was found (`research/SOURCE_REGISTER.md`, META-010/011).
 
 Reports: [Evidence report](docs/RESEARCH_EVIDENCE_REPORT.md), [Architecture](docs/REELMIND_CHIP_ARCHITECTURE.md), [Recommendation-effect status](docs/RECOMMENDATION_EFFECT_REPORT.md), [Platform pilot protocol (not run)](docs/PLATFORM_PILOT_PROTOCOL.md), [Forecaster spec (not implemented)](docs/FORECASTER_SPEC.md).
 
