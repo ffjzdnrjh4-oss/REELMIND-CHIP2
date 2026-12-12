@@ -1,0 +1,1346 @@
+[
+{
+"host": "user_a",
+"a": 0.3,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 3.7156543000820696
+},
+{
+"host": "user_a",
+"a": 0.3,
+"codec": "aac64",
+"ok": true,
+"ber": 0.009259259259259259,
+"mean_abs_z": 2.24645824521351
+},
+{
+"host": "user_a",
+"a": 0.3,
+"codec": "mp3_64",
+"ok": true,
+"ber": 0.08333333333333333,
+"mean_abs_z": 2.869685119528062
+},
+{
+"host": "user_a",
+"a": 0.3,
+"codec": "opus24",
+"ok": true,
+"ber": 0.046296296296296294,
+"mean_abs_z": 0.9012508398454218
+},
+{
+"host": "user_a",
+"a": 0.2,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 2.5363848735502756
+},
+{
+"host": "user_a",
+"a": 0.2,
+"codec": "aac64",
+"ok": true,
+"ber": 0.037037037037037035,
+"mean_abs_z": 1.538635146715332
+},
+{
+"host": "user_a",
+"a": 0.2,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.18518518518518517,
+"mean_abs_z": 2.319792327419347
+},
+{
+"host": "user_a",
+"a": 0.2,
+"codec": "opus24",
+"ok": true,
+"ber": 0.16666666666666666,
+"mean_abs_z": 0.7118536108661977
+},
+{
+"host": "user_a",
+"a": 0.14,
+"codec": "none",
+"ok": true,
+"ber": 0.009259259259259259,
+"mean_abs_z": 1.8281005224816147
+},
+{
+"host": "user_a",
+"a": 0.14,
+"codec": "aac64",
+"ok": true,
+"ber": 0.08333333333333333,
+"mean_abs_z": 1.2489076440139957
+},
+{
+"host": "user_a",
+"a": 0.14,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.24074074074074073,
+"mean_abs_z": 2.144448164676011
+},
+{
+"host": "user_a",
+"a": 0.14,
+"codec": "opus24",
+"ok": false,
+"ber": 0.25,
+"mean_abs_z": 0.5264697281306715
+},
+{
+"host": "user_a",
+"a": 0.1,
+"codec": "none",
+"ok": true,
+"ber": 0.037037037037037035,
+"mean_abs_z": 1.3791279609046667
+},
+{
+"host": "user_a",
+"a": 0.1,
+"codec": "aac64",
+"ok": true,
+"ber": 0.16666666666666666,
+"mean_abs_z": 1.0365312993424278
+},
+{
+"host": "user_a",
+"a": 0.1,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.3148148148148148,
+"mean_abs_z": 2.0563796980976274
+},
+{
+"host": "user_a",
+"a": 0.1,
+"codec": "opus24",
+"ok": false,
+"ber": 0.2962962962962963,
+"mean_abs_z": 0.5184000102170238
+},
+{
+"host": "user_a",
+"a": 0.07,
+"codec": "none",
+"ok": true,
+"ber": 0.1111111111111111,
+"mean_abs_z": 1.0685350183674562
+},
+{
+"host": "user_a",
+"a": 0.07,
+"codec": "aac64",
+"ok": false,
+"ber": 0.21296296296296297,
+"mean_abs_z": 0.9289180002026843
+},
+{
+"host": "user_a",
+"a": 0.07,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.35185185185185186,
+"mean_abs_z": 2.0042309788039963
+},
+{
+"host": "user_a",
+"a": 0.07,
+"codec": "opus24",
+"ok": false,
+"ber": 0.32407407407407407,
+"mean_abs_z": 0.4768481744140712
+},
+{
+"host": "user_a",
+"a": 0.05,
+"codec": "none",
+"ok": false,
+"ber": 0.2037037037037037,
+"mean_abs_z": 0.9103237040599614
+},
+{
+"host": "user_a",
+"a": 0.05,
+"codec": "aac64",
+"ok": false,
+"ber": 0.28703703703703703,
+"mean_abs_z": 0.8445459596483923
+},
+{
+"host": "user_a",
+"a": 0.05,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.37037037037037035,
+"mean_abs_z": 1.9019266996450876
+},
+{
+"host": "user_a",
+"a": 0.05,
+"codec": "opus24",
+"ok": false,
+"ber": 0.3425925925925926,
+"mean_abs_z": 0.44233678559294876
+},
+{
+"host": "user_b",
+"a": 0.3,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 3.5790589418741146
+},
+{
+"host": "user_b",
+"a": 0.3,
+"codec": "aac64",
+"ok": true,
+"ber": 0.05555555555555555,
+"mean_abs_z": 2.1075347640237188
+},
+{
+"host": "user_b",
+"a": 0.3,
+"codec": "mp3_64",
+"ok": true,
+"ber": 0.05555555555555555,
+"mean_abs_z": 2.8227242669306465
+},
+{
+"host": "user_b",
+"a": 0.3,
+"codec": "opus24",
+"ok": true,
+"ber": 0.08333333333333333,
+"mean_abs_z": 0.9360995943293136
+},
+{
+"host": "user_b",
+"a": 0.2,
+"codec": "none",
+"ok": true,
+"ber": 0.027777777777777776,
+"mean_abs_z": 2.4519366858381266
+},
+{
+"host": "user_b",
+"a": 0.2,
+"codec": "aac64",
+"ok": true,
+"ber": 0.10185185185185185,
+"mean_abs_z": 1.5721536805936112
+},
+{
+"host": "user_b",
+"a": 0.2,
+"codec": "mp3_64",
+"ok": true,
+"ber": 0.16666666666666666,
+"mean_abs_z": 2.221566681656458
+},
+{
+"host": "user_b",
+"a": 0.2,
+"codec": "opus24",
+"ok": true,
+"ber": 0.16666666666666666,
+"mean_abs_z": 0.7349992437454732
+},
+{
+"host": "user_b",
+"a": 0.14,
+"codec": "none",
+"ok": true,
+"ber": 0.05555555555555555,
+"mean_abs_z": 1.80224312175275
+},
+{
+"host": "user_b",
+"a": 0.14,
+"codec": "aac64",
+"ok": false,
+"ber": 0.16666666666666666,
+"mean_abs_z": 1.2148184524516221
+},
+{
+"host": "user_b",
+"a": 0.14,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.28703703703703703,
+"mean_abs_z": 1.9915467059918568
+},
+{
+"host": "user_b",
+"a": 0.14,
+"codec": "opus24",
+"ok": false,
+"ber": 0.26851851851851855,
+"mean_abs_z": 0.651911570673068
+},
+{
+"host": "user_b",
+"a": 0.1,
+"codec": "none",
+"ok": true,
+"ber": 0.10185185185185185,
+"mean_abs_z": 1.39788376450113
+},
+{
+"host": "user_b",
+"a": 0.1,
+"codec": "aac64",
+"ok": false,
+"ber": 0.23148148148148148,
+"mean_abs_z": 1.044106729674051
+},
+{
+"host": "user_b",
+"a": 0.1,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.2962962962962963,
+"mean_abs_z": 1.8993965854379324
+},
+{
+"host": "user_b",
+"a": 0.1,
+"codec": "opus24",
+"ok": false,
+"ber": 0.3425925925925926,
+"mean_abs_z": 0.5427767874748495
+},
+{
+"host": "user_b",
+"a": 0.07,
+"codec": "none",
+"ok": false,
+"ber": 0.16666666666666666,
+"mean_abs_z": 1.129924913228852
+},
+{
+"host": "user_b",
+"a": 0.07,
+"codec": "aac64",
+"ok": false,
+"ber": 0.25925925925925924,
+"mean_abs_z": 0.9707089693897539
+},
+{
+"host": "user_b",
+"a": 0.07,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.3611111111111111,
+"mean_abs_z": 1.926101681314827
+},
+{
+"host": "user_b",
+"a": 0.07,
+"codec": "opus24",
+"ok": false,
+"ber": 0.4444444444444444,
+"mean_abs_z": 0.5531389964999885
+},
+{
+"host": "user_b",
+"a": 0.05,
+"codec": "none",
+"ok": false,
+"ber": 0.26851851851851855,
+"mean_abs_z": 0.9934568195141443
+},
+{
+"host": "user_b",
+"a": 0.05,
+"codec": "aac64",
+"ok": false,
+"ber": 0.3611111111111111,
+"mean_abs_z": 0.8921344263339029
+},
+{
+"host": "user_b",
+"a": 0.05,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.37037037037037035,
+"mean_abs_z": 1.8727035715167448
+},
+{
+"host": "user_b",
+"a": 0.05,
+"codec": "opus24",
+"ok": false,
+"ber": 0.49074074074074076,
+"mean_abs_z": 0.570774525180593
+},
+{
+"host": "speech_a",
+"a": 0.3,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 1.973196458938672
+},
+{
+"host": "speech_a",
+"a": 0.3,
+"codec": "aac64",
+"ok": true,
+"ber": 0.018518518518518517,
+"mean_abs_z": 1.4281910840210503
+},
+{
+"host": "speech_a",
+"a": 0.3,
+"codec": "mp3_64",
+"ok": true,
+"ber": 0.08333333333333333,
+"mean_abs_z": 2.363597916048661
+},
+{
+"host": "speech_a",
+"a": 0.3,
+"codec": "opus24",
+"ok": false,
+"ber": 0.3888888888888889,
+"mean_abs_z": 0.7210748982176133
+},
+{
+"host": "speech_a",
+"a": 0.2,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 1.2978805687178903
+},
+{
+"host": "speech_a",
+"a": 0.2,
+"codec": "aac64",
+"ok": true,
+"ber": 0.07407407407407407,
+"mean_abs_z": 1.1452373190529619
+},
+{
+"host": "speech_a",
+"a": 0.2,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.1574074074074074,
+"mean_abs_z": 2.0100542109813615
+},
+{
+"host": "speech_a",
+"a": 0.2,
+"codec": "opus24",
+"ok": false,
+"ber": 0.48148148148148145,
+"mean_abs_z": 0.7332139252770483
+},
+{
+"host": "speech_a",
+"a": 0.14,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 0.891976766898526
+},
+{
+"host": "speech_a",
+"a": 0.14,
+"codec": "aac64",
+"ok": false,
+"ber": 0.16666666666666666,
+"mean_abs_z": 0.8045024875854385
+},
+{
+"host": "speech_a",
+"a": 0.14,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.2037037037037037,
+"mean_abs_z": 1.7797539504968949
+},
+{
+"host": "speech_a",
+"a": 0.14,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5092592592592593,
+"mean_abs_z": 0.6678008886295123
+},
+{
+"host": "speech_a",
+"a": 0.1,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 0.621246382364387
+},
+{
+"host": "speech_a",
+"a": 0.1,
+"codec": "aac64",
+"ok": false,
+"ber": 0.19444444444444445,
+"mean_abs_z": 0.7829192071209369
+},
+{
+"host": "speech_a",
+"a": 0.1,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.25925925925925924,
+"mean_abs_z": 1.7175564682304634
+},
+{
+"host": "speech_a",
+"a": 0.1,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5092592592592593,
+"mean_abs_z": 0.7210459099953155
+},
+{
+"host": "speech_a",
+"a": 0.07,
+"codec": "none",
+"ok": true,
+"ber": 0.06481481481481481,
+"mean_abs_z": 0.4280348361796747
+},
+{
+"host": "speech_a",
+"a": 0.07,
+"codec": "aac64",
+"ok": false,
+"ber": 0.2777777777777778,
+"mean_abs_z": 0.7288913037970788
+},
+{
+"host": "speech_a",
+"a": 0.07,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.2777777777777778,
+"mean_abs_z": 1.67735147271935
+},
+{
+"host": "speech_a",
+"a": 0.07,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5462962962962963,
+"mean_abs_z": 0.7466363541176577
+},
+{
+"host": "speech_a",
+"a": 0.05,
+"codec": "none",
+"ok": false,
+"ber": 0.26851851851851855,
+"mean_abs_z": 0.33766247507750285
+},
+{
+"host": "speech_a",
+"a": 0.05,
+"codec": "aac64",
+"ok": false,
+"ber": 0.28703703703703703,
+"mean_abs_z": 0.6456875860704578
+},
+{
+"host": "speech_a",
+"a": 0.05,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.28703703703703703,
+"mean_abs_z": 1.6561181113244086
+},
+{
+"host": "speech_a",
+"a": 0.05,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5648148148148148,
+"mean_abs_z": 0.731164063891756
+},
+{
+"host": "speech_b",
+"a": 0.3,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 1.8997415219549298
+},
+{
+"host": "speech_b",
+"a": 0.3,
+"codec": "aac64",
+"ok": true,
+"ber": 0.046296296296296294,
+"mean_abs_z": 1.2508152375196693
+},
+{
+"host": "speech_b",
+"a": 0.3,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.19444444444444445,
+"mean_abs_z": 1.972735352242395
+},
+{
+"host": "speech_b",
+"a": 0.3,
+"codec": "opus24",
+"ok": false,
+"ber": 0.4722222222222222,
+"mean_abs_z": 0.8112356151788843
+},
+{
+"host": "speech_b",
+"a": 0.2,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 1.2559050630109756
+},
+{
+"host": "speech_b",
+"a": 0.2,
+"codec": "aac64",
+"ok": true,
+"ber": 0.14814814814814814,
+"mean_abs_z": 0.9501974130260139
+},
+{
+"host": "speech_b",
+"a": 0.2,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.2962962962962963,
+"mean_abs_z": 1.7608166609233504
+},
+{
+"host": "speech_b",
+"a": 0.2,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5462962962962963,
+"mean_abs_z": 0.8586735902405955
+},
+{
+"host": "speech_b",
+"a": 0.14,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 0.8686746563374681
+},
+{
+"host": "speech_b",
+"a": 0.14,
+"codec": "aac64",
+"ok": false,
+"ber": 0.23148148148148148,
+"mean_abs_z": 0.8013062025640537
+},
+{
+"host": "speech_b",
+"a": 0.14,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.3425925925925926,
+"mean_abs_z": 1.7590318311005986
+},
+{
+"host": "speech_b",
+"a": 0.14,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5092592592592593,
+"mean_abs_z": 0.8135397178498939
+},
+{
+"host": "speech_b",
+"a": 0.1,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 0.6103436342631924
+},
+{
+"host": "speech_b",
+"a": 0.1,
+"codec": "aac64",
+"ok": false,
+"ber": 0.2777777777777778,
+"mean_abs_z": 0.752810763778693
+},
+{
+"host": "speech_b",
+"a": 0.1,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.4166666666666667,
+"mean_abs_z": 1.793425305193367
+},
+{
+"host": "speech_b",
+"a": 0.1,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5833333333333334,
+"mean_abs_z": 0.8519097291886093
+},
+{
+"host": "speech_b",
+"a": 0.07,
+"codec": "none",
+"ok": true,
+"ber": 0.046296296296296294,
+"mean_abs_z": 0.4211234241835093
+},
+{
+"host": "speech_b",
+"a": 0.07,
+"codec": "aac64",
+"ok": false,
+"ber": 0.3888888888888889,
+"mean_abs_z": 0.5959929081404631
+},
+{
+"host": "speech_b",
+"a": 0.07,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.46296296296296297,
+"mean_abs_z": 1.8696674418437753
+},
+{
+"host": "speech_b",
+"a": 0.07,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5740740740740741,
+"mean_abs_z": 0.8347007142323198
+},
+{
+"host": "speech_b",
+"a": 0.05,
+"codec": "none",
+"ok": false,
+"ber": 0.19444444444444445,
+"mean_abs_z": 0.3172190042791569
+},
+{
+"host": "speech_b",
+"a": 0.05,
+"codec": "aac64",
+"ok": false,
+"ber": 0.4074074074074074,
+"mean_abs_z": 0.5942615277346533
+},
+{
+"host": "speech_b",
+"a": 0.05,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.46296296296296297,
+"mean_abs_z": 1.8702446596345796
+},
+{
+"host": "speech_b",
+"a": 0.05,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5648148148148148,
+"mean_abs_z": 0.8954626017620578
+},
+{
+"host": "flite",
+"a": 0.3,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 1.6990185391694839
+},
+{
+"host": "flite",
+"a": 0.3,
+"codec": "aac64",
+"ok": true,
+"ber": 0.14814814814814814,
+"mean_abs_z": 1.237804730720272
+},
+{
+"host": "flite",
+"a": 0.3,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.18518518518518517,
+"mean_abs_z": 1.924633749949409
+},
+{
+"host": "flite",
+"a": 0.3,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5185185185185185,
+"mean_abs_z": 0.878776105557772
+},
+{
+"host": "flite",
+"a": 0.2,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 1.1022352060504124
+},
+{
+"host": "flite",
+"a": 0.2,
+"codec": "aac64",
+"ok": false,
+"ber": 0.24074074074074073,
+"mean_abs_z": 1.0727192554821738
+},
+{
+"host": "flite",
+"a": 0.2,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.32407407407407407,
+"mean_abs_z": 1.6766466536938036
+},
+{
+"host": "flite",
+"a": 0.2,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5648148148148148,
+"mean_abs_z": 0.8654807100726211
+},
+{
+"host": "flite",
+"a": 0.14,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 0.7437071198118252
+},
+{
+"host": "flite",
+"a": 0.14,
+"codec": "aac64",
+"ok": false,
+"ber": 0.37962962962962965,
+"mean_abs_z": 0.9937584509590919
+},
+{
+"host": "flite",
+"a": 0.14,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.35185185185185186,
+"mean_abs_z": 1.582046398961445
+},
+{
+"host": "flite",
+"a": 0.14,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5277777777777778,
+"mean_abs_z": 0.929752344316809
+},
+{
+"host": "flite",
+"a": 0.1,
+"codec": "none",
+"ok": true,
+"ber": 0.07407407407407407,
+"mean_abs_z": 0.5156265113513684
+},
+{
+"host": "flite",
+"a": 0.1,
+"codec": "aac64",
+"ok": false,
+"ber": 0.42592592592592593,
+"mean_abs_z": 0.9161236452654143
+},
+{
+"host": "flite",
+"a": 0.1,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.3888888888888889,
+"mean_abs_z": 1.5276794049659097
+},
+{
+"host": "flite",
+"a": 0.1,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5555555555555556,
+"mean_abs_z": 0.9433524090942492
+},
+{
+"host": "flite",
+"a": 0.07,
+"codec": "none",
+"ok": false,
+"ber": 0.2777777777777778,
+"mean_abs_z": 0.4056922724838412
+},
+{
+"host": "flite",
+"a": 0.07,
+"codec": "aac64",
+"ok": false,
+"ber": 0.4722222222222222,
+"mean_abs_z": 0.8718147796389679
+},
+{
+"host": "flite",
+"a": 0.07,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.4166666666666667,
+"mean_abs_z": 1.5127651701592184
+},
+{
+"host": "flite",
+"a": 0.07,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5925925925925926,
+"mean_abs_z": 1.0890823559299143
+},
+{
+"host": "flite",
+"a": 0.05,
+"codec": "none",
+"ok": false,
+"ber": 0.4351851851851852,
+"mean_abs_z": 0.3797289139196921
+},
+{
+"host": "flite",
+"a": 0.05,
+"codec": "aac64",
+"ok": false,
+"ber": 0.5092592592592593,
+"mean_abs_z": 0.8807842784101474
+},
+{
+"host": "flite",
+"a": 0.05,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.4351851851851852,
+"mean_abs_z": 1.504657145302013
+},
+{
+"host": "flite",
+"a": 0.05,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5833333333333334,
+"mean_abs_z": 1.046625892354655
+},
+{
+"host": "tonal",
+"a": 0.3,
+"codec": "none",
+"ok": true,
+"ber": 0.05555555555555555,
+"mean_abs_z": 2.1555455699788846
+},
+{
+"host": "tonal",
+"a": 0.3,
+"codec": "aac64",
+"ok": false,
+"ber": 0.3611111111111111,
+"mean_abs_z": 0.9191524274392958
+},
+{
+"host": "tonal",
+"a": 0.3,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.25,
+"mean_abs_z": 2.9819235297346287
+},
+{
+"host": "tonal",
+"a": 0.3,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5555555555555556,
+"mean_abs_z": 0.45600480892294065
+},
+{
+"host": "tonal",
+"a": 0.2,
+"codec": "none",
+"ok": true,
+"ber": 0.06481481481481481,
+"mean_abs_z": 1.5100435704646058
+},
+{
+"host": "tonal",
+"a": 0.2,
+"codec": "aac64",
+"ok": false,
+"ber": 0.3888888888888889,
+"mean_abs_z": 0.8116998280661739
+},
+{
+"host": "tonal",
+"a": 0.2,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.37962962962962965,
+"mean_abs_z": 3.0807065751931013
+},
+{
+"host": "tonal",
+"a": 0.2,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5740740740740741,
+"mean_abs_z": 0.3884165347545657
+},
+{
+"host": "tonal",
+"a": 0.14,
+"codec": "none",
+"ok": true,
+"ber": 0.12037037037037036,
+"mean_abs_z": 1.1357960173201298
+},
+{
+"host": "tonal",
+"a": 0.14,
+"codec": "aac64",
+"ok": false,
+"ber": 0.4722222222222222,
+"mean_abs_z": 0.7933280335910085
+},
+{
+"host": "tonal",
+"a": 0.14,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.39814814814814814,
+"mean_abs_z": 3.225199562159372
+},
+{
+"host": "tonal",
+"a": 0.14,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5833333333333334,
+"mean_abs_z": 0.39723275751686354
+},
+{
+"host": "tonal",
+"a": 0.1,
+"codec": "none",
+"ok": false,
+"ber": 0.21296296296296297,
+"mean_abs_z": 0.9310589194543932
+},
+{
+"host": "tonal",
+"a": 0.1,
+"codec": "aac64",
+"ok": false,
+"ber": 0.48148148148148145,
+"mean_abs_z": 0.7502449638698225
+},
+{
+"host": "tonal",
+"a": 0.1,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.4074074074074074,
+"mean_abs_z": 3.342264978021382
+},
+{
+"host": "tonal",
+"a": 0.1,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5925925925925926,
+"mean_abs_z": 0.3909095382875505
+},
+{
+"host": "tonal",
+"a": 0.07,
+"codec": "none",
+"ok": false,
+"ber": 0.2777777777777778,
+"mean_abs_z": 0.8132339658203178
+},
+{
+"host": "tonal",
+"a": 0.07,
+"codec": "aac64",
+"ok": false,
+"ber": 0.5,
+"mean_abs_z": 0.800364160211339
+},
+{
+"host": "tonal",
+"a": 0.07,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.4074074074074074,
+"mean_abs_z": 3.4378215101997562
+},
+{
+"host": "tonal",
+"a": 0.07,
+"codec": "opus24",
+"ok": false,
+"ber": 0.5555555555555556,
+"mean_abs_z": 0.38836732642389465
+},
+{
+"host": "tonal",
+"a": 0.05,
+"codec": "none",
+"ok": false,
+"ber": 0.35185185185185186,
+"mean_abs_z": 0.7579611234353052
+},
+{
+"host": "tonal",
+"a": 0.05,
+"codec": "aac64",
+"ok": false,
+"ber": 0.49074074074074076,
+"mean_abs_z": 0.7562157552145324
+},
+{
+"host": "tonal",
+"a": 0.05,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.4074074074074074,
+"mean_abs_z": 3.477621475441638
+},
+{
+"host": "tonal",
+"a": 0.05,
+"codec": "opus24",
+"ok": false,
+"ber": 0.6481481481481481,
+"mean_abs_z": 0.3683927371416877
+},
+{
+"host": "pink",
+"a": 0.3,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 8.207056367679385
+},
+{
+"host": "pink",
+"a": 0.3,
+"codec": "aac64",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 1.6680269984283997
+},
+{
+"host": "pink",
+"a": 0.3,
+"codec": "mp3_64",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 3.4173490078357855
+},
+{
+"host": "pink",
+"a": 0.3,
+"codec": "opus24",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 1.343083355014355
+},
+{
+"host": "pink",
+"a": 0.2,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 5.497834968889213
+},
+{
+"host": "pink",
+"a": 0.2,
+"codec": "aac64",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 1.076736336606331
+},
+{
+"host": "pink",
+"a": 0.2,
+"codec": "mp3_64",
+"ok": true,
+"ber": 0.009259259259259259,
+"mean_abs_z": 2.2064071282930433
+},
+{
+"host": "pink",
+"a": 0.2,
+"codec": "opus24",
+"ok": true,
+"ber": 0.046296296296296294,
+"mean_abs_z": 1.0328098835906525
+},
+{
+"host": "pink",
+"a": 0.14,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 3.8337105482798868
+},
+{
+"host": "pink",
+"a": 0.14,
+"codec": "aac64",
+"ok": true,
+"ber": 0.009259259259259259,
+"mean_abs_z": 0.7221339879589879
+},
+{
+"host": "pink",
+"a": 0.14,
+"codec": "mp3_64",
+"ok": true,
+"ber": 0.12037037037037036,
+"mean_abs_z": 1.5402020344850622
+},
+{
+"host": "pink",
+"a": 0.14,
+"codec": "opus24",
+"ok": true,
+"ber": 0.06481481481481481,
+"mean_abs_z": 0.8308377166574705
+},
+{
+"host": "pink",
+"a": 0.1,
+"codec": "none",
+"ok": true,
+"ber": 0.0,
+"mean_abs_z": 2.718717523695474
+},
+{
+"host": "pink",
+"a": 0.1,
+"codec": "aac64",
+"ok": true,
+"ber": 0.027777777777777776,
+"mean_abs_z": 0.504115657804156
+},
+{
+"host": "pink",
+"a": 0.1,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.24074074074074073,
+"mean_abs_z": 1.2874671744307808
+},
+{
+"host": "pink",
+"a": 0.1,
+"codec": "opus24",
+"ok": false,
+"ber": 0.19444444444444445,
+"mean_abs_z": 0.5570016645187142
+},
+{
+"host": "pink",
+"a": 0.07,
+"codec": "none",
+"ok": true,
+"ber": 0.018518518518518517,
+"mean_abs_z": 1.8949661933997055
+},
+{
+"host": "pink",
+"a": 0.07,
+"codec": "aac64",
+"ok": true,
+"ber": 0.1388888888888889,
+"mean_abs_z": 0.3531463799255491
+},
+{
+"host": "pink",
+"a": 0.07,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.35185185185185186,
+"mean_abs_z": 1.126505350274977
+},
+{
+"host": "pink",
+"a": 0.07,
+"codec": "opus24",
+"ok": false,
+"ber": 0.24074074074074073,
+"mean_abs_z": 0.5405331216846336
+},
+{
+"host": "pink",
+"a": 0.05,
+"codec": "none",
+"ok": true,
+"ber": 0.09259259259259259,
+"mean_abs_z": 1.3937274399790827
+},
+{
+"host": "pink",
+"a": 0.05,
+"codec": "aac64",
+"ok": false,
+"ber": 0.25,
+"mean_abs_z": 0.3100166051293594
+},
+{
+"host": "pink",
+"a": 0.05,
+"codec": "mp3_64",
+"ok": false,
+"ber": 0.4444444444444444,
+"mean_abs_z": 0.9910447779393395
+},
+{
+"host": "pink",
+"a": 0.05,
+"codec": "opus24",
+"ok": false,
+"ber": 0.2777777777777778,
+"mean_abs_z": 0.5733094455073009
+}
+]
