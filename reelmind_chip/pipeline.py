@@ -135,3 +135,70 @@ def decode_geometric(path, p, canvas, ids=None, K=8, sync_frames=30, n_decoy_key
         thr = c["threshold"]
         out["null_accepts"] = int(sum(1 for z in zs[1 + n_decoy_keys:] if float((cb @ np.asarray(z, dtype=np.float32)).max()) > thr)); out["null_tests"] = extra_null_keys
     return out
+
+
+# ----------------------------------------------------------------------------- dihedral hypotheses without pilots
+DIHEDRAL_OPS = ("id", "hflip", "vflip", "rot180", "transpose", "antitranspose", "rot90", "rot270")     # c = op(received); swapping ops need the transposed canvas
+_SWAP = {"transpose", "antitranspose", "rot90", "rot270"}
+
+
+def _dihedral_apply(op, y):
+    if op == "id": return y
+    if op == "hflip": return y[:, ::-1]
+    if op == "vflip": return y[::-1, :]
+    if op == "rot180": return y[::-1, ::-1]
+    if op == "transpose": return y.T
+    if op == "antitranspose": return y[::-1, ::-1].T
+    if op == "rot90": return np.rot90(y, 1)
+    if op == "rot270": return np.rot90(y, -1)
+    raise KeyError(op)
+
+
+def decode_dihedral(path, p, canvas, ids=None, ops=DIHEDRAL_OPS, n_decoy_keys=8, alpha=1e-3, extra_null_keys=0, aspect_tol=0.06):
+    """Pilot-free search over the 8 flips/rotations by 90 degrees (EXP-050). The received file is rescaled to the canvas (or the transposed canvas for the
+    swapping operations; hypotheses whose aspect ratio does not match within `aspect_tol` are skipped), every dihedral operation is undone on every
+    frame and the ordinary detector runs. Closed set (`ids` given): per-operation null from decoy keys and a Bonferroni-corrected alpha / (operations
+    tested); blind: the CRC decision of each operation (the false-positive rate grows with the number of operations). Returns dict(op, detected, content_id,
+    mean_abs_z, [cs_id, cs_score, cs_threshold, cs_accepted, null_accepts, null_tests], ops_tested, per_op)."""
+    from dataclasses import replace
+    from . import closed_set as cs
+    W, H = canvas
+    info = video_io.probe(path); wr, hr = info["width"], info["height"]
+    tested = []
+    for op in ops:
+        tw, th = (H, W) if op in _SWAP else (W, H)
+        if abs((wr / hr) / (tw / th) - 1.0) <= aspect_tol:
+            tested.append(op)
+    if not tested:
+        return {"op": None, "detected": False, "ops_tested": 0, "reason": "no operation matches the aspect ratio"}
+    keys = [p.key] + ([f"{p.key}|decoy{i}" for i in range(n_decoy_keys + extra_null_keys)] if ids is not None else [])
+    dets = {op: [Detector(replace(p, key=k)) for k in keys] for op in tested}
+    for swap in (False, True):
+        grp = [op for op in tested if (op in _SWAP) == swap]
+        if not grp:
+            continue
+        for i, (y, _, _) in enumerate(video_io.read_frames(path, scale_to=((H, W) if swap else (W, H)))):
+            for op in grp:
+                yo = np.ascontiguousarray(_dihedral_apply(op, y))
+                coefs = dets[op][0].coefs_for(yo)
+                for d in dets[op]:
+                    d.update_coefs(coefs, i)
+    a_h = alpha / len(tested)
+    per_op, best = {}, None
+    for op in tested:
+        r = dets[op][0].result(); row = {"detected": bool(r.detected), "mean_abs_z": round(float(r.mean_abs_z), 3), "content_id": int(r.content_id) if r.detected else None}
+        if ids is not None:
+            zs = [d.result().z for d in dets[op]]
+            sigma = cs.calibrated_sigma(zs[1:1 + n_decoy_keys]); cb = cs.codebook(ids); c = cs.identify(zs[0], cb, ids, a_h, sigma)
+            row.update({"cs_id": c["id"], "cs_score": float(c["score"]), "cs_threshold": float(c["threshold"]), "cs_accepted": bool(c["accepted"])})
+            row["null_accepts"] = int(sum(1 for z in zs[1 + n_decoy_keys:] if float((cb @ np.asarray(z, dtype=np.float32)).max()) > c["threshold"])); row["null_tests"] = extra_null_keys
+            key_ = (row["cs_accepted"], row["cs_score"] / max(row["cs_threshold"], 1e-9))
+        else:
+            key_ = (row["detected"], row["mean_abs_z"])
+        per_op[op] = row
+        if best is None or key_ > best[0]:
+            best = (key_, op)
+    out = {"op": best[1], "ops_tested": len(tested), "per_op": per_op, **per_op[best[1]]}
+    if ids is not None:
+        out["null_accepts"] = int(sum(per_op[o]["null_accepts"] for o in tested)); out["null_tests"] = extra_null_keys * len(tested)
+    return out

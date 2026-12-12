@@ -88,3 +88,38 @@ def test_estimate_subpixel_translation_ranks_candidates_by_refined_coherence():
     assert coh == sorted(coh, reverse=True)
     assert np.allclose(est["A"], np.eye(2), atol=0.02) and np.allclose(est["t"], [-shift, -shift], atol=0.35), (est["A"], est["t"])
     assert est["coherence"] > 0.9
+
+
+def _scaled(frames, s):
+    """Received frames = canonical frames rescaled by the coordinate factor s (the received frame is s times larger), bicubic, no translation."""
+    h, w = frames[0].shape
+    rs = G.Resampler(np.diag([1.0 / s, 1.0 / s]), np.zeros(2), (int(round(h * s)), int(round(w * s))), frames[0].shape)
+    return [rs.apply(f) for f in frames]
+
+
+def test_constellation_search_finds_a_scale_outside_the_peak_matcher_range():
+    frames = _marked_frames(amp=2.0)
+    recv = _scaled(frames, 2.4)                                  # frequencies shrink to 0.417 x: below the 0.45 floor of match_constellation
+    mf, _ = G.mean_frame(recv)
+    est = G.estimate(mf, "geo", (W, H), 12)
+    assert est is not None and est.get("route") == "constellation-search"
+    assert abs(est["A"][0][0] - 2.4) < 0.06 and abs(est["A"][1][1] - 2.4) < 0.06, est["A"]
+    # the same frames without pilots: the decoy-constellation null must refuse them
+    mf0, _ = G.mean_frame(_scaled([textured_frame(i, W, H) for i in range(6)], 2.4))
+    assert G.estimate(mf0, "geo", (W, H), 12) is None
+
+
+def test_constellation_search_handles_mirror_and_rotation_when_peaks_fail(monkeypatch):
+    frames = _marked_frames(amp=2.0)
+    th = np.deg2rad(25.0); R = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]]); A = R @ np.diag([-1.0, 1.0]) * 0.9      # mirror, rotate 25 deg, scale 0.9
+    h, w = frames[0].shape; c = np.array([w / 2.0, h / 2.0]); Ai = np.linalg.inv(A)
+    rs = G.Resampler(Ai, c - Ai @ c, (h, w), frames[0].shape)                    # received(x') = canonical(A^-1 x' + c - A^-1 c), i.e. x' = A x + (c - A c)
+    recv = [rs.apply(f) for f in frames]
+    mf, _ = G.mean_frame(recv)
+    monkeypatch.setattr(G, "match_constellation", lambda *a, **k: None)          # force the fallback
+    est = G.estimate(mf, "geo", (W, H), 12)
+    assert est is not None and est["route"] == "constellation-search"
+    Ae = np.asarray(est["A"])
+    assert abs(abs(np.linalg.det(Ae)) - 0.81) < 0.05, Ae                          # |det A| = 0.9^2
+    assert np.sign(np.linalg.det(Ae)) == np.sign(np.linalg.det(A)), "mirror state must be recovered"
+    assert np.allclose(Ae, A, atol=0.03) or np.allclose(Ae, -A, atol=0.03), (Ae, A)

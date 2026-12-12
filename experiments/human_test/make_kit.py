@@ -13,9 +13,9 @@ from reelmind_chip.embedder import embed_frame
 CONTENTS = [("user", 12.0), ("cockatoo", 5.0), ("bbb", 0.2), ("bikes", 3.5)]
 # Video levels (names are experimenter-only; participants get opaque file names). Block-DCT spread spectrum at alpha 3/4.5/6/8 (alpha 4.5 is the
 # closed-set operating point of EXP-032, alpha 8 the blind-decoder default); "+K12" adds the pilot constellation of EXP-037/043 on top of alpha 8
-# (K12_a0.6 = candidate, K12_a1.0 = EXP-033 pilot1.0-class cost); "pilots_only" isolates the pilot visibility (no payload).
+# (K12_a0.6 = recommendation for 3-s clips, K12_a0.45 = recommendation for clips >= 8 s (EXP-048), K12_a1.0 = robust option); "pilots_only" isolates the pilot visibility (no payload).
 LEVELS = {"std_a3": {"alpha": 3.0}, "std_a4.5": {"alpha": 4.5}, "std_a6": {"alpha": 6.0}, "std_a8": {"alpha": 8.0},
-          "a8_K12_0.6": {"alpha": 8.0, "pilot": 0.6, "K": 12}, "a8_K12_1.0": {"alpha": 8.0, "pilot": 1.0, "K": 12},
+          "a8_K12_0.6": {"alpha": 8.0, "pilot": 0.6, "K": 12}, "a8_K12_0.45": {"alpha": 8.0, "pilot": 0.45, "K": 12}, "a8_K12_1.0": {"alpha": 8.0, "pilot": 1.0, "K": 12},
           "pilots_only_K12_0.6": {"alpha": 0.0, "pilot": 0.6, "K": 12}}
 # Audio levels, dB re local RMS. -26 = old v1 working point, -32 = EXP-034 v2 default, -38/-44/-50 = EXP-036 sync-limited range; the
 # autotune (`--audio-db auto`, EXP-040) lands at about -46 dB on average (range roughly -50...-38 depending on the host), so -44/-50 cover it.

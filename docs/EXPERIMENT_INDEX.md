@@ -28,7 +28,7 @@ Every experiment lives in `experiments/EXP-NNN-*/` with a pre-registered `config
 - **EXP-028** temporal mode: pn (per-frame sign) 21/24 vs static 17/24 on starved/CRF36 profiles (n=8/cell, not decisive), but pn 3/8 vs static 8/8 under 24-fps conversion and +6.5% size; visibility benefit untested -> static stays default.
 Controls so far: 0 false detections in all unmarked/wrong-key decodes (largest n: 1408; Wilson upper bounds 0.3-7 %; CRC-16 theory 2^-16 per decode).
 
-## EXP-029 … EXP-047 (hardening phase)
+## EXP-029 … EXP-049 (hardening phase)
 - **EXP-029** corpus replication (4 sources, 7 delivery transforms): alpha 8 69/70, alpha 6 64/70 after excluding the seek-corrupted `cockatoo@5/@10` excerpts (ERRATA-cockatoo-seek; the uncorrected table says 81/84 and 74/84); failures concentrate at crf36 / starved delivery.
 - **EXP-030/031** closed-set (codebook) detection with a per-file null scale from decoy keys: blind 59/72 -> closed-set 71/72 on harsh cells, 1/1764 false alarms on null decodes; a global null scale fails (24/252 false alarms) because the video null rms varies 1.2-6.1 per file.
 - **EXP-032** Watson-JND driven amplitude: equalises measured D across sources but gives no robustness gain at matched D (not adopted); closed-set moves the usable point from alpha 8 to alpha 4.5.
@@ -42,10 +42,12 @@ Controls so far: 0 false detections in all unmarked/wrong-key decodes (largest n
 - **EXP-040** audio per-host level autotune: 94.5 % held-out recovery at mean -46.2 dB (fixed -44 dB 75.8 %); post-hoc floor -48 dB (not validated out of sample).
 - **EXP-041 / 041b** two blinded clean-room decoders written from `docs/CLEAN_ROOM_SPEC.md` only: video 28/28, audio 22/22 marked files, 0/24 false detections on controls (caveats in the reports: the second implementer iterated on the same files).
 - **EXP-042** replication on 7 new CC-BY sources + 2 vertical derivatives (632 rows): alpha 8 closed-set 98/98 on landscape cells; pilots 130/132 (the 2 failures were classroom screen-record, later traced to a translation-ranking bug in `geometry.py`); controls 0/328 accepted.
-- **EXP-043** held-out pilot K12 amp 0.6: see `EXP-043-pilot-heldout/REPORT.md`.
+- **EXP-043** held-out pilot K12 amp 0.6 (16 clips, old translation estimator): core closed-set 124/132 (94 %), Watson D +23 %, size +5 %; cheaper arms (a0.45 86 %, K16_a0.45 89 %, K24_a0.35 83 %) below the 90 % bar; controls 0/256 accepted.
 - **EXP-044** audio wide start-lag search: trimmed layouts 96/96 (wide) vs 0/96 (narrow); no harm; `MAX_LAG_S = 12` adopted.
 - **EXP-045** chroma-plane marker: NEGATIVE (best chroma arm 16/24 vs luma 24/24 at equal smoothed colour difference); not adopted.
-- **EXP-046** pilot translation-candidate ranking fix: see `EXP-046-pilot-translation-fix/REPORT.md`.
-- **EXP-047** audio time-scale tolerant sync (`audio_rate.py`): see `EXP-047-audio-rate-scan/REPORT.md`.
+- **EXP-046** pilot translation-candidate ranking fix (`N_LOCAL_MAXIMA` 3 → 24, paired on 16 clips × 3 amplitudes × 11 transforms): pooled 461 vs 453 of 492, no cell lost (McNemar p = 0.0078); K12_a0.6 core 123/132 (93 %), a1.0 130/132, a1.5 130/132; classroom @ 4 screen-record still fails (H_R4 not supported) — root cause in the next entries.
+- **EXP-047** audio time-scale tolerant sync (`audio_rate.py`, opt-in `--audio-rate-scan`): retimed cells 209/252 vs 0/252 for the single-lag detector, ε estimated to ≤ 1.2e-5, 0/84 control false detections; errors above 0.15 % and pitch-preserving tempo changes are not handled.
+- **EXP-048** pilot amplitude on 8-s clips and 200 vs 60 sync frames (5 sources, 380 rows): K12_a0.45 + 200 sync frames core 39/40 (98 %), D +12 %, size +4 %; K12_a0.6 40/40; K12_a0.3 34/40; sync 200 gains +6 cells (threshold met exactly); the CLI `--sync-frames` default is 200.
+- **EXP-049** refinement budget of the pilot translation search (24 vs 128 raw maxima, paired): see `EXP-049-translation-refinement-budget/REPORT.md`.
 
 Explorations (not pre-registered): `experiments/explorations/{temporal_luma, audio_tempo, scale_boundary}`.

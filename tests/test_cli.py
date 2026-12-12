@@ -194,3 +194,33 @@ def test_audio_rate_scan_option_recovers_a_retimed_audio_track(tmp_path):
     r = cli.detect_audio(rt, "rs-key", rate_scan=True)
     assert r["detected"] and r["content_id"] == 4321 and r["route"] == "rate-scan" and abs(r["eps"] - (1 / 1.0007 - 1)) < 4e-5
     assert not cli.detect_audio(rt, "wrong-key", rate_scan=True)["detected"]
+
+
+def _ffmpeg_vf(src, dst, vf):
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", src, "-vf", vf, "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-an", dst], check=True)
+
+
+def test_dihedral_route_recovers_flips_and_90_degree_rotations_without_pilots(tmp_path):
+    src, out = str(tmp_path / "s.mp4"), str(tmp_path / "m.mp4")
+    _make_clip(src); cli.embed(src, out, "dih-key", 777, 8.0, 0.05)
+    ids = [777] + list(range(2000, 2060))
+    for name, vf, op in (("hflip", "hflip", "hflip"), ("vflip", "vflip", "vflip"), ("rot180", "hflip,vflip", "rot180"), ("rot90cw", "transpose=1", "rot90"), ("rot90ccw", "transpose=2", "rot270")):
+        f = str(tmp_path / f"{name}.mp4"); _ffmpeg_vf(out, f, vf)
+        plain = cli.detect(f, "dih-key", 8.0, 0.05, canvas=(640, 360), ids=ids)
+        assert not plain["closed_set"]["accepted"], name                                  # the ordinary route cannot read a flipped file
+        r = cli.detect(f, "dih-key", 8.0, 0.05, canvas=(640, 360), ids=ids, dihedral=True)
+        assert r["route"] == f"dihedral:{op}" and r["closed_set"]["accepted"] and r["closed_set"]["id"] == 777, (name, r)
+        b = cli.detect(f, "dih-key", 8.0, 0.05, canvas=(640, 360), dihedral=True)           # blind (CRC) route
+        assert b["detected"] and b["content_id"] == 777 and b["route"] == f"dihedral:{op}", (name, b)
+
+
+def test_dihedral_route_does_not_accept_unmarked_or_wrong_key(tmp_path):
+    src, out = str(tmp_path / "s.mp4"), str(tmp_path / "m.mp4")
+    _make_clip(src); cli.embed(src, out, "dih-key", 777, 8.0, 0.05)
+    ids = [777] + list(range(2000, 2060))
+    fl_src, fl_out = str(tmp_path / "fs.mp4"), str(tmp_path / "fm.mp4")
+    _ffmpeg_vf(src, fl_src, "hflip"); _ffmpeg_vf(out, fl_out, "hflip")
+    for f, key in ((fl_src, "dih-key"), (fl_out, "other-key"), (src, "dih-key")):
+        r = cli.detect(f, key, 8.0, 0.05, canvas=(640, 360), ids=ids, dihedral=True)
+        assert not r.get("closed_set", {}).get("accepted") and not r.get("detected"), (f, key, r)
+        assert not cli.detect(f, key, 8.0, 0.05, canvas=(640, 360), dihedral=True)["detected"]

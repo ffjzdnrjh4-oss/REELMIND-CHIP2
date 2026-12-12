@@ -150,10 +150,29 @@ def _read_ids(path):
     return ids
 
 
-def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=False, geometry=False, ids=None, pilot_k=12, sync_frames=200, plain_fallback=True):
+def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=False, geometry=False, ids=None, pilot_k=12, sync_frames=200, plain_fallback=True, dihedral=False):
     """align=True: search the block-grid phase/shift (crop or pad up to ~23 px at top/left; EXP-012) before the single CRC decision.
     geometry=True: blind pilot-constellation synchronisation (needs a file embedded with --pilots; EXP-033). ids: closed-set identification among
-    a known id list with a per-file calibrated null (EXP-030/031); the result then also reports `closed_set`."""
+    a known id list with a per-file calibrated null (EXP-030/031); the result then also reports `closed_set`.
+    dihedral=True: if nothing was decoded, also try the 8 flips / 90-degree rotations without pilots (pipeline.decode_dihedral, EXP-050); the result then
+    reports `route` "dihedral:<op>"; an acceptance by any route is a decision from several tests (closed-set alpha is Bonferroni-corrected within the dihedral
+    route; the blind CRC rate grows with the number of routes)."""
+    if dihedral:
+        res = detect(path, key, strength, floor, canvas, n_pos, band, align, geometry, ids, pilot_k, sync_frames, plain_fallback, False)
+        if res.get("detected") or res.get("closed_set", {}).get("accepted"):
+            return res
+        from .pipeline import decode_dihedral
+        info_ = video_io.probe(path); cv = canvas or (info_["width"], info_["height"])
+        pp = Params(method="ss", strength=float(strength), key=key, width=cv[0], height=cv[1], n_pos=int(n_pos), band=band, masking=True, temporal="static", fec=True, mask_floor=float(floor))
+        rd = decode_dihedral(path, pp, cv, ids)
+        ok = bool(rd.get("cs_accepted")) if ids is not None else bool(rd.get("detected"))
+        if ok:
+            out = {"detected": bool(rd.get("detected")), "content_id": rd.get("content_id"), "mean_abs_z": rd.get("mean_abs_z"), "route": f"dihedral:{rd['op']}", "ops_tested": rd["ops_tested"]}
+            if ids is not None:
+                out["closed_set"] = {"id": rd["cs_id"], "accepted": True, "score": round(rd["cs_score"], 1), "threshold": round(rd["cs_threshold"], 1)}
+            return out
+        res["dihedral_ops_tested"] = rd.get("ops_tested", 0)
+        return res
     info = video_io.probe(path)
     if align and canvas is None:
         raise SystemExit("--align needs --canvas WxH (the ORIGINALLY marked canvas): the key-derived layout depends on it")
@@ -285,6 +304,7 @@ def main(argv=None):
             s.add_argument("--geometry", action="store_true", help="blind pilot-constellation geometry sync (file must have been embedded with --pilots); needs --canvas of the originally marked size when the file was rescaled. If the pilot route does not decode, the ordinary rescale-to-canvas route is tried too (result field `route`)")
             s.add_argument("--ids", help="text file with one candidate content id per line: closed-set identification with a per-file calibrated false-alarm control (EXP-030/031)")
             s.add_argument("--pilot-k", type=int, default=12, help="number of pilots used at embedding")
+            s.add_argument("--dihedral", action="store_true", help="if nothing was decoded, also try the 8 flips / 90-degree rotations WITHOUT pilots (EXP-050: recovers a mirrored + downscaled + CRF-33 file that the pilot route misses). Costs up to 2 extra decode passes; each extra route adds to the false-acceptance rate (closed-set alpha is Bonferroni-corrected within the route)")
             s.add_argument("--no-plain-fallback", action="store_true", help="with --geometry: do not try the ordinary rescale-to-canvas route when the pilot route does not decode (saves one decode pass on files that carry no readable marker)")
             s.add_argument("--sync-frames", type=int, default=200, help="frames (spread evenly over the clip) averaged for the pilot sync; clips with fewer frames use all. Default 200 since EXP-048 (8-s clips: 60 -> 200 recovered +6 cells over three amplitudes, pre-registered threshold met exactly at +6; NOT measured on 3-s clips, where 200 means all ~90 frames). EXP-037/043/046 used 60, EXP-033/042 used 30")
     a = ap.parse_args(argv)
@@ -297,7 +317,7 @@ def main(argv=None):
         if a.joint:
             res = detect_joint(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, _read_ids(a.ids) if a.ids else None)
             print(json.dumps(res, indent=1)); return
-        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, a.align, a.geometry, _read_ids(a.ids) if a.ids else None, a.pilot_k, a.sync_frames, not a.no_plain_fallback)
+        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, a.align, a.geometry, _read_ids(a.ids) if a.ids else None, a.pilot_k, a.sync_frames, not a.no_plain_fallback, a.dihedral)
         if a.audio:
             res = {"video": res, "audio": detect_audio(a.input, a.key, a.audio_rate_scan)}
     elif a.cmd == "autotune":

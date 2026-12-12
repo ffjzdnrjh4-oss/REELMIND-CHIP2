@@ -96,22 +96,28 @@ def dtft(m, g):
     return complex(np.sum(row * np.exp(-1j * ay)))
 
 
-def find_peaks(mhp, n_peaks=48, fmin=0.04, fmax=0.47, nms=3, box=31):
-    """Candidate spectral peaks (positive half-plane): returns (M,2) frequencies (cycles/px), their local SNR (|F|^2 / local mean |F|^2)."""
+def _spectrum_snr(mhp, box=31):
+    """Windowed FFT of the highpassed mean frame, its power spectrum P and the local-contrast map P / (local mean of P over a box x box neighbourhood)."""
     h, w = mhp.shape
     win = np.outer(np.hanning(h), np.hanning(w)).astype(np.float32)
     F = np.fft.fft2(mhp * win)
     P = np.abs(F) ** 2
-    ky = np.fft.fftfreq(h)[:, None]; kx = np.fft.fftfreq(w)[None, :]
-    half = (ky > 0) | ((ky == 0) & (kx > 0))
-    rad = np.sqrt(kx ** 2 + ky ** 2)
-    valid = half & (rad >= fmin) & (rad <= fmax)
     k = box                                                                   # local mean of |F|^2 by cumulative sums on the wrapped spectrum
     Pw = np.pad(P, k // 2, mode="wrap")
     cs = np.cumsum(np.cumsum(np.pad(Pw, ((1, 0), (1, 0))), 0), 1)
     loc = (cs[k:, k:] - cs[:-k, k:] - cs[k:, :-k] + cs[:-k, :-k]) / (k * k)
     loc = loc[:h, :w]
-    snr = P / (loc + 1e-12)
+    return F, P / (loc + 1e-12)
+
+
+def find_peaks(mhp, n_peaks=48, fmin=0.04, fmax=0.47, nms=3, box=31):
+    """Candidate spectral peaks (positive half-plane): returns (M,2) frequencies (cycles/px), their local SNR (|F|^2 / local mean |F|^2)."""
+    h, w = mhp.shape
+    F, snr = _spectrum_snr(mhp, box)
+    ky = np.fft.fftfreq(h)[:, None]; kx = np.fft.fftfreq(w)[None, :]
+    half = (ky > 0) | ((ky == 0) & (kx > 0))
+    rad = np.sqrt(kx ** 2 + ky ** 2)
+    valid = half & (rad >= fmin) & (rad <= fmax)
     snr = np.where(valid, snr, 0.0)
     pad = np.pad(snr, nms, mode="constant")
     mx = np.zeros_like(snr, dtype=bool)
@@ -173,6 +179,72 @@ def match_constellation(f, peaks, tol_rel=0.012, tol_abs=0.0018, scale_range=(0.
     return best
 
 
+# ---- constellation search on the spectrum map (fallback of the peak-based matching) -------------------------------------------------------------
+HOUGH_SCALE = (0.25, 2.5)    # |g| / |f| searched by the fallback (the peak-based matcher stops at 0.45; a 9:16 crop of a 576p source upscaled to 720p is exactly 0.45)
+HOUGH_MARGIN = 4.0           # accept the best hypothesis only if its score exceeds the best score of the decoy constellations by this much
+HOUGH_N_NULL = 6             # decoy constellations scored on the same spectrum map
+HOUGH_ENABLED = True         # module switch (experiments compare estimator versions in one process)
+
+
+def _pool3(S):
+    p = np.pad(S, 1, mode="wrap"); out = S.copy()
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            out = np.maximum(out, p[1 + dy:1 + dy + S.shape[0], 1 + dx:1 + dx + S.shape[1]])
+    return out
+
+
+def _grid_scores(f, L, scales, ths, mir, fmax=0.49):
+    """Score of every (scale, angle) hypothesis for one mirror state: sum over the pilots of log(1 + local SNR) at the predicted spectral position
+    (positive half plane, 3x3 max-pooled map L). Returns (len(scales), len(ths))."""
+    h, w = L.shape
+    fm = f * np.array([1.0, mir]); c, s_ = np.cos(ths), np.sin(ths)
+    gx0 = c[:, None] * fm[None, :, 0] - s_[:, None] * fm[None, :, 1]; gy0 = s_[:, None] * fm[None, :, 0] + c[:, None] * fm[None, :, 1]
+    out = np.empty((len(scales), len(ths)))
+    for i, sc in enumerate(scales):
+        gx, gy = sc * gx0, sc * gy0
+        ok = (np.abs(gx) < fmax).all(axis=1) & (np.abs(gy) < fmax).all(axis=1)
+        neg = (gy < 0) | ((gy == 0) & (gx < 0)); gx = np.where(neg, -gx, gx); gy = np.where(neg, -gy, gy)
+        ix = np.rint(gx * w).astype(int) % w; iy = np.rint(gy * h).astype(int) % h
+        sco = L[iy, ix].sum(axis=1); sco[~ok] = -1.0
+        out[i] = sco
+    return out
+
+
+def _search_similarity(f, L, s_range, ds=0.008, dth=np.deg2rad(0.4)):
+    """Best (score, mirror, scale, angle) over the similarity(+mirror) hypotheses B = s R(th) diag(1, mir); B and -B are the same hypothesis for a real signal,
+    so th covers [0, pi). A coarse grid is followed by a fine grid around the best cell."""
+    scales = np.exp(np.arange(np.log(s_range[0]), np.log(s_range[1]) + 1e-9, ds)); ths = np.arange(0.0, np.pi, dth)
+    best = (-1.0, 1.0, 1.0, 0.0)
+    for mir in (1.0, -1.0):
+        G_ = _grid_scores(f, L, scales, ths, mir)
+        i, j = np.unravel_index(int(np.argmax(G_)), G_.shape)
+        if G_[i, j] > best[0]:
+            best = (float(G_[i, j]), mir, float(scales[i]), float(ths[j]))
+    sc0, mir, s0, th0 = best
+    scales2 = s0 * np.exp(np.arange(-1.5, 1.51, 0.25) * ds); ths2 = th0 + np.arange(-1.5, 1.51, 0.25) * dth
+    G2 = _grid_scores(f, L, scales2, ths2, mir); i, j = np.unravel_index(int(np.argmax(G2)), G2.shape)
+    return (float(G2[i, j]), mir, float(scales2[i]), float(ths2[j])) if G2[i, j] > sc0 else best
+
+
+def hough_constellation(f, mhp, key, K, band, s_range=HOUGH_SCALE, margin=HOUGH_MARGIN, n_null=HOUGH_N_NULL):
+    """Fallback when the peak-based matcher finds nothing: exhaustive search of the key's pilot constellation over similarity + mirror transforms on the
+    spectrum-contrast map, with a decoy-constellation null on the same map. Returns (B, score, null_max) or None. It integrates all K pilots coherently
+    in power (no per-peak threshold), so it also works when individual peaks are below the 8x contrast bar of find_peaks."""
+    _, S = _spectrum_snr(mhp)
+    L = np.log1p(np.minimum(_pool3(S), 400.0))
+    sc, mir, s, th = _search_similarity(f, L, s_range)
+    null = []
+    for d in range(n_null):
+        fd, _ = pilot_constellation(f"{key}|hough-null{d}", K, band[0], band[1])
+        null.append(_search_similarity(fd, L, s_range)[0])
+    nmax = float(max(null)) if null else 0.0
+    if sc < nmax + margin:
+        return None
+    B = s * np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]]) @ np.diag([1.0, mir])
+    return B, float(sc), nmax
+
+
 N_LOCAL_MAXIMA = 24      # translation-score maxima refined per sign (EXP-046; was the 3 best raw maxima)
 N_CANDIDATES = 6         # geometric hypotheses kept for the payload-statistic selection in pipeline.decode_geometric
 
@@ -182,14 +254,20 @@ def estimate(mean_f, key, canvas, K=8, verbose=False, band=(0.075, 0.26)):
     f, phi = pilot_constellation(key, K, band[0], band[1])
     mhp = _highpass(mean_f)
     peaks, snr, _ = find_peaks(mhp)
-    if len(peaks) < 4:
-        return None
-    mt = match_constellation(f, peaks)
-    if mt is None:
-        return None
-    B, ninl = mt[0], mt[1]
+    mt = match_constellation(f, peaks) if len(peaks) >= 4 else None
+    res = _estimate_with_B(mhp, f, phi, canvas, K, mt[0], mt[1], peaks, "peaks") if mt is not None else None
+    if res is None and HOUGH_ENABLED:                    # fallback (EXP-050): exhaustive constellation search on the spectrum map; also taken when the peak-based
+        hc = hough_constellation(f, mhp, key, K, band)   # match was weak and the refinement of its matrix was rejected
+        if hc is not None:
+            res = _estimate_with_B(mhp, f, phi, canvas, K, hc[0], 0, peaks, "constellation-search")
+    return res
+
+
+def _estimate_with_B(mhp, f, phi, canvas, K, B, ninl, peaks, route):
+    """Refine a first estimate B of the frequency-domain matrix (pilot DTFT ascent), recover the translation hypotheses from the pilot phases and rank
+    them. Returns the estimate dict or None."""
     # refine B: iterate (assign signs by nearest, lsq); then local DTFT maximisation per pilot
-    for _ in range(3):
+    for _ in range(3 if route == "peaks" else 0):
         pred = f @ B.T
         s = np.ones(K); g = np.zeros((K, 2)); use = np.zeros(K, bool)
         pk = np.concatenate([peaks, -peaks])
@@ -221,7 +299,8 @@ def estimate(mean_f, key, canvas, K=8, verbose=False, band=(0.075, 0.26)):
         gref[k] = g0; mag[k] = best
     B = _lsq_B(f, gref, np.ones(K))
     sv = np.linalg.svd(B, compute_uv=False)
-    if not (np.all(np.isfinite(B)) and sv.min() >= 0.4 and sv.max() <= 2.5):                      # degenerate refinement (spurious peaks, e.g. an unmarked frame):
+    sv_lo, sv_hi, cd_lo, cd_hi = (0.4, 2.5, 0.43, 2.3) if route == "peaks" else (0.2, 5.0, 0.2, 5.0)
+    if not (np.all(np.isfinite(B)) and sv.min() >= sv_lo and sv.max() <= sv_hi):                      # degenerate refinement (spurious peaks, e.g. an unmarked frame):
         return None                                                                              # without this guard the translation window grew to ~25000 px and
     # translation from the pilot phases, for both candidate signs of B (the sign distinguishes a 180-degree rotation from the identity)
     cand_list = []
@@ -272,7 +351,7 @@ def estimate(mean_f, key, canvas, K=8, verbose=False, band=(0.075, 0.26)):
                     break
         Bs = sig * B
         sv = np.linalg.svd(Bs, compute_uv=False)
-        if sv.max() > 2.3 or sv.min() < 0.43:
+        if sv.max() > cd_hi or sv.min() < cd_lo:
             continue
         if any(c_["sig"] == sig and np.abs(c_["t"] - t).max() < 2.0 for c_ in cands):          # the same peak reached from two grid maxima
             continue
@@ -290,7 +369,7 @@ def estimate(mean_f, key, canvas, K=8, verbose=False, band=(0.075, 0.26)):
             ctl.append(abs(dtft(mhp, c)))
     null = float(np.sqrt(np.mean(np.square(ctl)))) if ctl else 1.0
     out = dict(cands[0])
-    out.update({"inliers": ninl, "snr": float(np.median(mag) / max(null, 1e-9)), "null_mag": null, "cands": cands})
+    out.update({"inliers": ninl, "snr": float(np.median(mag) / max(null, 1e-9)), "null_mag": null, "cands": cands, "route": route})
     return out
 
 
