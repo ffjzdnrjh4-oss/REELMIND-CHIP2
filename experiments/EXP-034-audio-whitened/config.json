@@ -4,9 +4,40 @@
   "status": "pre-registered (this file is committed before the first run)",
   "evidence_scope": "local lab, H0-H2 with our own detectors only. H3-H5 NOT TESTED. Audibility judged ONLY by the unvalidated masking-threshold proxy (perceptual.audio_audibility); no listening test.",
   "motivation": "Exploration on user_a@3 s and speech@5 s (not part of this registration's data: other offsets/sources are used here) showed that a detector which weights the STFT cross-correlation by 1/(smoothed received power) recovers the payload ~12 dB below the level at which the v1 time-domain correlator fails, and that masking-shaped embedding (beta>0) did NOT lower the decodable level in the proxies. So the only design change registered here is the detector (beta = 0, flat watermark, identical embedding to v1; verified allclose).",
-  "marker": {"band_hz": [500, 4000], "symbol_s": 0.09, "preamble_symbols": 8, "payload": "28-bit id + 4-bit version + CRC-16 -> rate-1/2 K=7 conv. code -> 108 coded symbols", "embedding": "audio_marker.embed == audio_v2.embed(beta=0)", "key": "exp034-key", "content_id": 77021234},
-  "sources": {"files": ["user_a", "user_b", "speech_a", "speech_b", "flite", "tonal", "pink"], "length_s": 14.0, "fs": 48000, "channels": "mono", "builder": "make_sources.py"},
-  "levels_db": [-26, -32, -38, -44, -50],
+  "marker": {
+    "band_hz": [
+      500,
+      4000
+    ],
+    "symbol_s": 0.09,
+    "preamble_symbols": 8,
+    "payload": "28-bit id + 4-bit version + CRC-16 -> rate-1/2 K=7 conv. code -> 108 coded symbols",
+    "embedding": "audio_marker.embed == audio_v2.embed(beta=0)",
+    "key": "exp034-key",
+    "content_id": 77021234
+  },
+  "sources": {
+    "files": [
+      "user_a",
+      "user_b",
+      "speech_a",
+      "speech_b",
+      "flite",
+      "tonal",
+      "pink"
+    ],
+    "length_s": 14.0,
+    "fs": 48000,
+    "channels": "mono",
+    "builder": "make_sources.py"
+  },
+  "levels_db": [
+    -26,
+    -32,
+    -38,
+    -44,
+    -50
+  ],
   "decoders": {
     "v1": "audio_marker.detect (time-domain correlator, unchanged)",
     "plain": "audio_v2.symbol_stats(whiten=False) (STFT-grid correlator, uniform weights; ablation)",
@@ -15,7 +46,11 @@
   },
   "transforms": {
     "none": "float pass-through",
-    "aac128": "ffmpeg aac 128k", "aac64": "aac 64k", "aac32": "aac 32k", "mp3_64": "libmp3lame 64k", "opus24": "libopus 24k",
+    "aac128": "ffmpeg aac 128k",
+    "aac64": "aac 64k",
+    "aac32": "aac 32k",
+    "mp3_64": "libmp3lame 64k",
+    "opus24": "libopus 24k",
     "sr22k": "resample to 22.05 kHz and back to 48 kHz (sinc)",
     "lp3k5": "lowpass 3.5 kHz (cuts the top 500 Hz of the band) + aac 64k",
     "loudnorm_aac64": "EBU R128 loudnorm I=-16 TP=-1.5 + aac 64k",
@@ -24,17 +59,63 @@
     "echo_aac64": "aecho 0.8:0.6:40|70:0.4|0.3 + aac 64k",
     "phone_aac32": "highpass 300 + lowpass 3400 + aac 32k",
     "bed_aac64": "add an unrelated pink-noise bed 12 dB below the clip + aac 64k",
-    "trim0p7": "drop the first 0.7 s (lag 0.7 s; no codec)",
     "speed1p03": "atempo 1.03 (time-scale; EXPECTED to break the fixed-grid sync; descriptive limit)",
-    "room_mic": "lowpass 5k + aecho 0.6:0.5:90|200:0.3|0.2 + pink noise at 15 dB SNR + aac 64k (acoustic-channel proxy, NOT a real loudspeaker-microphone test; descriptive limit)"
+    "room_mic": "lowpass 5k + aecho 0.6:0.5:90|200:0.3|0.2 + pink noise at 15 dB SNR + aac 64k (acoustic-channel proxy, NOT a real loudspeaker-microphone test; descriptive limit)",
+    "delay0p7": "prepend 0.7 s of silence (the layout starts at lag 0.7 s; no codec). Replaces the text 'trim0p7' of the first registration commit: dropping the first 0.7 s of a clip whose layout starts at sample 0 would simply cut the preamble, which tests nothing about sync; amended BEFORE any run."
   },
-  "codec_panel": ["aac128", "aac64", "aac32", "mp3_64", "opus24"],
-  "platform_chain_panel": ["loudnorm_aac64", "gain_comp_aac64", "noise20_aac64", "echo_aac64", "phone_aac32", "bed_aac64"],
+  "codec_panel": [
+    "aac128",
+    "aac64",
+    "aac32",
+    "mp3_64",
+    "opus24"
+  ],
+  "platform_chain_panel": [
+    "loudnorm_aac64",
+    "gain_comp_aac64",
+    "noise20_aac64",
+    "echo_aac64",
+    "phone_aac32",
+    "bed_aac64"
+  ],
   "controls": {
-    "unmarked_true_key": {"transforms": ["none", "aac64", "aac32", "mp3_64", "loudnorm_aac64"], "decoders": ["v1", "plain", "white", "closed_white (8 extra decoy keys)"]},
-    "marked_wrong_key": {"levels_db": [-26, -44], "transforms": ["none", "aac64"], "decoders": ["v1", "plain", "white"]}
+    "unmarked_true_key": {
+      "transforms": [
+        "none",
+        "aac64",
+        "aac32",
+        "mp3_64",
+        "loudnorm_aac64"
+      ],
+      "decoders": [
+        "v1",
+        "plain",
+        "white",
+        "closed_white (8 extra decoy keys)"
+      ]
+    },
+    "marked_wrong_key": {
+      "levels_db": [
+        -26,
+        -44
+      ],
+      "transforms": [
+        "none",
+        "aac64"
+      ],
+      "decoders": [
+        "v1",
+        "plain",
+        "white"
+      ]
+    }
   },
-  "metrics": ["exact id recovery (CRC ok, version ok, id equal)", "mean |z|", "sync lag error (samples) vs true layout start", "audibility proxies per (source, level): frac_above_mask, nmr_p95_db, nmr_median_db, snr_a_db"],
+  "metrics": [
+    "exact id recovery (CRC ok, version ok, id equal)",
+    "mean |z|",
+    "sync lag error (samples) vs true layout start",
+    "audibility proxies per (source, level): frac_above_mask, nmr_p95_db, nmr_median_db, snr_a_db"
+  ],
   "hypotheses": {
     "H_A1": "At -32 dB, pooled over the 5 codec-panel transforms x 7 sources (35 cells), white exact >= 90% while v1 <= 50%.",
     "H_A2": "Let L1 (L2) be the lowest level at which v1 (white) reaches >= 90% exact pooled over the 5 codec transforms x 7 sources. L2 <= L1 - 6 dB. (Modest bar chosen because speech is harder than music in exploration.)",
@@ -45,5 +126,14 @@
     "H_A7": "Ablation: white >= plain on every codec-panel cell at -32 dB (whitening, not the STFT grid, is the cause of the gain); paired exact McNemar on the 35 codec cells at -32 and -38 dB."
   },
   "analysis_plan": "Wilson 95% CIs for pooled rates; exact McNemar for paired comparisons on identical files; per-source tables so a single source cannot hide a failure; audibility proxies reported per level, with the explicit caveat that they are proxies.",
-  "known_limits_before_running": ["7 excerpts from 5 contents; two are the same recordings at different offsets", "all codecs are generic ffmpeg encoders, not Instagram's", "audibility never measured by humans", "mono only (stereo = apply per channel)", "time-scale/pitch changes and real acoustic paths are NOT solved by this design"]
+  "known_limits_before_running": [
+    "7 excerpts from 5 contents; two are the same recordings at different offsets",
+    "all codecs are generic ffmpeg encoders, not Instagram's",
+    "audibility never measured by humans",
+    "mono only (stereo = apply per channel)",
+    "time-scale/pitch changes and real acoustic paths are NOT solved by this design"
+  ],
+  "amendments": [
+    "pre-run: trim0p7 replaced by delay0p7 (see transforms.delay0p7)"
+  ]
 }
