@@ -90,3 +90,16 @@ def test_autotune_subcommand_rejects_unknown_profile(tmp_path):
     src = str(tmp_path / "s.mp4"); _make_clip(src, w=320, h=192)
     with pytest.raises(SystemExit):
         cli.main(["autotune", src, "--key", "k", "--profiles", "no_such_transform"])
+
+
+def test_multimodal_embed_detect_and_audio_replacement(tmp_path):
+    src, out, silent = (str(tmp_path / n) for n in ("s.mp4", "m.mp4", "n.mp4"))
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-f", "lavfi", "-i", "testsrc2=size=320x192:rate=30", "-f", "lavfi",
+                    "-i", "anoisesrc=color=pink:amplitude=0.2:sample_rate=48000", "-t", "13", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", src], check=True)
+    cli.embed(src, out, "mm-key", 9090, 12.0, 0.05, audio_db=-16.0)
+    a = cli.detect_audio(out, "mm-key")
+    v = cli.detect(out, "mm-key", 12.0, 0.05)
+    assert a["detected"] and a["content_id"] == 9090 and v["detected"] and v["content_id"] == 9090
+    assert not cli.detect_audio(out, "other")["detected"]
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", out, "-an", "-c:v", "copy", silent], check=True)   # audio replaced/removed
+    assert not cli.detect_audio(silent, "mm-key")["detected"] and cli.detect(silent, "mm-key", 12.0, 0.05)["detected"]
