@@ -5,7 +5,10 @@ to other segments, so the recommended setting is one rung above it (margin). If 
 safely markable with this method."""
 from . import cli
 
-LADDER = ((6.0, 0.05), (8.0, 0.05), (8.0, 0.35), (10.0, 0.05), (12.0, 0.35))
+LADDER = ((6.0, 0.05), (8.0, 0.05), (8.0, 0.35), (10.0, 0.05), (12.0, 0.35))          # validated on 3-s excerpts (EXP-011)
+LADDER_LONG = ((4.0, 0.05), (5.0, 0.05), (6.0, 0.05), (8.0, 0.05), (8.0, 0.35), (12.0, 0.35))   # 12-s clips (EXP-015/016)
+# The chosen setting is only guaranteed against the profiles you list: EXP-015 (no profile as harsh as crf36) lost crf36, and EXP-016 (crf36 listed)
+# lost crf38. List the harshest delivery you need to survive; weaker-than-listed margin is traded away for visual quality.
 
 
 def autotune(src, key, start=0.0, duration=3.0, ladder=LADDER, profiles=cli.PREFLIGHT_PROFILES, margin=1):

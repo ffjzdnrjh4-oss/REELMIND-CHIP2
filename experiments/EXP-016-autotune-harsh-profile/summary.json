@@ -1,0 +1,97 @@
+{
+ "units": {},
+ "tests": {
+  "H_P1": {
+   "autotune_mild": 0.889,
+   "fixed_mild": 0.889,
+   "supported": false
+  },
+  "H_P2": {
+   "chosen_alpha_real": [
+    4.0,
+    5.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0
+   ],
+   "ssim_fixed_real": 0.9802,
+   "ssim_autotune_real": 0.9871,
+   "supported": false
+  },
+  "H_P3_crf38": {
+   "fixed": "6/9",
+   "autotune": "2/9"
+  },
+  "unsafe_units": 0,
+  "control_unmarked": {
+   "decodes": 24,
+   "false_detections": 0,
+   "wilson_upper": 0.138
+  },
+  "sham_wrong_key": {
+   "decodes": 72,
+   "false_detections": 0,
+   "wilson_upper": 0.0507
+  }
+ },
+ "markable_units": 9,
+ "unsafe_units": 0,
+ "by_content": {
+  "real_portrait": {
+   "ok": 3,
+   "unsafe": 0,
+   "first_pass": [
+    "5/0.05",
+    "6/0.05",
+    "6/0.05"
+   ]
+  },
+  "real_portrait_inv": {
+   "ok": 3,
+   "unsafe": 0,
+   "first_pass": [
+    "6/0.05",
+    "4/0.05",
+    "6/0.05"
+   ]
+  },
+  "testsrc2": {
+   "ok": 3,
+   "unsafe": 0,
+   "first_pass": [
+    "8/0.05",
+    "6/0.05",
+    "8/0.05"
+   ]
+  }
+ },
+ "markable_pooled": {
+  "fixed": {
+   "mild_k": 24,
+   "mild_n": 27,
+   "mild_rate": 0.889,
+   "mild_wilson": [
+    0.719,
+    0.961
+   ],
+   "harsh": "6/9",
+   "ssim_y": 0.9836,
+   "psnr_y": 43.06,
+   "size": 1.231
+  },
+  "autotune": {
+   "mild_k": 24,
+   "mild_n": 27,
+   "mild_rate": 0.889,
+   "mild_wilson": [
+    0.719,
+    0.961
+   ],
+   "harsh": "2/9",
+   "ssim_y": 0.9885,
+   "psnr_y": 44.83,
+   "size": 1.153
+  }
+ }
+}
