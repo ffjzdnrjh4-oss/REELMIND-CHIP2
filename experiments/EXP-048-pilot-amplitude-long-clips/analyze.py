@@ -7,7 +7,13 @@ sys.path.insert(0, ROOT)
 import numpy as np
 from reelmind_chip import lab
 CFG = json.load(open(os.path.join(HERE, "config.json")))
-rows = lab.load_rows(os.path.join(HERE, "results.jsonl"))
+import glob
+_files = sorted(glob.glob(os.path.join(HERE, "results*.jsonl")))
+_by = {f: lab.load_rows(f) for f in _files}
+# the run was split over two processes (A: pbc, store, fruit; B: faces, bolt). A was stopped after it had started to duplicate B's first job, so
+# rows of sources that results_b.jsonl owns are taken from results_b.jsonl only (this drops one duplicate 'faces base' quality row from results.jsonl).
+_b_src = {r.get("source") for r in _by.get(os.path.join(HERE, "results_b.jsonl"), []) if r.get("source")}
+rows = [r for f in _files for r in _by[f] if not (f.endswith("results.jsonl") and r.get("source") in _b_src)]
 geo = [r for r in rows if r.get("kind") == "geo" and r.get("sync_frames")]; ctl = [r for r in rows if r.get("kind") == "control"]; qual = [r for r in rows if r.get("kind") == "quality"]
 errs = [r for r in rows if r.get("kind") == "error" or (r.get("kind") in ("geo", "control") and r.get("error"))]
 arms = [a["name"] for a in CFG["arms"]]; SF = CFG["sync_frames"]; core = CFG["transforms_core"]; hard = CFG["transforms_hard"]

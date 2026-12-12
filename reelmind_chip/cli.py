@@ -150,7 +150,7 @@ def _read_ids(path):
     return ids
 
 
-def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=False, geometry=False, ids=None, pilot_k=12, sync_frames=60, plain_fallback=True):
+def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=False, geometry=False, ids=None, pilot_k=12, sync_frames=200, plain_fallback=True):
     """align=True: search the block-grid phase/shift (crop or pad up to ~23 px at top/left; EXP-012) before the single CRC decision.
     geometry=True: blind pilot-constellation synchronisation (needs a file embedded with --pilots; EXP-033). ids: closed-set identification among
     a known id list with a per-file calibrated null (EXP-030/031); the result then also reports `closed_set`."""
@@ -262,7 +262,7 @@ def main(argv=None):
             s.add_argument("output"); s.add_argument("--id", type=int, required=True)
             s.add_argument("--start", type=float); s.add_argument("--duration", type=float)
             s.add_argument("--audio-db", type=_audio_db_arg, help="also mark the audio channel at this strength in dB relative to the local RMS, or 'auto' (EXP-040: closed-loop search on the first 14 s: lowest level at which AAC64/AAC32/MP3-64 all decode, +4 dB margin, floored at -48 dB [post-hoc floor]; held-out recovery 94.5%% over 13 hosts x 7 transforms vs 75.8%% for fixed -44 dB; noise-like hosts get louder levels, refused when UNSUITABLE). Fixed values: EXP-034/036 (-32 dB decoded 91%% of codec cells over 7 sources, -26 dB 100%%). Needs >= 10.4 s of audio; repeated up to 4x when longer; audibility UNTESTED on humans)")
-            s.add_argument("--pilots", type=float, default=0.0, help="amplitude (luma levels) of the geometry pilots (0 = off). EXP-033: 1.0-1.5 recover rotation/mirror/scale/crop/screen-record but raise the visibility proxy by +73..+140%% and file size by +24..+39%%; see EXP-037 for cheaper settings")
+            s.add_argument("--pilots", type=float, default=0.0, help="amplitude (luma levels) of the geometry pilots (0 = off; pilots cost visibility proxy and file size, so they are opt-in). Measured configuration (K12, --pilot-k 12; local lab, generic ffmpeg edits, proxies unvalidated): 0.6 for 3-s clips (EXP-043/046: core closed-set 93-94%%, Watson D +23%%, size +5%%) and 0.45 for clips of 8 s or more with --sync-frames 200 (EXP-048: core 39/40 on 5 clips, D +12%%, size +4%%); 1.0 is the robust option (EXP-046: core 98%%, D +59%%, size +13%%). Hard combinations (mirror + 0.75x downscale + CRF33, 1080p screen-record at 0.52x) can still fail. See docs/MARKER_SPECIFICATION.md Revision 5")
             s.add_argument("--pilot-k", type=int, default=12, help="number of pilots (embed and detect must agree)")
         if name in ("preflight", "autotune"):
             s.add_argument("--start", type=float, default=0.0); s.add_argument("--duration", type=float, default=3.0)
@@ -286,7 +286,7 @@ def main(argv=None):
             s.add_argument("--ids", help="text file with one candidate content id per line: closed-set identification with a per-file calibrated false-alarm control (EXP-030/031)")
             s.add_argument("--pilot-k", type=int, default=12, help="number of pilots used at embedding")
             s.add_argument("--no-plain-fallback", action="store_true", help="with --geometry: do not try the ordinary rescale-to-canvas route when the pilot route does not decode (saves one decode pass on files that carry no readable marker)")
-            s.add_argument("--sync-frames", type=int, default=60, help="frames averaged for the pilot sync (EXP-037/043/046 used 60; EXP-033/042 used 30; clips with fewer frames use all)")
+            s.add_argument("--sync-frames", type=int, default=200, help="frames (spread evenly over the clip) averaged for the pilot sync; clips with fewer frames use all. Default 200 since EXP-048 (8-s clips: 60 -> 200 recovered +6 cells over three amplitudes, pre-registered threshold met exactly at +6; NOT measured on 3-s clips, where 200 means all ~90 frames). EXP-037/043/046 used 60, EXP-033/042 used 30")
     a = ap.parse_args(argv)
     if a.cmd == "detect" and a.audio_rate_scan and not a.audio:
         ap.error("--audio-rate-scan needs --audio")

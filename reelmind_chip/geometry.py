@@ -174,6 +174,7 @@ def match_constellation(f, peaks, tol_rel=0.012, tol_abs=0.0018, scale_range=(0.
 
 
 N_LOCAL_MAXIMA = 24      # translation-score maxima refined per sign (EXP-046; was the 3 best raw maxima)
+N_CANDIDATES = 6         # geometric hypotheses kept for the payload-statistic selection in pipeline.decode_geometric
 
 
 def estimate(mean_f, key, canvas, K=8, verbose=False, band=(0.075, 0.26)):
@@ -277,7 +278,7 @@ def estimate(mean_f, key, canvas, K=8, verbose=False, band=(0.075, 0.26)):
             continue
         cands.append({"A": np.linalg.inv(Bs).T, "t": t, "B": Bs, "sig": sig, "coherence": cur / max(float(amp.sum()), 1e-12), "mag": mag})
     cands.sort(key=lambda c_: -c_["coherence"])
-    cands = cands[:6]
+    cands = cands[:N_CANDIDATES]
     if not cands:
         return None
     rng = np.random.default_rng(1)
