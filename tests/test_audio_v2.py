@@ -1,0 +1,55 @@
+"""Audio marker v2: embedding identical to v1 at beta=0; whitened STFT detector; sync under delay; decoy-key null scale; wrong key."""
+import numpy as np
+from reelmind_chip import audio_marker as am, audio_v2 as a2, payload, closed_set as cs
+
+FS = 16000
+
+
+def _host(secs=13, seed=0):
+    rng = np.random.default_rng(seed); t = np.arange(int(secs * FS)) / FS
+    x = (0.3 * np.sin(2 * np.pi * 220 * t) * (1 + 0.5 * np.sin(2 * np.pi * 0.7 * t)) + 0.15 * np.sin(2 * np.pi * 1330 * t)
+         + 0.1 * np.sin(2 * np.pi * 2210 * t) + 0.02 * rng.standard_normal(len(t)))
+    return x.astype(np.float32)
+
+
+def test_embed_identical_to_v1_when_flat():
+    x = _host(); bits = payload.pack(99)
+    assert np.allclose(am.embed(x, FS, bits, "k", -30.0), a2.embed(x, FS, bits, "k", -30.0, 0.0), atol=1e-6)
+
+
+def test_whitened_detector_recovers_below_v1_working_level():
+    x = _host(); bits = payload.pack(424242)
+    y = a2.embed(x, FS, bits, "wk", -40.0)
+    z, lag, sc = a2.symbol_stats(y, FS, "wk", 0.0, True)
+    b, ok, cid = a2.decode_z(z)
+    assert ok and cid == 424242 and lag == 0
+
+
+def test_delay_and_wrong_key_and_unmarked():
+    x = _host(); bits = payload.pack(5)
+    y = np.concatenate([np.zeros(int(0.45 * FS), np.float32), a2.embed(x, FS, bits, "wk", -34.0)])
+    z, lag, sc = a2.symbol_stats(y, FS, "wk", 0.0, True, max_lag_s=1.0)
+    assert abs(lag - int(0.45 * FS)) <= 2 and a2.decode_z(z)[1]
+    zw, _, _ = a2.symbol_stats(y, FS, "other", 0.0, True, max_lag_s=1.0)
+    assert not a2.decode_z(zw)[1]
+    zu, _, _ = a2.symbol_stats(x, FS, "wk", 0.0, True)
+    assert not a2.decode_z(zu)[1]
+
+
+def test_decoy_key_null_scale_near_one_and_closed_set():
+    x = _host(); bits = payload.pack(31)
+    y = a2.embed(x, FS, bits, "ck", -36.0)
+    z, lag, sc, zd = a2.symbol_stats(y, FS, "ck", 0.0, True, decoy_keys=[f"ck|decoy{i}" for i in range(6)])
+    sigma = cs.calibrated_sigma(zd)
+    assert 0.5 < sigma < 1.8
+    ids = [31] + list(range(1000, 1999)); r = cs.identify(z, cs.codebook(ids), ids, 1e-3, sigma)
+    assert r["accepted"] and r["id"] == 31
+
+
+def test_shaped_embedding_roundtrip_and_power_preserved():
+    x = _host(); bits = payload.pack(77)
+    y0 = a2.embed(x, FS, bits, "sk", -28.0, 0.0); y1 = a2.embed(x, FS, bits, "sk", -28.0, 0.7)
+    e0 = float(np.sum((y0 - x) ** 2)); e1 = float(np.sum((y1 - x) ** 2))
+    assert 0.5 < e1 / e0 < 2.0
+    z, lag, sc = a2.symbol_stats(y1, FS, "sk", 0.7, True)
+    assert a2.decode_z(z)[1]

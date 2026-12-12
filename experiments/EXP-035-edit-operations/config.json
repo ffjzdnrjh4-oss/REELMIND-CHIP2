@@ -1,0 +1,105 @@
+{
+  "id": "EXP-035",
+  "title": "Realistic Reels edit operations on the video marker (captions, grading, filters, speed, cuts, insertions, zoom, blurred-background 9:16, picture-in-picture, double transcode)",
+  "status": "pre-registered (committed before the first run)",
+  "evidence_scope": "local lab, H0-H2 with our own detectors; generic ffmpeg edits, not Instagram's editor. H3-H5 NOT TESTED. Visibility NOT tested here.",
+  "marker": {
+    "alpha": 8,
+    "n_pos": 10,
+    "floor": 0.05,
+    "temporal": "static",
+    "fec": true,
+    "key": "exp035-key",
+    "content_id": 66010235,
+    "export_crf": 18,
+    "K_pilots": 12
+  },
+  "arms": [
+    {
+      "name": "base",
+      "pilot_amp": 0.0
+    },
+    {
+      "name": "pilot1.5",
+      "pilot_amp": 1.5
+    }
+  ],
+  "clips": [
+    {
+      "src": "user",
+      "start": 12,
+      "dur": 5,
+      "other": "bbb"
+    },
+    {
+      "src": "cockatoo",
+      "start": 2,
+      "dur": 5,
+      "other": "user"
+    },
+    {
+      "src": "bbb",
+      "start": 0.2,
+      "dur": 5,
+      "other": "cockatoo"
+    },
+    {
+      "src": "bikes",
+      "start": 2,
+      "dur": 5,
+      "other": "bbb"
+    }
+  ],
+  "transforms": {
+    "caption": "drawbox bottom 22% black@0.55 + drawtext bold white + yellow sticker box (14% x 14%)",
+    "grade": "eq contrast 1.25 saturation 1.4 gamma 0.85 + vignette PI/5",
+    "blur": "gblur sigma 1.2",
+    "sharpen": "unsharp 5:5:1.5",
+    "denoise": "hqdn3d 4:3:6:6",
+    "grain": "noise alls=8 allf=t+u",
+    "speed125": "setpts=PTS/1.25 then fps back to source fps (frame dropping)",
+    "slow05": "setpts=PTS*2 then fps back to source fps (frame duplication)",
+    "cut_mid": "remove 1.5 s..3.0 s",
+    "intro_outro": "3 s unmarked other-content + marked clip + 3 s unmarked other-content (marked share 5/11)",
+    "mid_insert": "marked 0-2 s + 2 s unmarked other-content + marked 2-5 s",
+    "crop_zoom105": "crop to 1/1.05 and scale back (stabiliser-like zoom)",
+    "kenburns": "zoompan 1.00 -> 1.20 over the clip (TIME-VARYING geometry; expected to fail; descriptive limit)",
+    "bg_blur_916": "scale to 1080 wide, centre over a blurred full-frame copy in 1080x1920 (common Reels layout)",
+    "double_gen": "x264 crf28, then scale 0.9 + crf32 (two generations)",
+    "pip_75": "marked clip scaled to 810 px wide (0.63 of a 1280 px source) centred over other content in a 1080x1920 frame (duet/PiP-like layout; a 540 px PiP would scale by 0.42, below the pilot method's validated range, and is not tested)"
+  },
+  "geometric_transforms": [
+    "crop_zoom105",
+    "kenburns",
+    "bg_blur_916",
+    "pip_75"
+  ],
+  "default_crf": 26,
+  "decoders": {
+    "base": "decode_file with rescale-to-canvas (blind exact) + calibrated closed-set N=1000 (6 decoy keys)",
+    "pilot1.5": "decode_geometric method=pilot (blind exact + calibrated closed-set)"
+  },
+  "controls": {
+    "unmarked_through": [
+      "caption",
+      "grade",
+      "intro_outro",
+      "bg_blur_916",
+      "pip_75"
+    ],
+    "arm": "pilot1.5",
+    "extra_decoy_keys": 8
+  },
+  "hypotheses": {
+    "H_E1": "Non-geometric edits (caption, grade, blur, sharpen, denoise, grain, speed125, slow05, cut_mid, intro_outro, mid_insert, double_gen), base arm: closed-set recovery >= 75% pooled over 4 sources x 12 transforms.",
+    "H_E2": "The pilot arm loses no more than 10 percentage points vs base (closed-set, same non-geometric set).",
+    "H_E3": "Geometric edits (crop_zoom105, bg_blur_916, pip_75): pilot1.5 closed-set >= 50% pooled, base <= 20%.",
+    "H_E4": "kenburns fails for both arms (<= 25% closed-set) - expected limit of a single static estimate.",
+    "H_E5": "Controls: 0 closed-set acceptances in unmarked-through decodes and 0 null-decoy acceptances.",
+    "H_E6": "intro_outro (marked share 45%) and mid_insert: blind exact >= 60% for the base arm."
+  },
+  "analysis_plan": "Wilson CIs; per-source and per-transform tables; failures listed explicitly.",
+  "limits": [
+    "4 sources x 5 s; one run; no real editor; no visibility test; marker strength alpha 8 fixed (so these are robustness numbers for the strong setting)"
+  ]
+}

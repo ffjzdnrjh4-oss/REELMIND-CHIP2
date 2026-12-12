@@ -89,11 +89,19 @@ def apply_panel(name, src, dst):
         raise RuntimeError(f"panel {name} failed: " + r.stderr[-400:])
 
 
-def run_jobs(jobs, fn, out_path, workers=4, header=None, label=""):
-    """Run fn(job)->list[dict] over a pool; stream rows to a jsonl file. Returns all rows."""
+def _limit_memory(gb):
+    """Pool initializer: cap each worker's address space so a runaway allocation raises MemoryError (caught by the job) instead of an
+    OOM kill that silently loses the job (observed once in EXP-033: one worker reached 12 GB)."""
+    import resource
+    lim = int(gb * 1024 ** 3)
+    resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
+
+
+def run_jobs(jobs, fn, out_path, workers=4, header=None, label="", mem_gb=None):
+    """Run fn(job)->list[dict] over a pool; stream rows to a jsonl file. Returns all rows. mem_gb caps each worker's address space."""
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     rows, t0 = [], time.time()
-    with open(out_path, "w") as f, Pool(workers) as pool:
+    with open(out_path, "w") as f, Pool(workers, initializer=_limit_memory if mem_gb else None, initargs=(mem_gb,) if mem_gb else ()) as pool:
         if header is not None:
             f.write(json.dumps({"kind": "env", **header}) + "\n")
         for i, r in enumerate(pool.imap_unordered(fn, jobs)):
