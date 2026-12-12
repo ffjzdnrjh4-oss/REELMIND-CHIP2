@@ -1,0 +1,25 @@
+{
+  "id": "EXP-004",
+  "title": "Masking floor ablation: do not mark perfectly flat blocks (size overhead vs robustness), FEC marker",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+  "motivation": "EXP-002/003: marker costs +17..33% file size on a CRF-18 export of dark, mostly flat content, even at PSNR_Y 48 dB. Hypothesis: noise added to flat blocks is expensive to code and, after compression, mostly destroyed anyway; leaving flat blocks unmarked cuts size at small robustness cost.",
+  "source": {"sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false},
+  "canvas": [1280, 720],
+  "segments": {"E": {"start": 5.0, "duration": 3.0}, "F": {"start": 11.0, "duration": 3.0}, "G": {"start": 17.0, "duration": 3.0}, "H": {"start": 23.0, "duration": 3.0}},
+  "segments_note": "Same four segments as EXP-003 (disclosed reuse): the FEC-on decision came from them, the floor question is orthogonal; keys and content ids are new (prefix d4).",
+  "export": {"codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p"},
+  "ss_base": {"n_pos": 10, "masking": true, "temporal": "static", "fec": true, "weighting": "none"},
+  "conditions": [{"floor": 0.35, "alpha": 6}, {"floor": 0.35, "alpha": 8}, {"floor": 0.0, "alpha": 8}, {"floor": 0.0, "alpha": 10}, {"floor": 0.0, "alpha": 12}],
+  "transforms": ["x264_crf33", "scale75_crf28", "x264_crf36"],
+  "trials_per_segment": 4, "seed": 6006, "key_prefix": "d4",
+  "primary_metrics": ["exact recovery", "size ratio (marked/unmarked export)"],
+  "hypotheses": {
+    "H_M1": "At alpha=8, floor 0.0 reduces the size ratio versus floor 0.35 by at least 0.05 (paired by clip; 95% bootstrap CI of the difference entirely below -0.05 is 'supported').",
+    "H_M2": "At alpha=8, floor 0.0 is non-inferior in exact recovery: for each of x264_crf33 and scale75_crf28, exact(floor 0.0) >= exact(floor 0.35) - 2 (of 16).",
+    "H_M3": "Frontier (descriptive): report, for each condition, size ratio, export PSNR_Y/SSIM_Y and exact recovery per transform, and state which conditions are not dominated (no other condition has smaller size AND >= exact on x264_crf33 AND scale75_crf28)."
+  },
+  "controls": "wrong-key decode on every marked file; unmarked export decodes for each transform (4 keys).",
+  "stop_rules": "Single run, nothing re-tuned. Failures reported.",
+  "known_limitations": ["Generic ffmpeg transforms", "One source video, dark flat content (floor effect is content dependent)", "PSNR/SSIM/size are proxies; no human imperceptibility test", "Local detection says nothing about platform ingestion (H3)"]
+}

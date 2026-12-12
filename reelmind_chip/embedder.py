@@ -28,7 +28,7 @@ def embed_frame(y, bits, p: Params, frame_idx=0):
     if p.method == "ss":
         gain = 1.0
         if p.masking:
-            gain = np.clip(blocks.reshape(blocks.shape[0], blocks.shape[1], -1).std(axis=2) / p.mask_ref, 0.35, 2.0)
+            gain = np.clip(blocks.reshape(blocks.shape[0], blocks.shape[1], -1).std(axis=2) / p.mask_ref, p.mask_floor, 2.0)
             gain = gain[..., None]
         sgn = (2 * b - 1).astype(np.float32)[..., None] * lay.tsign(frame_idx)
         delta = p.strength * gain * sgn * lay.signs[..., : p.n_pos]

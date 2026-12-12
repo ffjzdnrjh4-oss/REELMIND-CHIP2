@@ -22,6 +22,7 @@ class Params:
     n_pos: int = 10             # DCT positions used per block (ss default 10; qim typically 4)
     masking: bool = True        # ss only: scale by local block activity
     mask_ref: float = 6.0
+    mask_floor: float = 0.35    # ss masking: minimum gain (0 = leave perfectly flat blocks unmarked)
     temporal: str = "static"    # "static" pattern or "pn" (pseudo-random per-frame sign)
     fec: bool = False           # True: payload is convolutionally coded (rate 1/2, K=7) -> 108 transmitted symbols
 

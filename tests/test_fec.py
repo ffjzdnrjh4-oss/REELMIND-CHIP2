@@ -92,3 +92,12 @@ def test_weighted_detector_matches_unweighted_on_clean_frames():
         for i, y in enumerate(_frames()):
             d.update(embed_frame(y, bits, p, i), i)
         assert d.result().detected and d.result().content_id == 42
+
+
+def test_mask_floor_zero_leaves_flat_blocks_untouched():
+    from reelmind_chip.spec import Params
+    from reelmind_chip.embedder import embed_frame
+    y = np.full((720, 1280), 20, dtype=np.uint8)               # perfectly flat frame
+    bits = payload.pack(1)
+    assert np.array_equal(embed_frame(y, bits, Params(method="ss", strength=8.0, key="k", mask_floor=0.0), 0), y)
+    assert not np.array_equal(embed_frame(y, bits, Params(method="ss", strength=8.0, key="k"), 0), y)
