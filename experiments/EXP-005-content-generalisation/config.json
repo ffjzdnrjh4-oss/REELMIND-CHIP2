@@ -1,0 +1,32 @@
+{
+  "id": "EXP-005",
+  "title": "Content and canvas generalisation of the candidate operating point (SS, FEC, mask floor 0)",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+  "motivation": "EXP-001..004 used one dark, mostly flat source. The candidate (alpha=8, FEC, floor 0) must be tested on other luminance/texture statistics and on a 9:16 canvas before any claim of generality.",
+  "contents": {
+    "real_dark":     {"canvas": [1280, 720], "build": "user video, 31.0-34.0 s (unused so far), unchanged", "kind": "real"},
+    "real_bright":   {"canvas": [1280, 720], "build": "same clip, ffmpeg -vf eq=brightness=0.35:contrast=0.8", "kind": "real, luminance-modified"},
+    "real_inverted": {"canvas": [1280, 720], "build": "same clip, ffmpeg -vf negate", "kind": "real, luminance-modified"},
+    "mandelbrot":    {"canvas": [1280, 720], "build": "lavfi mandelbrot=size=1280x720:rate=30", "kind": "synthetic"},
+    "testsrc2":      {"canvas": [1280, 720], "build": "lavfi testsrc2=size=1280x720:rate=30", "kind": "synthetic"},
+    "gradients":     {"canvas": [1280, 720], "build": "lavfi gradients=size=1280x720:rate=30:seed=7", "kind": "synthetic"},
+    "cellauto":      {"canvas": [1280, 720], "build": "lavfi cellauto=size=1280x720:rate=30:rule=110:random_seed=7:scroll=1", "kind": "synthetic high-frequency texture"},
+    "real_portrait": {"canvas": [1080, 1920], "build": "same clip, crop=405:720 (centre), scale=1080:1920 bicubic", "kind": "real, derived 9:16"}
+  },
+  "source_clip_encode": "each content is first written as a 3.0 s, 30 fps H.264 CRF 12 yuv420p file (stand-in 'original'); the unmarked reference is the CRF-18 export of that file; marked files are the CRF-18 export of the marked frames",
+  "export": {"codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p"},
+  "ss_base": {"n_pos": 10, "masking": true, "temporal": "static", "fec": true, "mask_floor": 0.0},
+  "alphas": [6, 8],
+  "transforms_landscape": ["x264_crf33", "scale75_crf28", "x264_crf36"],
+  "transforms_portrait": ["x264_crf33", "scale_0.667_crf28", "x264_crf36"],
+  "trials_per_content": 4, "seed": 7007, "key_prefix": "d5",
+  "hypotheses": {
+    "H_G1": "At alpha=8 the candidate generalises if, for at least 6 of the 8 contents, exact recovery over the 3 transforms x 4 trials is >= 11/12.",
+    "H_G2": "Imperceptibility proxy transfer: for every content at alpha=8 the export SSIM_Y >= 0.95 (marked vs unmarked export). Reported per content; proxy only.",
+    "H_G3": "alpha=6 is reported descriptively (no pre-set threshold)."
+  },
+  "controls": "wrong-key decode on every marked file; unmarked export of every content through every transform decoded with 2 keys (alpha irrelevant for unmarked).",
+  "stop_rules": "Single run; failures reported; no parameter changes after seeing results.",
+  "known_limitations": ["Synthetic and luminance-modified contents are not real social-media footage; a single real source video underlies 4 of 8 contents", "Generic ffmpeg transforms, not Instagram's pipeline", "Proxy quality metrics only", "Local detection says nothing about platform ingestion (H3)"]
+}

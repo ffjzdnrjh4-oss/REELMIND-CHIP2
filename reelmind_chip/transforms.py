@@ -35,6 +35,8 @@ CATALOG = {t.name: t for t in [
     _t("scale75_crf28", "Downscale 75% (bicubic) then H.264 CRF 28 (no fps change)", ("-vf", SCALE75) + X264(28)),
     _t("fps24_crf28", "Frame-rate conversion to 24 fps then H.264 CRF 28 (no rescale)", ("-vf", "fps=24") + X264(28)),
     _t("scale_0.5_crf23", "Downscale to 50% (bicubic) then H.264 CRF 23", ("-vf", "scale=trunc(iw*0.5/2)*2:trunc(ih*0.5/2)*2:flags=bicubic") + X264(23)),
+    _t("scale_0.667_crf28", "Downscale to 2/3 (e.g. 1080x1920 -> 720x1280) then H.264 CRF 28",
+       ("-vf", "scale=trunc(iw*2/3/2)*2:trunc(ih*2/3/2)*2:flags=bicubic") + X264(28)),
     _t("combo_scale_fps_crf28", "Downscale 75% + 24 fps + H.264 CRF 28", ("-vf", SCALE75 + ",fps=24") + X264(28)),
 ]}
 
