@@ -1,0 +1,28 @@
+{
+  "id": "EXP-011",
+  "title": "Per-video preflight autotune (alpha/floor ladder + margin rung) vs a fixed alpha 8 / floor 0.05",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+  "motivation": "EXP-005/006: a fixed strength fails on smooth/synthetic content and over-pays on easy content; EXP-002: the minimal setting that passes one segment does not generalise to another. Test a procedure that picks the setting on one excerpt and is judged on a DISJOINT later excerpt through DIFFERENT transforms.",
+  "design": {
+    "source_len_s": 6, "preflight_excerpt": [0, 3], "heldout_excerpt": [3, 6],
+    "contents": ["real_dark", "real_inverted", "mandelbrot", "testsrc2", "gradients", "cellauto"], "canvas": [1280, 720],
+    "trials_per_content": 4, "seed": 11011, "key_prefix": "d11",
+    "ladder": [[6, 0.05], [8, 0.05], [8, 0.35], [10, 0.05], [12, 0.35]],
+    "preflight_profiles": ["x264_crf33", "scale75_crf28", "x264_crf36"],
+    "heldout_transforms": ["x265_crf28", "x264_crf28_twice", "fps24_crf28", "scale_0.5_crf23"],
+    "arms": {"fixed": [8, 0.05], "minimal": "first rung passing preflight", "margin": "one rung above minimal (capped at the last rung)"},
+    "export": {"codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p"},
+    "ss_base": {"n_pos": 10, "masking": true, "temporal": "static", "fec": true}
+  },
+  "unit_of_analysis": "content x trial (24 units); each arm's held-out score = exact recoveries over the 4 held-out transforms (0-4). Arms 'minimal'/'margin' exist only for units where preflight returned a rung; units where it returned 'unsafe' are analysed separately.",
+  "hypotheses": {
+    "H_T1": "Non-inferiority on markable units: the margin arm's pooled held-out exact recovery is >= the fixed arm's pooled recovery on the same units (difference >= 0, descriptive with exact McNemar on per-transform pairs).",
+    "H_T2": "Minimal-arm generalisation (the EXP-002 lesson): minimal arm's pooled held-out recovery on markable units is < 90 %, AND margin arm's is greater than minimal arm's by >= 5 points. (If minimal already >= 90 %, margin is unnecessary for this material.)",
+    "H_T3": "Safe refusal: among units labelled 'unsafe', the fixed arm's pooled held-out recovery is <= 50 %.",
+    "H_T4": "Descriptive cost: mean SSIM_Y and size ratio of each arm (not tested)."
+  },
+  "controls": "wrong-key decode on every held-out marked file; unmarked held-out excerpt through each held-out transform decoded with 2 keys per content.",
+  "stop_rules": "Single run; no re-tuning of ladder or thresholds.",
+  "known_limitations": ["n=24 units, synthetic contents dominate (4 of 6)", "preflight and held-out excerpts come from the same 6-s clip, so scene continuity makes them more alike than different videos would be", "generic ffmpeg transforms", "one real source video", "local only"]
+}
