@@ -1,8 +1,8 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md -->
 ---
 name: writing-skills
 description: Use when creating new skills, editing existing skills, or verifying skills work before deployment
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md -->
 
 # Writing Skills
 

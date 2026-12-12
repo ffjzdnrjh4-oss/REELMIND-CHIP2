@@ -1,8 +1,8 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/using-superpowers/SKILL.md -->
 ---
 name: using-superpowers
 description: Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/using-superpowers/SKILL.md -->
 
 <SUBAGENT-STOP>
 If you were dispatched as a subagent to execute a specific task, ignore this skill.

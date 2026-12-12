@@ -1,9 +1,9 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md -->
-<!-- Imported from obra/superpowers; retain upstream attribution. -->
 ---
 name: receiving-code-review
 description: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md -->
+<!-- Imported from obra/superpowers; retain upstream attribution. -->
 
 # Code Review Reception
 

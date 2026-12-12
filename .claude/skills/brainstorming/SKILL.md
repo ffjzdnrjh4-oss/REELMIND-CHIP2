@@ -1,9 +1,9 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md -->
-<!-- Imported from obra/superpowers; retain upstream attribution. -->
 ---
 name: brainstorming
 description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md -->
+<!-- Imported from obra/superpowers; retain upstream attribution. -->
 
 # Brainstorming
 

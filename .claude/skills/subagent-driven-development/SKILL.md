@@ -1,9 +1,9 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md -->
-<!-- Imported from obra/superpowers; retain upstream attribution. -->
 ---
 name: subagent-driven-development
 description: Use when executing implementation plans with independent tasks in the current session
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md -->
+<!-- Imported from obra/superpowers; retain upstream attribution. -->
 
 # Subagent-Driven Development
 

@@ -1,9 +1,9 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md -->
-<!-- Imported from obra/superpowers; retain upstream attribution. -->
 ---
 name: executing-plans
 description: Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md -->
+<!-- Imported from obra/superpowers; retain upstream attribution. -->
 
 # Executing Plans
 

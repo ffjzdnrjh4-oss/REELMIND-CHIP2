@@ -1,9 +1,9 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md -->
-<!-- Imported from obra/superpowers; retain upstream attribution. -->
 ---
 name: test-driven-development
 description: Use when implementing any feature or bugfix, before writing implementation code
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md -->
+<!-- Imported from obra/superpowers; retain upstream attribution. -->
 
 # Test-Driven Development (TDD)
 

@@ -1,9 +1,9 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md -->
-<!-- Imported from obra/superpowers; retain upstream attribution. -->
 ---
 name: requesting-code-review
 description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md -->
+<!-- Imported from obra/superpowers; retain upstream attribution. -->
 
 # Requesting Code Review
 

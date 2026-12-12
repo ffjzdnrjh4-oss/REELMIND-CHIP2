@@ -1,9 +1,9 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md -->
-<!-- Imported from obra/superpowers; retain upstream attribution. -->
 ---
 name: dispatching-parallel-agents
 description: Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md -->
+<!-- Imported from obra/superpowers; retain upstream attribution. -->
 
 # Dispatching Parallel Agents
 

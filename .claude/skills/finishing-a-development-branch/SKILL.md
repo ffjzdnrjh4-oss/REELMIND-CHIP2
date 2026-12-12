@@ -1,9 +1,9 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md -->
-<!-- Imported from obra/superpowers; retain upstream attribution. -->
 ---
 name: finishing-a-development-branch
 description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md -->
+<!-- Imported from obra/superpowers; retain upstream attribution. -->
 
 # Finishing a Development Branch
 

@@ -1,8 +1,8 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md -->
 ---
 name: writing-plans
 description: Use when you have a spec or requirements for a multi-step task, before touching code
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md -->
 
 # Writing Plans
 

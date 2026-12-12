@@ -1,9 +1,9 @@
-<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md -->
-<!-- Imported from obra/superpowers; retain upstream attribution. -->
 ---
 name: systematic-debugging
 description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
 ---
+<!-- Upstream: https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md -->
+<!-- Imported from obra/superpowers; retain upstream attribution. -->
 
 # Systematic Debugging
 
