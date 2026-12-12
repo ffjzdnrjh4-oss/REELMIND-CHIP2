@@ -1,0 +1,241 @@
+{"kind": "env", "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers", "python": "3.13.18", "numpy": "2.5.3", "exp": "EXP-051", "jobs": 16}
+{"source": "car", "start": 2, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 1037.230224609375, "threshold": 225.76044270492054, "z_abs": 9.604, "kbps": 65.88}
+{"source": "car", "start": 2, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 537.4993286132812, "threshold": 208.29549926781414, "z_abs": 5.18, "kbps": 30.002666666666666}
+{"source": "car", "start": 2, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 1581.061767578125, "threshold": 253.23811336427164, "z_abs": 14.639, "kbps": 60.666666666666664}
+{"source": "car", "start": 2, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 1026.429931640625, "threshold": 247.5857489019056, "z_abs": 9.569, "kbps": 29.52}
+{"source": "car", "start": 2, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 1414.62109375, "threshold": 248.82280288705638, "z_abs": 13.098, "kbps": 48.952}
+{"source": "car", "start": 2, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 906.241455078125, "threshold": 248.57663047934278, "z_abs": 8.486, "kbps": 24.424}
+{"source": "car", "start": 2, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 1153.2581787109375, "threshold": 236.10774722419598, "z_abs": 10.678, "kbps": 112.07733333333333}
+{"source": "car", "start": 2, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 1053.3260498046875, "threshold": 232.65368743598847, "z_abs": 9.753, "kbps": 107.824}
+{"source": "car", "start": 2, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 979.0171508789062, "threshold": 230.38798522861413, "z_abs": 9.065, "kbps": 99.632}
+{"source": "car", "start": 2, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 963.2195434570312, "threshold": 247.4659387683007, "z_abs": 9.047, "kbps": 57.77333333333333}
+{"source": "car", "start": 2, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": false, "score": 220.32513427734375, "threshold": 215.70730768002838, "z_abs": 4.141, "kbps": 28.936}
+{"source": "car", "start": 2, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "car", "start": 2, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "car", "start": 2, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "car", "start": 2, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "car", "start": 14, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 1273.8665771484375, "threshold": 145.3339418439164, "z_abs": 11.795, "kbps": 243.61333333333334}
+{"source": "car", "start": 14, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 598.5269775390625, "threshold": 130.70481083030094, "z_abs": 5.542, "kbps": 81.384}
+{"source": "car", "start": 14, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 1356.1588134765625, "threshold": 152.39993172068858, "z_abs": 12.557, "kbps": 193.37866666666665}
+{"source": "car", "start": 14, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 702.6728515625, "threshold": 145.68821849184232, "z_abs": 6.506, "kbps": 64.23466666666667}
+{"source": "car", "start": 14, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 1147.43896484375, "threshold": 142.11223872656657, "z_abs": 10.624, "kbps": 140.15733333333336}
+{"source": "car", "start": 14, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 465.1676025390625, "threshold": 144.77597971553794, "z_abs": 4.405, "kbps": 50.672}
+{"source": "car", "start": 14, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 1232.7989501953125, "threshold": 144.99792864704608, "z_abs": 11.415, "kbps": 258.41866666666664}
+{"source": "car", "start": 14, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 1055.0968017578125, "threshold": 139.10842143137316, "z_abs": 9.769, "kbps": 236.936}
+{"source": "car", "start": 14, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 922.189208984375, "threshold": 137.6697639959023, "z_abs": 8.539, "kbps": 210.21866666666665}
+{"source": "car", "start": 14, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 568.7164916992188, "threshold": 147.13225641007998, "z_abs": 5.281, "kbps": 135.744}
+{"source": "car", "start": 14, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": false, "exact": false, "score": 91.75384521484375, "threshold": 131.21862102089497, "z_abs": 1.922, "kbps": 62.84}
+{"source": "car", "start": 14, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "car", "start": 14, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "car", "start": 14, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "car", "start": 14, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "pbc", "start": 5, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 1212.365966796875, "threshold": 238.48913998852674, "z_abs": 11.226, "kbps": 81.81866666666667}
+{"source": "pbc", "start": 5, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 971.8504638671875, "threshold": 236.63573330086112, "z_abs": 9.021, "kbps": 38.97866666666666}
+{"source": "pbc", "start": 5, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 1324.81591796875, "threshold": 242.30341125085152, "z_abs": 12.267, "kbps": 72.70933333333333}
+{"source": "pbc", "start": 5, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 1147.5191650390625, "threshold": 238.9054891165823, "z_abs": 10.625, "kbps": 38.952}
+{"source": "pbc", "start": 5, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 1275.875, "threshold": 239.7617156898418, "z_abs": 11.814, "kbps": 67.81066666666668}
+{"source": "pbc", "start": 5, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 1126.634765625, "threshold": 243.53740996555354, "z_abs": 10.432, "kbps": 36.408}
+{"source": "pbc", "start": 5, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 1250.9586181640625, "threshold": 239.7528027097782, "z_abs": 11.583, "kbps": 112.04}
+{"source": "pbc", "start": 5, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 1196.0474853515625, "threshold": 236.62858330740994, "z_abs": 11.075, "kbps": 105.34133333333332}
+{"source": "pbc", "start": 5, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 1134.687255859375, "threshold": 235.6591419052774, "z_abs": 10.506, "kbps": 96.84533333333333}
+{"source": "pbc", "start": 5, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 1096.8094482421875, "threshold": 235.02541276577486, "z_abs": 10.156, "kbps": 59.86933333333334}
+{"source": "pbc", "start": 5, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": false, "score": 412.8625793457031, "threshold": 238.27959096586986, "z_abs": 4.923, "kbps": 28.664}
+{"source": "pbc", "start": 5, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "pbc", "start": 5, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "pbc", "start": 5, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "pbc", "start": 5, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "pbc", "start": 30, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 1149.552490234375, "threshold": 210.71071586086384, "z_abs": 10.644, "kbps": 76.85866666666666}
+{"source": "pbc", "start": 30, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 787.424560546875, "threshold": 180.15194966340735, "z_abs": 7.318, "kbps": 33.818666666666665}
+{"source": "pbc", "start": 30, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 1224.65771484375, "threshold": 212.18020362291088, "z_abs": 11.339, "kbps": 62.584}
+{"source": "pbc", "start": 30, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 1075.484130859375, "threshold": 204.6860481964964, "z_abs": 9.958, "kbps": 35.178666666666665}
+{"source": "pbc", "start": 30, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 1187.21826171875, "threshold": 213.71567128590775, "z_abs": 10.993, "kbps": 59.264}
+{"source": "pbc", "start": 30, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 1043.032958984375, "threshold": 201.1890790922396, "z_abs": 9.658, "kbps": 33.23466666666666}
+{"source": "pbc", "start": 30, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 1202.0535888671875, "threshold": 205.30300442215884, "z_abs": 11.13, "kbps": 109.33066666666667}
+{"source": "pbc", "start": 30, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 1107.2269287109375, "threshold": 199.38290044506135, "z_abs": 10.323, "kbps": 103.29866666666668}
+{"source": "pbc", "start": 30, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 1034.3397216796875, "threshold": 194.806863068976, "z_abs": 9.577, "kbps": 91.53866666666667}
+{"source": "pbc", "start": 30, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 964.4031372070312, "threshold": 189.78457039171045, "z_abs": 9.059, "kbps": 53.858666666666664}
+{"source": "pbc", "start": 30, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": true, "score": 336.6180419921875, "threshold": 186.61116019810027, "z_abs": 3.744, "kbps": 25.165333333333333}
+{"source": "pbc", "start": 30, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "pbc", "start": 30, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "pbc", "start": 30, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "pbc", "start": 30, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom", "start": 4, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 7164.6220703125, "threshold": 439.2709281470132, "z_abs": 66.339, "kbps": 666.0426666666666}
+{"source": "classroom", "start": 4, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 5619.64892578125, "threshold": 424.9005043212501, "z_abs": 52.034, "kbps": 270.2213333333333}
+{"source": "classroom", "start": 4, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 8238.1572265625, "threshold": 441.5139618133435, "z_abs": 76.279, "kbps": 1254.8426666666667}
+{"source": "classroom", "start": 4, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 7869.2548828125, "threshold": 450.0395645420013, "z_abs": 72.863, "kbps": 623.032}
+{"source": "classroom", "start": 4, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 8146.3291015625, "threshold": 444.073171487168, "z_abs": 75.429, "kbps": 879.0426666666666}
+{"source": "classroom", "start": 4, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 7421.9130859375, "threshold": 442.05109842930517, "z_abs": 68.721, "kbps": 409.8053333333333}
+{"source": "classroom", "start": 4, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 7153.3505859375, "threshold": 432.92580966473133, "z_abs": 66.235, "kbps": 1163.4346666666668}
+{"source": "classroom", "start": 4, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 7041.4931640625, "threshold": 435.61539572157704, "z_abs": 65.199, "kbps": 1005.616}
+{"source": "classroom", "start": 4, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 6950.05517578125, "threshold": 429.54684724031404, "z_abs": 64.352, "kbps": 889.216}
+{"source": "classroom", "start": 4, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 6654.8349609375, "threshold": 441.80246315550835, "z_abs": 61.619, "kbps": 539.7573333333333}
+{"source": "classroom", "start": 4, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": true, "score": 2157.52490234375, "threshold": 413.42018860284907, "z_abs": 19.989, "kbps": 198.13333333333335}
+{"source": "classroom", "start": 4, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom", "start": 4, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom", "start": 4, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom", "start": 4, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom", "start": 20, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 7344.3798828125, "threshold": 449.72984299406966, "z_abs": 68.004, "kbps": 674.1893333333334}
+{"source": "classroom", "start": 20, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 5661.068359375, "threshold": 451.5663456494535, "z_abs": 52.417, "kbps": 267.7866666666667}
+{"source": "classroom", "start": 20, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 8440.8017578125, "threshold": 459.3908914559617, "z_abs": 78.156, "kbps": 1242.1146666666668}
+{"source": "classroom", "start": 20, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 8085.12109375, "threshold": 459.11336310831456, "z_abs": 74.862, "kbps": 628.9253333333334}
+{"source": "classroom", "start": 20, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 8358.939453125, "threshold": 457.74576869698336, "z_abs": 77.398, "kbps": 898.248}
+{"source": "classroom", "start": 20, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 7630.4912109375, "threshold": 465.757556645813, "z_abs": 70.653, "kbps": 427.2613333333333}
+{"source": "classroom", "start": 20, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 7330.39404296875, "threshold": 454.9329969292518, "z_abs": 67.874, "kbps": 1121.4293333333333}
+{"source": "classroom", "start": 20, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 7170.443359375, "threshold": 455.492476006603, "z_abs": 66.393, "kbps": 961.68}
+{"source": "classroom", "start": 20, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 7037.12109375, "threshold": 459.87627858499064, "z_abs": 65.159, "kbps": 842.9413333333333}
+{"source": "classroom", "start": 20, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 6745.330078125, "threshold": 458.2413245072571, "z_abs": 62.457, "kbps": 507.21066666666667}
+{"source": "classroom", "start": 20, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": true, "score": 2028.2550048828125, "threshold": 415.15937698586566, "z_abs": 18.831, "kbps": 180.46933333333334}
+{"source": "classroom", "start": 20, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom", "start": 20, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom", "start": 20, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom", "start": 20, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "store", "start": 5, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 7078.3486328125, "threshold": 651.5470528028679, "z_abs": 65.54, "kbps": 218.71466666666666}
+{"source": "store", "start": 5, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 5854.68115234375, "threshold": 657.1358110522528, "z_abs": 54.21, "kbps": 115.18133333333333}
+{"source": "store", "start": 5, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 7608.5341796875, "threshold": 648.3109536513747, "z_abs": 70.449, "kbps": 728.0293333333334}
+{"source": "store", "start": 5, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 7529.5712890625, "threshold": 652.8957131429722, "z_abs": 69.718, "kbps": 424.5946666666667}
+{"source": "store", "start": 5, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 7598.40185546875, "threshold": 652.0105548582294, "z_abs": 70.356, "kbps": 642.9306666666666}
+{"source": "store", "start": 5, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 7461.3125, "threshold": 653.1040929585648, "z_abs": 69.086, "kbps": 351.25333333333333}
+{"source": "store", "start": 5, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 7088.8408203125, "threshold": 647.3129973012979, "z_abs": 65.637, "kbps": 209.91733333333335}
+{"source": "store", "start": 5, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 7010.26953125, "threshold": 650.0196427327022, "z_abs": 64.91, "kbps": 192.80266666666665}
+{"source": "store", "start": 5, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 6942.8837890625, "threshold": 644.6375180244555, "z_abs": 64.286, "kbps": 180.024}
+{"source": "store", "start": 5, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 6751.958984375, "threshold": 662.7284234416675, "z_abs": 62.518, "kbps": 156.12533333333334}
+{"source": "store", "start": 5, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": true, "score": 3138.75244140625, "threshold": 634.7218815444182, "z_abs": 29.068, "kbps": 63.181333333333335}
+{"source": "store", "start": 5, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "store", "start": 5, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "store", "start": 5, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "store", "start": 5, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "store", "start": 40, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 7141.544921875, "threshold": 661.143341021684, "z_abs": 66.125, "kbps": 369.6133333333333}
+{"source": "store", "start": 40, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 5664.7001953125, "threshold": 653.870812371196, "z_abs": 52.451, "kbps": 169.352}
+{"source": "store", "start": 40, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 7659.0234375, "threshold": 674.8968070727987, "z_abs": 70.917, "kbps": 903.2213333333334}
+{"source": "store", "start": 40, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 7539.3984375, "threshold": 676.0833081592373, "z_abs": 69.809, "kbps": 555.7066666666666}
+{"source": "store", "start": 40, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 7642.5986328125, "threshold": 675.0726066184028, "z_abs": 70.765, "kbps": 830.7093333333333}
+{"source": "store", "start": 40, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 7497.8388671875, "threshold": 674.5889490030117, "z_abs": 69.424, "kbps": 476.552}
+{"source": "store", "start": 40, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 7142.8056640625, "threshold": 670.4622178338516, "z_abs": 66.137, "kbps": 312.4026666666667}
+{"source": "store", "start": 40, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 6991.6591796875, "threshold": 664.6551189976084, "z_abs": 64.738, "kbps": 281.296}
+{"source": "store", "start": 40, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 6871.8623046875, "threshold": 662.2601639519701, "z_abs": 63.628, "kbps": 250.09066666666666}
+{"source": "store", "start": 40, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 6669.59228515625, "threshold": 654.9500904475303, "z_abs": 61.755, "kbps": 220.30666666666664}
+{"source": "store", "start": 40, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": true, "score": 3118.580078125, "threshold": 643.4508116832435, "z_abs": 28.939, "kbps": 88.16}
+{"source": "store", "start": 40, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "store", "start": 40, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "store", "start": 40, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "store", "start": 40, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit", "start": 5, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 3701.90771484375, "threshold": 506.0211336040769, "z_abs": 34.277, "kbps": 244.0}
+{"source": "fruit", "start": 5, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 2120.36279296875, "threshold": 363.6557512551594, "z_abs": 19.633, "kbps": 96.26933333333332}
+{"source": "fruit", "start": 5, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 4418.01025390625, "threshold": 559.7724566048295, "z_abs": 40.908, "kbps": 527.1706666666666}
+{"source": "fruit", "start": 5, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 4072.231689453125, "threshold": 571.9297585497704, "z_abs": 37.706, "kbps": 181.27733333333333}
+{"source": "fruit", "start": 5, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 4229.91455078125, "threshold": 566.4155166415968, "z_abs": 39.166, "kbps": 290.072}
+{"source": "fruit", "start": 5, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 3917.709716796875, "threshold": 590.8957831740622, "z_abs": 36.275, "kbps": 103.0}
+{"source": "fruit", "start": 5, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 3349.9375, "threshold": 513.863183674606, "z_abs": 31.018, "kbps": 320.32533333333333}
+{"source": "fruit", "start": 5, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 3160.37109375, "threshold": 507.24716633125746, "z_abs": 29.263, "kbps": 311.2213333333333}
+{"source": "fruit", "start": 5, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 2976.38134765625, "threshold": 491.8474851465934, "z_abs": 27.559, "kbps": 293.456}
+{"source": "fruit", "start": 5, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 2486.06884765625, "threshold": 495.0904043790567, "z_abs": 23.019, "kbps": 203.60266666666666}
+{"source": "fruit", "start": 5, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": false, "exact": false, "score": 111.67381286621094, "threshold": 157.5885884729792, "z_abs": 2.656, "kbps": 85.536}
+{"source": "fruit", "start": 5, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit", "start": 5, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit", "start": 5, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit", "start": 5, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit", "start": 35, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 3791.93603515625, "threshold": 563.712165663174, "z_abs": 35.111, "kbps": 197.352}
+{"source": "fruit", "start": 35, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 2214.40966796875, "threshold": 420.9454535710167, "z_abs": 20.504, "kbps": 91.74666666666667}
+{"source": "fruit", "start": 35, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 4457.28662109375, "threshold": 586.0131397750419, "z_abs": 41.271, "kbps": 420.1413333333333}
+{"source": "fruit", "start": 35, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 4239.24072265625, "threshold": 591.0754664862982, "z_abs": 39.252, "kbps": 163.50666666666666}
+{"source": "fruit", "start": 35, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 4334.58740234375, "threshold": 587.7513705048817, "z_abs": 40.135, "kbps": 245.51733333333334}
+{"source": "fruit", "start": 35, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 4116.5771484375, "threshold": 602.1832562054241, "z_abs": 38.116, "kbps": 106.00533333333333}
+{"source": "fruit", "start": 35, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 3466.62451171875, "threshold": 568.984820664172, "z_abs": 32.098, "kbps": 332.5013333333333}
+{"source": "fruit", "start": 35, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 3303.7099609375, "threshold": 557.7649797068847, "z_abs": 30.59, "kbps": 323.624}
+{"source": "fruit", "start": 35, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 3119.94970703125, "threshold": 538.7859745775288, "z_abs": 28.888, "kbps": 306.896}
+{"source": "fruit", "start": 35, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 2474.5185546875, "threshold": 484.79955175386567, "z_abs": 22.912, "kbps": 221.56}
+{"source": "fruit", "start": 35, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": false, "exact": false, "score": 108.18768310546875, "threshold": 147.74111259582864, "z_abs": 2.445, "kbps": 87.48533333333333}
+{"source": "fruit", "start": 35, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit", "start": 35, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit", "start": 35, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit", "start": 35, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "faces", "start": 5, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 1358.0653076171875, "threshold": 247.25989154519704, "z_abs": 12.575, "kbps": 106.656}
+{"source": "faces", "start": 5, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 988.390625, "threshold": 256.31347413402, "z_abs": 9.215, "kbps": 46.192}
+{"source": "faces", "start": 5, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 1465.6693115234375, "threshold": 268.1357578614898, "z_abs": 13.571, "kbps": 89.24266666666666}
+{"source": "faces", "start": 5, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 1266.507568359375, "threshold": 272.42143472873295, "z_abs": 11.727, "kbps": 44.896}
+{"source": "faces", "start": 5, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 1409.735595703125, "threshold": 264.4536435778071, "z_abs": 13.053, "kbps": 75.28266666666667}
+{"source": "faces", "start": 5, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 1167.59423828125, "threshold": 268.1941529098554, "z_abs": 10.811, "kbps": 38.562666666666665}
+{"source": "faces", "start": 5, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 1383.5150146484375, "threshold": 251.29102651811846, "z_abs": 12.81, "kbps": 158.92}
+{"source": "faces", "start": 5, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 1337.8505859375, "threshold": 247.4315188084874, "z_abs": 12.388, "kbps": 147.72}
+{"source": "faces", "start": 5, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 1308.733154296875, "threshold": 249.5118844019153, "z_abs": 12.118, "kbps": 134.73866666666666}
+{"source": "faces", "start": 5, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 1181.09521484375, "threshold": 262.4612475956521, "z_abs": 10.936, "kbps": 89.93333333333332}
+{"source": "faces", "start": 5, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": false, "score": 269.7532958984375, "threshold": 201.96491718335676, "z_abs": 3.845, "kbps": 37.093333333333334}
+{"source": "faces", "start": 5, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "faces", "start": 5, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "faces", "start": 5, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "faces", "start": 5, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "faces", "start": 40, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 1345.7008056640625, "threshold": 205.89459336503376, "z_abs": 12.46, "kbps": 220.31466666666665}
+{"source": "faces", "start": 40, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 882.6510009765625, "threshold": 214.31313505092112, "z_abs": 8.173, "kbps": 87.94933333333333}
+{"source": "faces", "start": 40, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 1337.2515869140625, "threshold": 217.64516666923168, "z_abs": 12.382, "kbps": 161.30933333333334}
+{"source": "faces", "start": 40, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 1069.2740478515625, "threshold": 231.66664182332732, "z_abs": 9.901, "kbps": 75.35733333333333}
+{"source": "faces", "start": 40, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 1244.3111572265625, "threshold": 221.11738838700612, "z_abs": 11.521, "kbps": 120.056}
+{"source": "faces", "start": 40, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 971.0231323242188, "threshold": 232.99482118305457, "z_abs": 8.991, "kbps": 58.168}
+{"source": "faces", "start": 40, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 1297.24169921875, "threshold": 193.95763584711617, "z_abs": 12.011, "kbps": 265.176}
+{"source": "faces", "start": 40, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 1210.6043701171875, "threshold": 192.03108535181767, "z_abs": 11.209, "kbps": 247.38133333333334}
+{"source": "faces", "start": 40, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 1134.77685546875, "threshold": 193.84198814503685, "z_abs": 10.507, "kbps": 230.08266666666665}
+{"source": "faces", "start": 40, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 976.3619384765625, "threshold": 229.1857338055592, "z_abs": 9.04, "kbps": 167.32533333333333}
+{"source": "faces", "start": 40, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": false, "score": 214.26296997070312, "threshold": 142.97630272678123, "z_abs": 2.735, "kbps": 71.12533333333333}
+{"source": "faces", "start": 40, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "faces", "start": 40, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "faces", "start": 40, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "faces", "start": 40, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "bolt", "start": 3, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 2721.906494140625, "threshold": 58.15390342685331, "z_abs": 25.203, "kbps": 2748.952}
+{"source": "bolt", "start": 3, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 622.3184814453125, "threshold": 19.88463091956434, "z_abs": 5.762, "kbps": 517.472}
+{"source": "bolt", "start": 3, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 3472.22119140625, "threshold": 74.69935699029197, "z_abs": 32.15, "kbps": 4171.576}
+{"source": "bolt", "start": 3, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 935.0328979492188, "threshold": 23.09987611837834, "z_abs": 8.658, "kbps": 684.4346666666667}
+{"source": "bolt", "start": 3, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 2852.80712890625, "threshold": 61.868615338001256, "z_abs": 26.415, "kbps": 2740.64}
+{"source": "bolt", "start": 3, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 723.6397094726562, "threshold": 20.683452713027137, "z_abs": 6.7, "kbps": 483.53066666666666}
+{"source": "bolt", "start": 3, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 2469.905517578125, "threshold": 53.62523218780484, "z_abs": 22.869, "kbps": 2067.1093333333333}
+{"source": "bolt", "start": 3, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 1502.0137939453125, "threshold": 35.728661096398845, "z_abs": 13.908, "kbps": 1753.9626666666668}
+{"source": "bolt", "start": 3, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 1020.6215209960938, "threshold": 29.169810320972445, "z_abs": 9.45, "kbps": 1350.6826666666668}
+{"source": "bolt", "start": 3, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 335.0636901855469, "threshold": 14.863057032136009, "z_abs": 3.102, "kbps": 796.32}
+{"source": "bolt", "start": 3, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": true, "score": 97.29930114746094, "threshold": 16.745384852624323, "z_abs": 0.905, "kbps": 152.88266666666667}
+{"source": "bolt", "start": 3, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "bolt", "start": 3, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "bolt", "start": 3, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "bolt", "start": 3, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "bolt", "start": 18, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 2793.0322265625, "threshold": 60.08126373953697, "z_abs": 25.861, "kbps": 2824.1066666666666}
+{"source": "bolt", "start": 18, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 676.5565185546875, "threshold": 19.732430813092016, "z_abs": 6.264, "kbps": 595.3813333333334}
+{"source": "bolt", "start": 18, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 3637.5498046875, "threshold": 81.65843512556334, "z_abs": 33.681, "kbps": 5075.893333333333}
+{"source": "bolt", "start": 18, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 1032.937744140625, "threshold": 26.21443103718373, "z_abs": 9.564, "kbps": 938.5893333333333}
+{"source": "bolt", "start": 18, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 3366.532958984375, "threshold": 74.45078570611153, "z_abs": 31.172, "kbps": 3711.8506666666667}
+{"source": "bolt", "start": 18, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 793.1180419921875, "threshold": 21.558241342054178, "z_abs": 7.344, "kbps": 566.9866666666667}
+{"source": "bolt", "start": 18, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 2522.8193359375, "threshold": 52.232649025852915, "z_abs": 23.359, "kbps": 2249.3493333333336}
+{"source": "bolt", "start": 18, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 1962.39892578125, "threshold": 42.60261341321683, "z_abs": 18.17, "kbps": 1986.6026666666667}
+{"source": "bolt", "start": 18, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 762.85205078125, "threshold": 23.56299591490831, "z_abs": 7.063, "kbps": 1588.1626666666668}
+{"source": "bolt", "start": 18, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 410.3058776855469, "threshold": 15.698514067607672, "z_abs": 3.799, "kbps": 978.0293333333334}
+{"source": "bolt", "start": 18, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": true, "score": 69.70402526855469, "threshold": 15.299928491388423, "z_abs": 0.647, "kbps": 182.77333333333334}
+{"source": "bolt", "start": 18, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "bolt", "start": 18, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "bolt", "start": 18, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "bolt", "start": 18, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom916", "start": 4, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 4590.96240234375, "threshold": 443.798414202726, "z_abs": 42.509, "kbps": 210.176}
+{"source": "classroom916", "start": 4, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 3880.4814453125, "threshold": 449.1348838697954, "z_abs": 35.93, "kbps": 100.86933333333333}
+{"source": "classroom916", "start": 4, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 5069.15625, "threshold": 448.0664576702663, "z_abs": 46.937, "kbps": 419.72}
+{"source": "classroom916", "start": 4, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 4952.5458984375, "threshold": 443.920858794029, "z_abs": 45.857, "kbps": 215.15466666666666}
+{"source": "classroom916", "start": 4, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 5012.810546875, "threshold": 445.1769619910034, "z_abs": 46.415, "kbps": 287.3146666666667}
+{"source": "classroom916", "start": 4, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 4739.71533203125, "threshold": 447.4046700782291, "z_abs": 43.886, "kbps": 149.096}
+{"source": "classroom916", "start": 4, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 4590.6123046875, "threshold": 437.2104946516527, "z_abs": 42.506, "kbps": 288.6186666666667}
+{"source": "classroom916", "start": 4, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 4525.53173828125, "threshold": 436.0991428003922, "z_abs": 41.903, "kbps": 267.856}
+{"source": "classroom916", "start": 4, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 4474.15234375, "threshold": 440.8657536390613, "z_abs": 41.427, "kbps": 244.09066666666666}
+{"source": "classroom916", "start": 4, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 4398.3974609375, "threshold": 452.8881296713604, "z_abs": 40.726, "kbps": 162.69066666666666}
+{"source": "classroom916", "start": 4, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": true, "exact": true, "score": 1817.7265625, "threshold": 420.03978135091063, "z_abs": 16.92, "kbps": 72.616}
+{"source": "classroom916", "start": 4, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom916", "start": 4, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom916", "start": 4, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "classroom916", "start": 4, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit916", "start": 5, "kind": "geo", "transform": "x265_crf28", "closed_hit": true, "exact": true, "score": 3022.02685546875, "threshold": 542.7836768610666, "z_abs": 27.982, "kbps": 188.41866666666667}
+{"source": "fruit916", "start": 5, "kind": "geo", "transform": "x265_crf34", "closed_hit": true, "exact": true, "score": 1916.48974609375, "threshold": 418.56194039182975, "z_abs": 17.745, "kbps": 97.65333333333332}
+{"source": "fruit916", "start": 5, "kind": "geo", "transform": "svtav1_crf35", "closed_hit": true, "exact": true, "score": 3781.98876953125, "threshold": 580.6975831558088, "z_abs": 35.018, "kbps": 361.3866666666667}
+{"source": "fruit916", "start": 5, "kind": "geo", "transform": "svtav1_crf45", "closed_hit": true, "exact": true, "score": 3569.356689453125, "threshold": 592.2484753849519, "z_abs": 33.05, "kbps": 131.16}
+{"source": "fruit916", "start": 5, "kind": "geo", "transform": "aom_crf35", "closed_hit": true, "exact": true, "score": 3649.861328125, "threshold": 593.5696770445255, "z_abs": 33.795, "kbps": 192.456}
+{"source": "fruit916", "start": 5, "kind": "geo", "transform": "aom_crf45", "closed_hit": true, "exact": true, "score": 3403.734130859375, "threshold": 598.9485619311637, "z_abs": 31.516, "kbps": 81.128}
+{"source": "fruit916", "start": 5, "kind": "geo", "transform": "x264_crf28", "closed_hit": true, "exact": true, "score": 2807.78076171875, "threshold": 540.0730185558682, "z_abs": 26.156, "kbps": 312.93333333333334}
+{"source": "fruit916", "start": 5, "kind": "geo", "transform": "x264_crf28_x2", "closed_hit": true, "exact": true, "score": 2741.86083984375, "threshold": 530.9282524291568, "z_abs": 25.44, "kbps": 309.06666666666666}
+{"source": "fruit916", "start": 5, "kind": "geo", "transform": "x264_crf28_x4", "closed_hit": true, "exact": true, "score": 2635.8837890625, "threshold": 520.0077910392126, "z_abs": 24.483, "kbps": 287.3706666666667}
+{"source": "fruit916", "start": 5, "kind": "geo", "transform": "chain_av1_x264", "closed_hit": true, "exact": true, "score": 2378.91796875, "threshold": 532.3355742795962, "z_abs": 22.028, "kbps": 195.42933333333335}
+{"source": "fruit916", "start": 5, "kind": "geo", "transform": "chain_scale_x2", "closed_hit": false, "exact": false, "score": 135.77362060546875, "threshold": 175.49384708403258, "z_abs": 2.761, "kbps": 82.62133333333333}
+{"source": "fruit916", "start": 5, "kind": "control", "transform": "x265_crf28", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit916", "start": 5, "kind": "control", "transform": "svtav1_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit916", "start": 5, "kind": "control", "transform": "aom_crf35", "accepted": false, "null_accepts": 0, "null_tests": 8}
+{"source": "fruit916", "start": 5, "kind": "control", "transform": "x264_crf28_x2", "accepted": false, "null_accepts": 0, "null_tests": 8}
