@@ -1,0 +1,105 @@
+{
+ "visual": {
+  "x264_crf33": {
+   "same_mean": 0.0049,
+   "same_max": 0.0159,
+   "diff_mean": 0.4038,
+   "diff_min": 0.2222,
+   "auc": 1.0,
+   "id28_equal_fraction": 0.417
+  },
+  "scale75_crf28": {
+   "same_mean": 0.0062,
+   "same_max": 0.0106,
+   "diff_mean": 0.4034,
+   "diff_min": 0.2169,
+   "auc": 1.0,
+   "id28_equal_fraction": 0.25
+  },
+  "fps_24": {
+   "same_mean": 0.0013,
+   "same_max": 0.0053,
+   "diff_mean": 0.4035,
+   "diff_min": 0.2222,
+   "auc": 1.0,
+   "id28_equal_fraction": 0.75
+  },
+  "crop_5_3": {
+   "same_mean": 0.0401,
+   "same_max": 0.0635,
+   "diff_mean": 0.4048,
+   "diff_min": 0.2063,
+   "auc": 1.0,
+   "id28_equal_fraction": 0.0
+  },
+  "scale_0.5_crf23": {
+   "same_mean": 0.0018,
+   "same_max": 0.0053,
+   "diff_mean": 0.4037,
+   "diff_min": 0.2222,
+   "auc": 1.0,
+   "id28_equal_fraction": 0.667
+  },
+  "combo_scale_fps_crf28": {
+   "same_mean": 0.004,
+   "same_max": 0.0106,
+   "diff_mean": 0.4034,
+   "diff_min": 0.2169,
+   "auc": 1.0,
+   "id28_equal_fraction": 0.5
+  }
+ },
+ "audio": {
+  "aac_48k": {
+   "same_mean": 0.1101,
+   "same_max": 0.1384,
+   "diff_mean": 0.4975,
+   "diff_min": 0.4718,
+   "auc": 1.0
+  },
+  "aac_24k_22k05": {
+   "same_mean": 0.1609,
+   "same_max": 0.2143,
+   "diff_mean": 0.4988,
+   "diff_min": 0.4784,
+   "auc": 1.0
+  },
+  "volume_0.5": {
+   "same_mean": 0.0433,
+   "same_max": 0.0642,
+   "diff_mean": 0.4978,
+   "diff_min": 0.4677,
+   "auc": 1.0
+  },
+  "volume_2_clip": {
+   "same_mean": 0.0766,
+   "same_max": 0.0982,
+   "diff_mean": 0.4976,
+   "diff_min": 0.4701,
+   "auc": 1.0
+  }
+ },
+ "tests": {
+  "H_S1": {
+   "min_auc": 1.0,
+   "supported": true
+  },
+  "H_S2": {
+   "min_auc": 1.0,
+   "supported": true
+  },
+  "H_S3": {
+   "marked_vs_unmarked_mean": 0.0009,
+   "smallest_visual_same_mean": 0.0013,
+   "supported": true
+  },
+  "H_S4": {
+   "x264_crf33": 0.417,
+   "scale75_crf28": 0.25,
+   "fps_24": 0.75,
+   "crop_5_3": 0.0,
+   "scale_0.5_crf23": 0.667,
+   "combo_scale_fps_crf28": 0.5
+  }
+ }
+}
