@@ -1,0 +1,56 @@
+{
+ "cells": {
+  "10": {
+   "scale_720x1280_crf23": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 16.57
+   },
+   "scale_352x626_crf23": {
+    "exact": "0/8",
+    "ber": 0.391,
+    "mean_abs_z": 3.53
+   },
+   "scale_480x854_crf23": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 6.03
+   },
+   "scale_480x850_crf23": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 5.9
+   }
+  }
+ },
+ "tests": {
+  "H_G1": {
+   "480x854": 8,
+   "352x626": 0,
+   "supported": false
+  },
+  "H_G2": {
+   "720x1280": 8,
+   "supported": true
+  },
+  "H_G3": {
+   "480x850": 8,
+   "supported": false
+  },
+  "control_unmarked": {
+   "decodes": 16,
+   "false_detections": 0
+  },
+  "sham_wrong_key": {
+   "decodes": 32,
+   "false_detections": 0
+  }
+ },
+ "quality": {
+  "10": {
+   "psnr_y": 44.3,
+   "ssim_y": 0.983,
+   "size": 1.407
+  }
+ }
+}
