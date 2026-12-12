@@ -1,0 +1,31 @@
+{
+  "id": "EXP-049",
+  "title": "Pilot geometry sync: refinement budget of the translation search (24 vs 128 raw maxima refined per sign)",
+  "status": "pre-registered; committed before the first clip of this experiment is embedded. Motivation: a post-EXP-046 diagnostic (experiments/explorations/classroom4_screen_record/NOTE.md) showed on ONE file (classroom @ 4 s, screen-record chain) that the true translation has refined coherence 0.947 but only rank 49 among 316 553 raw integer-grid maxima, so refining 24 raw maxima misses it, while refining 128 decodes it (z 73 vs 11). The translation window grows with frame size, so the right budget may be larger than 24. This experiment tests the change on all 16 clips with a paired design. The code default stays N_LOCAL_MAXIMA = 24 until the decision rule below is applied.",
+  "evidence_scope": "local lab H0-H2 (own detectors, generic ffmpeg transforms). H3-H5 NOT TESTED. Visibility proxies unvalidated.",
+  "question": "Does refining 128 raw translation maxima per sign (instead of 24) raise pilot sync recovery beyond the diagnostic file, without harm, without false acceptances and without slower decoding? Does it make a lower pilot amplitude (0.45) sufficient on 3-s clips?",
+  "clips": "the 16 clips of EXP-042 (../EXP-042-new-source-replication/config.json), clip_<src>_<start>.mp4 / unmarked_<src>_<start>.mp4 in /tmp/exp042. NOT held out with respect to the diagnostic: classroom @ 4 is the file on which the cause was found.",
+  "marker": {"alpha": 8.0, "n_pos": 10, "floor": 0.05, "fec": true, "temporal": "static", "export_crf": 18, "band": [0.075, 0.26], "sync_frames": 60},
+  "reference_arm": {"name": "base", "K": 0, "amp": 0.0, "note": "visibility/size reference only (no decodes)"},
+  "arms": [
+    {"name": "K12_a0.6", "K": 12, "amp": 0.6, "note": "current recommendation for 3-s clips (EXP-043/046)"},
+    {"name": "K12_a0.45", "K": 12, "amp": 0.45, "note": "recommendation for >= 8-s clips (EXP-048); 86 % core on 3-s clips with the old estimator (EXP-043)"},
+    {"name": "K12_a1.0", "K": 12, "amp": 1.0, "note": "robust option (EXP-046)"}
+  ],
+  "transforms": ["hflip", "rot180", "rot90", "rot_p2", "rot_m5", "scale0.8_pad", "zoom1.25", "crop916", "screen_record", "rot3_s0.9_crf30", "mirror_s0.75_crf33"],
+  "estimators": {"n24": "geometry.N_LOCAL_MAXIMA = 24 (EXP-046 default)", "n128": "geometry.N_LOCAL_MAXIMA = 128"},
+  "design": "every transformed file is decoded by BOTH settings (paired); closed-set N = 1000, per-file null from 6 decoy keys, 60 sync frames, as in EXP-046; wall time of each decode recorded; controls (unmarked export through none / rot_p2 / hflip / screen_record, true key, 8 extra decoy keys) decoded with N = 128. geometry.N_CANDIDATES stays 6 (the number of candidates kept for payload-based selection is unchanged, so the selection-matched null is unchanged).",
+  "core_set": "hflip, rot180, rot90, rot_p2, rot_m5, scale0.8_pad, zoom1.25, crop916 (width >= 1000 only), screen_record",
+  "hypotheses": {
+    "H_T1": "No harm: pooled over the three arms N=128 recovers at least as many closed-set cells as N=24 minus 2, and no arm loses more than 2 cells.",
+    "H_T2": "Gain beyond the diagnostic file: excluding the three classroom @ 4 screen_record cells, discordant (n128-only minus n24-only) >= 2; the exact McNemar p-value of all discordant cells is reported.",
+    "H_T3": "Diagnostic confirmation: classroom @ 4 screen_record is recovered in 3/3 arms with N=128 (a fresh key and payload id for the same clip).",
+    "H_T4": "Controls: 0 closed-set acceptances in unmarked decodes and 0 extra-decoy null acceptances, for every arm (N=128).",
+    "H_T5": "Cost: median decode wall time n128/n24 <= 1.3.",
+    "H_T6": "Lower amplitude on 3-s clips: K12_a0.45 core closed-set recovery with N=128 >= 90 % (falsified < 75 %)."
+  },
+  "decision_rule": "If H_T1, H_T4 and H_T5 hold, geometry.N_LOCAL_MAXIMA becomes 128 (a failed H_T2 or H_T3 is reported but does not block adoption, because a larger refinement budget cannot lower the recovery of an already-ranked true peak unless H_T1 fails). If H_T1 fails, N_LOCAL_MAXIMA stays 24. If H_T4 fails, nothing is adopted. Pilot amplitude: the lowest arm with core >= 90 % under N=128 (candidates 0.45, 0.6, 1.0) is recommended for 3-s clips; K12_a0.45 becomes the single recommendation for all clip lengths only if H_T6 holds (EXP-048 already supports it for 8-s clips).",
+  "seed": 49049,
+  "key_prefix": "exp049",
+  "limits": ["same 16 clips as EXP-042/043/046; the diagnostic file is among them (H_T2 excludes it)", "the three arms share clips and transforms, so pooled McNemar p-values treat dependent cells as independent and are optimistic", "3-s clips, generic ffmpeg transforms, not any platform's pipeline", "wall time under shared-CPU load is indicative only", "clips are CC-BY sample footage, local only"]
+}
