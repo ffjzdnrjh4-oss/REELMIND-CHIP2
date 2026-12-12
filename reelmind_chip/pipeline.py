@@ -51,3 +51,30 @@ def decode_aligned(path, p, canvas=None, search_frames=3, max_shift=3, true_bits
         row["ber"] = metrics.ber(r.bits, true_bits)
         row["exact"] = bool(r.detected and np.array_equal(r.bits, true_bits))
     return row
+
+
+def decode_closed_set(path, p, canvas, ids, n_decoy_keys=8, alpha=1e-3, extra_null_keys=0):
+    """Closed-set identification with per-file null calibration. One pass over the file: the true-key detector, `n_decoy_keys` decoy-key
+    detectors (their z vectors give the null scale of THIS file) and optionally `extra_null_keys` further decoy keys used only to measure
+    false alarms in experiments. Returns dict(id, score, threshold, accepted, sigma_null, runner_up, z, null_scores_accepted)."""
+    from dataclasses import replace
+    from . import closed_set as cs
+    W, H = canvas
+    keys = [p.key] + [f"{p.key}|decoy{i}" for i in range(n_decoy_keys + extra_null_keys)]
+    dets = [Detector(replace(p, key=k)) for k in keys]
+    info = video_io.probe(path)
+    scale = None if (info["width"], info["height"]) == (W, H) else (W, H)
+    for i, (y, _, _) in enumerate(video_io.read_frames(path, scale_to=scale)):
+        coefs = dets[0].coefs_for(y)
+        for d in dets:
+            d.update_coefs(coefs, i)
+    zs = [d.result().z for d in dets]
+    sigma = cs.calibrated_sigma(zs[1:1 + n_decoy_keys])
+    cb = cs.codebook(ids)
+    out = cs.identify(zs[0], cb, ids, alpha, sigma)
+    out["sigma_null"] = sigma
+    out["z"] = [round(float(v), 2) for v in zs[0]]
+    thr = out["threshold"]
+    out["null_accepts"] = int(sum(1 for z in zs[1 + n_decoy_keys:] if float((cb @ np.asarray(z, dtype=np.float32)).max()) > thr))
+    out["null_tests"] = extra_null_keys
+    return out

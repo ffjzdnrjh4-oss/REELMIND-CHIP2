@@ -31,7 +31,14 @@ def scores(z, cb):
 def null_threshold(n_candidates, alpha=1e-3, n_symbols=108, sigma_z=1.0):
     """Score threshold with family-wise false-alarm <= alpha over n_candidates independent Gaussian nulls (Bonferroni, upper bound)."""
     from statistics import NormalDist
-    return sigma_z * sqrt(n_symbols) * NormalDist().inv_cdf(1.0 - alpha / (2.0 * n_candidates) * 2.0) if n_candidates > 0 else 0.0
+    # z_k are modelled as N(0, sigma_z^2) under the null; the score sum_k s_k z_k then has std sigma_z*sqrt(n_symbols).
+    return sigma_z * sqrt(n_symbols) * NormalDist().inv_cdf(1.0 - alpha / n_candidates) if n_candidates > 0 else 0.0
+
+
+def calibrated_sigma(null_zs, floor=0.25):
+    """Null z scale from decoy-key z vectors computed on the SAME file. The detector's z = S/sqrt(Q) is NOT unit-variance on temporally
+    correlated hosts (a static host adds coherently over frames: measured rms 1-7 across contents, EXP-030), so a fixed sigma gives false alarms."""
+    return max(float(np.sqrt(np.mean(np.concatenate([np.asarray(v).ravel() for v in null_zs]) ** 2))), floor)
 
 
 def identify(z, cb, ids, alpha=1e-3, sigma_z=1.0):

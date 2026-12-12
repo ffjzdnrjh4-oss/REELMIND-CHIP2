@@ -1,0 +1,17 @@
+{
+  "id": "EXP-031", "title": "Closed-set identification with per-file decoy-key null calibration, end to end on real decodes",
+  "status": "pre-registered before running. Motivation: EXP-030 (offline re-analysis of EXP-029 z vectors) found closed-set identification (N=1000) recovered 17/19 blind-decode failures with 0/252 false alarms when the null scale was taken per file, but 24/252 false alarms with one global null scale, because z = S/sqrt(Q) is not unit-variance on static hosts (per-file null rms 1.2-6.1).",
+  "files": "the EXP-029 marked masters (conditions a8_n10 and a6_n10, 4 sources, 12 clips = 24 files) and the 12 unmarked masters, each through the transforms below",
+  "transforms": ["crf33", "crf36", "abr_x0.5_400k"],
+  "candidate_set_size": 1000,
+  "alpha": 0.001,
+  "n_decoy_keys_for_calibration": 8,
+  "extra_null_keys_per_file": 16,
+  "keys": "true key; calibration decoys '<key>|decoy0..7'; test decoys '<key>|decoy8..23'. For marked files the test-decoy decodes are wrong-key (null) decodes; for unmarked files the true key is also null.",
+  "hypotheses": {
+    "H_CS5": "Per-file calibration holds the false-alarm rate at the nominal level: over all null decodes (marked-file wrong-key test decoys: 24 files x 3 transforms x 16 = 1152; unmarked files x true key + 16 test decoys: 12 x 3 x 17 = 612; total 1764) the number of accepted identifications is <= 5 (nominal 0.001*1764 = 1.8; Poisson 99th percentile ~5). Falsified if > 5.",
+    "H_CS6": "On the true-key decodes of marked files closed-set identification (N=1000, calibrated) recovers the id in >= 95% of cells where blind FEC+CRC decoding (same decode) succeeds and in >= 50% of cells where blind decoding fails (EXP-030 offline suggested 89%).",
+    "H_CS7": "Unmarked files decoded with the true key are accepted 0 times (n=36).",
+    "H_CS8": "The estimated null scale sigma_null of a file does not correlate with whether the marker is present: median sigma_null of marked files is within a factor 1.5 of unmarked files of the same clip and transform (i.e. calibration is not inflated by the marker itself)."
+  }
+}
