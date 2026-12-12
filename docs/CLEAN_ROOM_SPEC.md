@@ -2,7 +2,7 @@
 
 Purpose: this document defines the **embedded signals** (payload, error-correcting code, video luma marker, audio marker) exactly, with test vectors,
 so that someone who has never seen the reference code can write a decoder. It does **not** prescribe the detection method beyond a suggested baseline.
-Status: revision 2 (written for EXP-041; revised after the clean-room implementer's report, see §5). Revision 1 was the text the implementer worked from. It describes what the reference embedder does; it makes **no claim about any platform**.
+Status: revision 2.1 (written for EXP-041; revised after the first clean-room implementer's report (§5) and the second one's (§6)). Revision 1 was the text the first implementer worked from; revision 2 the second. It describes what the reference embedder does; it makes **no claim about any platform**.
 All conventions: bit 0 is the first (most significant) element; "symbol" = +1/−1 with +1 ↔ coded bit 1.
 
 ## 1. Payload (48 bits)
@@ -67,3 +67,12 @@ Revision 1 passed every numeric test vector, so none of the items below is a dis
 - **Time-scale.** Tempo changes (atempo, speed edits) break symbol timing and are not handled by either decoder (open limit).
 
 **Not covered by this specification** (and therefore not verified by EXP-041): the geometry/pilot constellation of §3 extensions, closed-set (codebook) acceptance rules, joint audio+video fusion, and the key-derivation primitive itself (the implementer used the spec's sha256 + numpy PCG64 recipe, which the test vectors pin down).
+
+## 6. Revision 2.1 — further clarifications (from the second, blinded clean-room round, EXP-041b; checked against the reference code and the test-set builder)
+- **Canvas order.** "W×H" always means width × height; the `128×64` layout vector is W = 128, H = 64 (nby = 8, nbx = 16).
+- **Audio start range, trimmed files.** §4's "±2 s" is the range the *reference* detector searches; a received file can also have lost the **beginning** of the layout (a trim/cut after marking): the layout then starts at a negative sample index and its first symbols (including the preamble) are missing. The independent decoder handled this by scanning every start position in (−116·L, N), dropping windows that fall outside the file, and decoding from the complete later copy (EXP-041b files A13, A23: first 2.5 s of copy 1 lost, copy 2 intact). The reference v2 detector **cannot** (its lag search is ≥ 0 and within ±2 s of the expected start).
+- **Number of repeats.** The embedder writes exactly `repeats` complete back-to-back copies (the CLI chooses `max_repeats` = as many as fit, capped at 4; the EXP-041b test files use 2). A decoder should not assume a particular count: decide per copy from the data (per-copy energy), as the second implementer did.
+- **Frames.** All decoded frames are used with equal weight; after a frame-rate change duplicated/dropped frames are not compensated (the marker is static, so this is harmless for the baseline statistic).
+- **Resampling.** ffmpeg swscale bicubic to the manifest canvas worked on every rescaled file in both rounds; other swscale flags were not needed (7 alternatives tried on a non-detected file changed nothing).
+- **Codec priming.** With ffmpeg 6.1.1 the decoded AAC, MP3, Opus and WAV files showed no residual delay beyond the layout offset (peaks within ±2 samples), but a decoder should still scan lags.
+- **Level limits.** The usable audio range is narrower than "−26 … −44 dB" for a naive decoder: the second implementer decoded a −44 dB AAC 64 k file (EXP-041b A21, peak 28σ) with a non-coherent whole-layout scan, while its own synthetic −44 dB AAC test failed — host dependent. "Not detected" never proves the absence of a very weak marker.
