@@ -140,7 +140,7 @@ def _read_ids(path):
     return ids
 
 
-def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=False, geometry=False, ids=None, pilot_k=12):
+def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=False, geometry=False, ids=None, pilot_k=12, sync_frames=60):
     """align=True: search the block-grid phase/shift (crop or pad up to ~23 px at top/left; EXP-012) before the single CRC decision.
     geometry=True: blind pilot-constellation synchronisation (needs a file embedded with --pilots; EXP-033). ids: closed-set identification among
     a known id list with a per-file calibrated null (EXP-030/031); the result then also reports `closed_set`."""
@@ -150,7 +150,7 @@ def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=
     canvas = canvas or (info["width"], info["height"])
     p = Params(method="ss", strength=float(strength), key=key, width=canvas[0], height=canvas[1], n_pos=int(n_pos), band=band, masking=True, temporal="static", fec=True, mask_floor=float(floor))
     if geometry:
-        r = decode_geometric(path, p, canvas, ids, pilot_k, 30, 8, 1e-3, None, "pilot", 0)
+        r = decode_geometric(path, p, canvas, ids, pilot_k, int(sync_frames), 8, 1e-3, None, "pilot", 0)
         res = {"sync": r["sync"], "detected": bool(r.get("detected", False)), "content_id": r.get("content_id"), "mean_abs_z": r.get("mean_abs_z")}
         if "A" in r:
             res["A"], res["t"] = r["A"], r["t"]
@@ -265,6 +265,7 @@ def main(argv=None):
             s.add_argument("--geometry", action="store_true", help="blind pilot-constellation geometry sync (file must have been embedded with --pilots); needs --canvas of the originally marked size when the file was rescaled")
             s.add_argument("--ids", help="text file with one candidate content id per line: closed-set identification with a per-file calibrated false-alarm control (EXP-030/031)")
             s.add_argument("--pilot-k", type=int, default=12, help="number of pilots used at embedding")
+            s.add_argument("--sync-frames", type=int, default=60, help="frames averaged for the pilot sync (EXP-037/043/046 used 60; EXP-033/042 used 30; clips with fewer frames use all)")
     a = ap.parse_args(argv)
     a.key = resolve_key(a.key, a.key_file)
     if a.cmd == "embed":
@@ -273,7 +274,7 @@ def main(argv=None):
         if a.joint:
             res = detect_joint(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, _read_ids(a.ids) if a.ids else None)
             print(json.dumps(res, indent=1)); return
-        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, a.align, a.geometry, _read_ids(a.ids) if a.ids else None, a.pilot_k)
+        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, a.align, a.geometry, _read_ids(a.ids) if a.ids else None, a.pilot_k, a.sync_frames)
         if a.audio:
             res = {"video": res, "audio": detect_audio(a.input, a.key)}
     elif a.cmd == "autotune":

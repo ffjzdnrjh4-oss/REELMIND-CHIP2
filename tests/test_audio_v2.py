@@ -65,3 +65,16 @@ def test_autotune_level_finds_low_level_for_tonal_host_and_flags_noise_host():
     noise = np.random.default_rng(3).standard_normal(n) * 0.1
     r2 = a2.autotune_level(noise, fs, bits, "tune-key", levels=[-64, -56], panel=("aac64",))
     assert (not r2["suitable"]) and r2["level"] == -56.0 and r2["found"] is None
+
+
+def test_trimmed_first_copy_is_found_by_the_default_wide_lag_search():
+    """EXP-044: two copies written from 0.5 s, the first 3 s cut off (the start of copy 1 is lost): the second copy sits 7.9 s into the file, outside the former +-2 s window."""
+    x = _host(secs=24, seed=3); bits = payload.pack(2024)
+    y = a2.embed(x, FS, bits, "wide", -34.0, 0.0, start=int(0.5 * FS), repeats=2)[int(3.0 * FS):]
+    z, lag, sc = a2.symbol_stats(y, FS, "wide", 0.0, True)
+    b, ok, cid = a2.decode_z(z)
+    assert ok and cid == 2024 and lag > int(2.0 * FS)
+    zn, _, _ = a2.symbol_stats(y, FS, "wide", 0.0, True, max_lag_s=2.0)
+    assert zn is None or not a2.decode_z(zn)[1]
+    zw, _, _ = a2.symbol_stats(y, FS, "wrong-key", 0.0, True)
+    assert zw is None or not a2.decode_z(zw)[1]

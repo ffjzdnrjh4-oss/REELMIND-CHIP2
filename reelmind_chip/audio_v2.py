@@ -203,7 +203,10 @@ def _cands_noncoherent(y, fs, key, sym_s, max_lag_s, expected_start, ncand=6, co
     return [lo + p * d for p in _peaks(S, 0, ncand, 3)]
 
 
-def symbol_stats(y, fs, key, beta=0.0, whiten=True, sym_s=0.09, max_lag_s=2.0, expected_start=0, ncand=6, decoy_keys=(), max_copies=4, min_pre=6.0, sync="noncoherent"):
+MAX_LAG_S = 12.0     # start-lag search window around expected_start (EXP-044: 2.0 s missed layouts whose first copy was trimmed; 12 s recovers them at equal runtime and no extra false detections). EXP-034..043 used 2.0.
+
+
+def symbol_stats(y, fs, key, beta=0.0, whiten=True, sym_s=0.09, max_lag_s=MAX_LAG_S, expected_start=0, ncand=6, decoy_keys=(), max_copies=4, min_pre=6.0, sync="noncoherent"):
     """Return (z, lag, sync_score) or, with decoy_keys, (z, lag, sync_score, [z_decoy...]) at the same lags. z (108,) are coded-symbol
     statistics (z>0 -> coded bit 1). sync = "preamble" (EXP-034: best coherent preamble peak), "coherent_m" (best 3 preamble peaks, chosen by
     the sum of z^2 over all 116 symbols) or "noncoherent" (default: plus candidates from the non-coherent all-symbol cross-correlation). The lag of the first copy is chosen among the cross-correlation peaks of the preamble by the STFT
