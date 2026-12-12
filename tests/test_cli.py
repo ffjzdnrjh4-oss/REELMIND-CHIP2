@@ -34,3 +34,33 @@ def test_module_entry_point_prints_json(tmp_path):
     src = str(tmp_path / "s.mp4"); _make_clip(src)
     r = subprocess.run([sys.executable, "-m", "reelmind_chip", "detect", src, "--key", "k"], cwd=ROOT, capture_output=True, text=True)
     assert r.returncode == 0 and json.loads(r.stdout)["detected"] is False
+
+
+def test_key_sources_precedence_and_missing(tmp_path):
+    kf = tmp_path / "k.txt"; kf.write_text("file-key\nignored\n")
+    assert cli.resolve_key(None, str(kf), env={}) == "file-key"
+    assert cli.resolve_key("arg", None, env={"REELMIND_KEY": "env-key"}) == "env-key"
+    assert cli.resolve_key("arg", None, env={}) == "arg"
+    with pytest.raises(SystemExit):
+        cli.resolve_key(None, None, env={})
+
+
+def test_canvas_validation():
+    assert cli._parse_canvas("1080x1920") == (1080, 1920)
+    for bad in ("1080", "1081x1920", "0x8", "axb", "-8x8"):
+        with pytest.raises(SystemExit):
+            cli._parse_canvas(bad)
+
+
+def test_cli_key_file_end_to_end(tmp_path):
+    src = str(tmp_path / "s.mp4"); _make_clip(src); kf = tmp_path / "k.txt"; kf.write_text("kk\n")
+    r = subprocess.run([sys.executable, "-m", "reelmind_chip", "detect", src, "--key-file", str(kf)], cwd=ROOT, capture_output=True, text=True, env={**os.environ, "REELMIND_KEY": ""})
+    assert r.returncode == 0 and json.loads(r.stdout)["detected"] is False
+
+
+def test_odd_sized_and_corrupt_input(tmp_path):
+    odd = str(tmp_path / "odd.mp4"); _make_clip(odd, w=642, h=362)
+    assert cli.detect(odd, "k", 8.0, 0.05)["detected"] is False         # no crash on odd chroma size
+    bad = tmp_path / "bad.mp4"; bad.write_bytes(b"not a video")
+    with pytest.raises(Exception):
+        cli.detect(str(bad), "k", 8.0, 0.05)

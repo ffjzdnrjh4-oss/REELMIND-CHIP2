@@ -12,6 +12,29 @@ DEFAULT = dict(strength=8.0, floor=0.05)
 PREFLIGHT_PROFILES = ("x264_crf33", "scale75_crf28", "x264_crf36")
 
 
+def resolve_key(args_key=None, key_file=None, env=os.environ):
+    """Key sources, in order: --key-file (first line), REELMIND_KEY environment variable, --key.
+    A key on the command line is visible in process listings and shell history; prefer the file or the environment."""
+    if key_file:
+        with open(key_file, encoding="utf-8") as f:
+            k = f.readline().rstrip("\r\n")
+    else:
+        k = env.get("REELMIND_KEY") or args_key
+    if not k:
+        raise SystemExit("no key: use --key-file PATH, the REELMIND_KEY environment variable, or --key")
+    return k
+
+
+def _parse_canvas(txt):
+    try:
+        w, h = (int(x) for x in txt.lower().split("x"))
+    except ValueError:
+        raise SystemExit("--canvas must look like 1080x1920")
+    if w <= 0 or h <= 0 or w % 8 or h % 8:
+        raise SystemExit("--canvas dimensions must be positive multiples of 8")
+    return (w, h)
+
+
 def _params(info, key, strength, floor):
     w, h = info["width"], info["height"]
     if w % 8 or h % 8:
@@ -73,15 +96,17 @@ def main(argv=None):
             s.add_argument("--start", type=float); s.add_argument("--duration", type=float)
         if name == "preflight":
             s.add_argument("--start", type=float, default=0.0); s.add_argument("--duration", type=float, default=3.0)
-        s.add_argument("--key", required=True, help="secret string; never commit it")
+        s.add_argument("--key", help="secret string (visible in process list; prefer --key-file or REELMIND_KEY); never commit it")
+        s.add_argument("--key-file", help="file whose first line is the secret key (keep it outside the repository)")
         s.add_argument("--strength", type=float, default=DEFAULT["strength"]); s.add_argument("--floor", type=float, default=DEFAULT["floor"])
         if name == "detect":
             s.add_argument("--canvas", help="WxH of the originally marked canvas (default: the file's own size)")
     a = ap.parse_args(argv)
+    a.key = resolve_key(a.key, a.key_file)
     if a.cmd == "embed":
         res = embed(a.input, a.output, a.key, a.id, a.strength, a.floor, a.start, a.duration)
     elif a.cmd == "detect":
-        res = detect(a.input, a.key, a.strength, a.floor, tuple(int(x) for x in a.canvas.split("x")) if a.canvas else None)
+        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None)
     else:
         res = preflight(a.input, a.key, a.strength, a.floor, a.start, a.duration)
     print(json.dumps(res, indent=1))

@@ -44,18 +44,25 @@ def read_frames(path, start=None, duration=None, scale_to=None):
     if scale_to:
         cmd += ["-vf", f"scale={w}:{h}:flags=bicubic"]
     cmd += ["-an", "-pix_fmt", "yuv420p", "-f", "rawvideo", "-"]
-    ysz, csz = w * h, (w // 2) * (h // 2)
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+    cw, ch = (w + 1) // 2, (h + 1) // 2           # yuv420p chroma planes round up for odd sizes
+    ysz, csz = w * h, cw * ch
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    n = 0
     try:
         while True:
             buf = proc.stdout.read(ysz + 2 * csz)
             if len(buf) < ysz + 2 * csz:
                 break
             a = np.frombuffer(buf, dtype=np.uint8)
-            yield (a[:ysz].reshape(h, w).copy(), a[ysz:ysz + csz].reshape(h // 2, w // 2).copy(),
-                   a[ysz + csz:].reshape(h // 2, w // 2).copy())
+            n += 1
+            yield (a[:ysz].reshape(h, w).copy(), a[ysz:ysz + csz].reshape(ch, cw).copy(),
+                   a[ysz + csz:].reshape(ch, cw).copy())
+        err = proc.stderr.read().decode(errors="replace")
+        if proc.wait() != 0 and n == 0:
+            raise RuntimeError("ffmpeg could not decode any frame: " + err[-400:])
     finally:
         proc.stdout.close()
+        proc.stderr.close()
         proc.wait()
 
 
