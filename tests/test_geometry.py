@@ -72,3 +72,19 @@ def test_tile_layout_is_periodic():
     q = Params(method="ss", strength=3.0, width=W, height=H, key="t")
     bq = np.asarray((Layout.get(q) if hasattr(Layout, "get") else Layout(q)).bit_idx)
     assert not np.array_equal(bq[:13, :17], bq[13:26, :17])        # the default layout is not periodic
+
+
+def test_estimate_subpixel_translation_ranks_candidates_by_refined_coherence():
+    """EXP-046: the translation score is sampled on an integer grid, so a true peak between grid points can be outranked by a spurious lattice point
+    unless many maxima are refined; the returned candidates must be ordered by refined coherence and the best one must be the true shift."""
+    frames = _marked_frames()
+    shift = 0.45
+    rs = G.Resampler(np.eye(2), np.array([shift, shift]), (H, W), frames[0].shape)       # received(x') = marked(x' + shift): canonical x sits at x' = x - shift
+    recv = [rs.apply(f) for f in frames]
+    mf, _ = G.mean_frame(recv)
+    est = G.estimate(mf, "geo", (W, H), 12)
+    assert est is not None
+    coh = [c["coherence"] for c in est["cands"]]
+    assert coh == sorted(coh, reverse=True)
+    assert np.allclose(est["A"], np.eye(2), atol=0.02) and np.allclose(est["t"], [-shift, -shift], atol=0.35), (est["A"], est["t"])
+    assert est["coherence"] > 0.9

@@ -173,6 +173,9 @@ def match_constellation(f, peaks, tol_rel=0.012, tol_abs=0.0018, scale_range=(0.
     return best
 
 
+N_LOCAL_MAXIMA = 24      # translation-score maxima refined per sign (EXP-046; was the 3 best raw maxima)
+
+
 def estimate(mean_f, key, canvas, K=8, verbose=False, band=(0.075, 0.26)):
     """Estimate the affine map x' = A x + t (canonical canvas (w, h) -> received) from the temporal-mean luma. Returns dict or None."""
     f, phi = pilot_constellation(key, K, band[0], band[1])
@@ -235,18 +238,23 @@ def estimate(mean_f, key, canvas, K=8, verbose=False, band=(0.075, 0.26)):
         c = amp * np.exp(1j * (ph - phi))
         EX = np.exp(2j * np.pi * g[:, 0:1] * tx[None, :]); EY = np.exp(2j * np.pi * g[:, 1:2] * ty[None, :])
         sc = np.real((EY.T * c[None, :]) @ EX)
-        order = np.argsort(sc.ravel())[::-1]
-        taken = []
-        for o in order[:4000]:
-            iy, ix = divmod(int(o), sc.shape[1])
-            if all(abs(iy - a_) > 6 or abs(ix - b_) > 6 for a_, b_ in taken):
-                taken.append((iy, ix))
-                cand_list.append((float(sc[iy, ix]), sig, np.array([tx[ix], ty[iy]]), Z.copy(), g.copy()))
-            if len(taken) >= 3:
-                break
+        # local maxima of the integer-grid score. The grid samples the true peak up to 0.5 px off, which for pilots near 0.28 cycles/px costs up to
+        # ~35 % of its height, so a spurious lattice point sampled "on peak" can outrank it (EXP-046: the truth was missed on 1080p frames when only the
+        # 3 best raw maxima were refined). Refine many maxima and rank them by their REFINED coherence below.
+        pad_ = np.pad(sc, 1, constant_values=-np.inf)
+        ism = np.ones(sc.shape, dtype=bool)
+        for dy_ in (-1, 0, 1):
+            for dx_ in (-1, 0, 1):
+                if dy_ or dx_:
+                    ism &= sc >= pad_[1 + dy_:1 + dy_ + sc.shape[0], 1 + dx_:1 + dx_ + sc.shape[1]]
+        ys_, xs_ = np.nonzero(ism)
+        top_ = np.argsort(-sc[ys_, xs_])[:N_LOCAL_MAXIMA]
+        for o in top_:
+            iy, ix = int(ys_[o]), int(xs_[o])
+            cand_list.append((float(sc[iy, ix]), sig, np.array([tx[ix], ty[iy]]), Z.copy(), g.copy()))
     cand_list.sort(key=lambda c: -c[0])
     cands = []
-    for scr, sig, t, Z, g in cand_list[:6]:
+    for scr, sig, t, Z, g in cand_list:
         amp = np.abs(Z); ph = np.angle(Z)
         def score(tt):
             return float(np.sum(amp * np.cos(ph - phi + 2 * np.pi * (g @ tt))))
@@ -265,7 +273,11 @@ def estimate(mean_f, key, canvas, K=8, verbose=False, band=(0.075, 0.26)):
         sv = np.linalg.svd(Bs, compute_uv=False)
         if sv.max() > 2.3 or sv.min() < 0.43:
             continue
+        if any(c_["sig"] == sig and np.abs(c_["t"] - t).max() < 2.0 for c_ in cands):          # the same peak reached from two grid maxima
+            continue
         cands.append({"A": np.linalg.inv(Bs).T, "t": t, "B": Bs, "sig": sig, "coherence": cur / max(float(amp.sum()), 1e-12), "mag": mag})
+    cands.sort(key=lambda c_: -c_["coherence"])
+    cands = cands[:6]
     if not cands:
         return None
     rng = np.random.default_rng(1)
