@@ -1,0 +1,22 @@
+{
+  "id": "EXP-023",
+  "title": "Audio-channel spread-spectrum marker (Architecture A2): robustness to lossy audio re-encoding, level change and trimming",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 on the audio channel only (local). H3/H4/H5 NOT TESTED. Instagram documents audio matching for originality (META-011); nothing documented reads a creator-defined audio marker. Audibility is NOT tested (objective SNR only).",
+  "source": {"sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false, "audio": "AAC 48 kHz stereo of the user's video, mixed to mono"},
+  "design": {
+    "segments_s": [[0, 14], [12, 14], [24, 14]], "keys_per_segment": 3, "seed": 23023, "key_prefix": "d23",
+    "marker": {"band_hz": [500, 4000], "symbol_s": 0.09, "preamble_symbols": 8, "fec": "rate-1/2 K=7 soft Viterbi (same as video)", "start_s": 0.4},
+    "strength_db": [-12, -16, -20],
+    "transforms": ["none", "aac_128k", "aac_48k", "aac_24k_22k05", "mp3_128k", "volume_0.5", "volume_2_clip", "resample_16k", "trim_0.3s"],
+    "decode": "blind: key + sample rate; preamble sync within +-2 s of the nominal start; CRC-16 + version rule"
+  },
+  "hypotheses": {
+    "H_A1": "At -16 dB, exact payload recovery after aac_128k and after aac_48k is >= 8/9 for each.",
+    "H_A2": "At -16 dB, exact recovery after mp3_128k, volume_0.5, volume_2_clip and trim_0.3s is >= 7/9 for each.",
+    "H_A3": "Descriptive: the weakest strength with >= 8/9 on both aac_128k and aac_48k; objective SNR per strength; behaviour at aac_24k_22k05 and resample_16k (band 500-4000 Hz is inside both Nyquist limits)."
+  },
+  "controls": "unmarked excerpts through every transform decoded with 2 keys; wrong-key decode of every marked file.",
+  "stop_rules": "Single run; no re-tuning.",
+  "known_limitations": ["one source recording (speech/music mix unknown), 3 segments", "mono mix; stereo handling untested", "SNR is not audibility; no listening test, no PESQ/ViSQOL", "generic ffmpeg codecs", "Reels audio is often replaced by library tracks, which removes this marker entirely", "local only"]
+}
