@@ -130,3 +130,25 @@ def test_tokens_counted_once_per_message_id():
     a = C.process_record(rec([{"type": "text", "text": "hi"}]), st, "transcript")
     b = C.process_record(rec([{"type": "tool_use", "id": "x1", "name": "Read", "input": {"file_path": "/a"}}]), st, "transcript")
     assert a[0]["tokens_out"] == 100 and b[0]["tokens_out"] is None
+
+
+def test_text_event_ids_are_content_stable_and_replays_are_skipped():
+    """A transcript can contain the same prompt/message again (e.g. after context compaction).
+    Ids must not depend on the line position, and an exact replay must not create a second event."""
+    rec = {"type": "user", "timestamp": "2026-12-12T02:00:00.000Z", "message": {"role": "user", "content": "hello"}}
+    a, b = C.State(), C.State()
+    b.seq = 50                                           # different position in a rewritten file
+    ea = C.process_record(rec, a, "transcript")
+    eb = C.process_record(rec, b, "transcript")
+    assert ea[0]["id"] == eb[0]["id"]
+    assert C.process_record(rec, a, "transcript") == []   # replay in the same pass is dropped
+    arec = {"type": "assistant", "timestamp": "2026-12-12T02:00:05.000Z",
+            "message": {"id": "m9", "content": [{"type": "text", "text": "answer"}], "usage": {"output_tokens": 5}}}
+    assert C.process_record(arec, a, "transcript")[0]["id"].startswith("transcript-")
+    assert C.process_record(arec, a, "transcript") == []
+
+
+def test_local_extra_redaction_list_masks_private_fragments(monkeypatch):
+    monkeypatch.setattr(C, "_EXTRA", ["secretname"])
+    assert "secretname" not in C.redact("grep -c 'SecretName' file").lower()
+    assert "[private]" in C.redact("x SECRETNAME y")

@@ -23,9 +23,24 @@ _SECRET = re.compile(r"(gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
+def _load_extra():
+    """Private fragments (e.g. parts of an account name) to mask, one per line, from data/redact.txt (git-ignored)."""
+    try:
+        with open(os.path.join(DATA, "redact.txt"), encoding="utf-8") as f:
+            return [l.strip().lower() for l in f if len(l.strip()) >= 4]
+    except OSError:
+        return []
+
+
+_EXTRA = _load_extra()
+
+
 def redact(s):
     s = _SECRET.sub("[REDACTED]", str(s))
-    return _EMAIL.sub("[email]", s)
+    s = _EMAIL.sub("[email]", s)
+    for frag in _EXTRA:
+        s = re.sub(re.escape(frag), "[private]", s, flags=re.I)
+    return s
 
 
 def clip(s, n=MAX_TEXT):
@@ -75,6 +90,7 @@ class State:
         self.offsets = {}   # path -> byte offset
         self.rev = 0
         self.msgs = set()   # assistant message ids already counted for tokens
+        self.texts = set()  # content keys of prompt/message events already emitted (replay guard)
         self.seq = 0
 
     def next_rev(self):
@@ -105,6 +121,12 @@ def _mk(st, source, kind, tool, title, ts, **kw):
     return ev
 
 
+def _text_id(source, kind, ts, text):
+    """Content-derived id: stable if the transcript is rewritten/compacted and records are replayed."""
+    h = hashlib.sha1(f"{ts}|{kind}|{text}".encode("utf-8", "replace")).hexdigest()[:10]
+    return f"{source}-{h}"
+
+
 def _result_text(content):
     if isinstance(content, str): return content
     if isinstance(content, list):
@@ -130,7 +152,10 @@ def process_record(rec, st, source):
             bt = blk.get("type")
             if bt == "text" and blk.get("text", "").strip():
                 txt, trunc = clip(blk["text"])
-                out.append(_mk(st, source, "message", "assistant", txt.split("\n")[0][:160], ts,
+                eid = _text_id(source, "message", ts, txt)
+                if eid in st.texts: continue          # exact replay of an earlier record
+                st.texts.add(eid)
+                out.append(_mk(st, source, "message", "assistant", txt.split("\n")[0][:160], ts, id=eid,
                                sidechain=side, tokens_out=usage.get("output_tokens"),
                                detail={"text": txt, "truncated": trunc}))
             elif bt == "tool_use":
@@ -153,7 +178,10 @@ def process_record(rec, st, source):
             text = content if isinstance(content, str) else _result_text(content)
             if text.strip() and not text.lstrip().startswith("<"):
                 txt, trunc = clip(text)
-                out.append(_mk(st, source, "prompt", "user", txt.split("\n")[0][:160], ts,
+                eid = _text_id(source, "prompt", ts, txt)
+                if eid in st.texts: return out        # exact replay of an earlier record
+                st.texts.add(eid)
+                out.append(_mk(st, source, "prompt", "user", txt.split("\n")[0][:160], ts, id=eid,
                                detail={"text": txt, "truncated": trunc}))
         elif isinstance(content, list):
             for blk in content:
