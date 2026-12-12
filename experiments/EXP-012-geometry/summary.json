@@ -1,0 +1,73 @@
+{
+ "tests": {
+  "H_A1": {
+   "search_exact": "84/84",
+   "rate": 1.0,
+   "wilson": [
+    0.956,
+    1.0
+   ],
+   "supported": true
+  },
+  "H_A2": {
+   "nosearch_exact_unaligned": "1/60",
+   "rate": 0.017,
+   "supported": true
+  },
+  "sham_wrong_key": {
+   "decodes": 84,
+   "false_detections": 0,
+   "wilson_upper": 0.044
+  },
+  "control_unmarked": {
+   "decodes": 18,
+   "false_detections": 0,
+   "wilson_upper": 0.176
+  },
+  "H_A3": {
+   "supported": true
+  },
+  "H_S1_largest_abs_eps_ge90pct": 0.0
+ },
+ "per_transform": {
+  "crop_3x5": {
+   "search": "12/12",
+   "nosearch": "0/12"
+  },
+  "crop_8x8": {
+   "search": "12/12",
+   "nosearch": "0/12"
+  },
+  "crop_13x2": {
+   "search": "12/12",
+   "nosearch": "0/12"
+  },
+  "crop_21x17": {
+   "search": "12/12",
+   "nosearch": "0/12"
+  },
+  "pad_5x3": {
+   "search": "12/12",
+   "nosearch": "1/12"
+  },
+  "pad_16x16": {
+   "search": "12/12",
+   "nosearch": "0/12"
+  },
+  "pad_20x11": {
+   "search": "12/12",
+   "nosearch": "0/12"
+  }
+ },
+ "scale_mismatch_exact": {
+  "-0.02": "0/12",
+  "-0.01": "0/12",
+  "-0.005": "0/12",
+  "-0.0025": "0/12",
+  "0.0": "12/12",
+  "0.0025": "0/12",
+  "0.005": "0/12",
+  "0.01": "0/12",
+  "0.02": "0/12"
+ }
+}

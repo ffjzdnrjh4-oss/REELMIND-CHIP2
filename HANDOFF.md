@@ -37,6 +37,7 @@ payload (48-bit, CRC-16) · spec/layout (key-derived) · DCT · embedder (SS, QI
 - **EXP-009** null Monte-Carlo of FEC+CRC16+version rule: 9 false detections in 2e7 Gaussian-null trials (4.5e-7; nominal 2^-20 = 9.5e-7). Multiplicity matters for alignment search (K=576 -> ~2.6e-4).
 - **EXP-010** scale vs bitrate: bitrate-dominated (360w@1500k 8/8 at alpha 8; 720w@400k 1/8 at alpha 8, 8/8 at alpha 12; 540w and 360w at 400k fail). My Nyquist-aliasing prediction was wrong.
 - **EXP-011** preflight autotune (`tune.py`): setting chosen on excerpt A, tested on disjoint excerpt B through other transforms: 98.7 % held-out exact on markable units vs 88.2 % for fixed alpha 8; 5/24 units labelled unsafe (gradients, one cellauto) and fixed alpha 8 recovered 1/20 there. The gain is entirely cellauto; margin rung unnecessary (H_T2 not supported).
+- **EXP-012** geometry: signed crop/pad alignment search with FEC 84/84 (offsets up to 21 px), no search 1/60; ANY scale mismatch >= 0.3 % -> 0/12, so the delivered resolution must be known exactly (rescale to the canonical canvas). Search cost ~20 s per 720p file.
 Controls so far: 0 false detections in all unmarked/wrong-key decodes (largest n: 1408; Wilson upper bounds 0.3-7 %; CRC-16 theory 2^-16 per decode).
 
 ## Candidate operating point (one source video; NOT a platform claim)
@@ -51,7 +52,7 @@ SS, FEC rate-1/2 K=7 soft Viterbi, alpha=8, mask floor 0.05-0.35 (content depend
 Imperceptibility unverified | generic transforms != Instagram | video-channel only; audio untouched | one real source video | unknown offset/aspect/rotation/crop/screen-record not handled except crop of 16 px (EXP-001) | FEC cliff behaviour | smooth content unsafe | H4 needs very large samples (`docs/EXPERIMENT_PROTOCOL.md` s4) | platform tests need user's authorised account + official Insights.
 
 ## Next (ordered by value)
-1. Geometry: padding/crop/offset hypotheses for platform re-framing and adaptive floor/embeddability pre-flight (CLI preflight exists; adaptive floor selection does not).
+1. Geometry remainder: scale+translation combined, tile-wise local alignment to absorb small scale error, rotation; wire `tune.autotune` and `decode_aligned` into the CLI.
 2. Signature: more videos, temporal offset, crop; registry nearest-neighbour matcher.
 3. Real-platform H1 pilot (needs user: upload own test clip to own account, download own copy, decode) - not done, requires explicit permission.
 4. Later: forecaster (must output uncertainty; never promise views).
