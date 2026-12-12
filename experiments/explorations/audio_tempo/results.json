@@ -1,0 +1,590 @@
+[
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 1.0,
+"codec": "none",
+"ok": true
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 1.0,
+"codec": "aac64",
+"ok": true
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 0.999,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 0.999,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 1.001,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 1.001,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 0.99,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 0.99,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 1.01,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 1.01,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 0.95,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 0.95,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 1.05,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 1.05,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 1.25,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "atempo",
+"rate": 1.25,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 1.0,
+"codec": "none",
+"ok": true
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 1.0,
+"codec": "aac64",
+"ok": true
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 0.9999,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 0.9999,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 1.0001,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 1.0001,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 0.999,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 0.999,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 1.001,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 1.001,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 1.01,
+"codec": "none",
+"ok": false
+},
+{
+"host": "user_a",
+"how": "asetrate",
+"rate": 1.01,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 1.0,
+"codec": "none",
+"ok": true
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 1.0,
+"codec": "aac64",
+"ok": true
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 0.999,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 0.999,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 1.001,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 1.001,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 0.99,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 0.99,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 1.01,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 1.01,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 0.95,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 0.95,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 1.05,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 1.05,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 1.25,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "atempo",
+"rate": 1.25,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 1.0,
+"codec": "none",
+"ok": true
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 1.0,
+"codec": "aac64",
+"ok": true
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 0.9999,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 0.9999,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 1.0001,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 1.0001,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 0.999,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 0.999,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 1.001,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 1.001,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 1.01,
+"codec": "none",
+"ok": false
+},
+{
+"host": "speech_a",
+"how": "asetrate",
+"rate": 1.01,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 1.0,
+"codec": "none",
+"ok": true
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 1.0,
+"codec": "aac64",
+"ok": true
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 0.999,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 0.999,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 1.001,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 1.001,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 0.99,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 0.99,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 1.01,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 1.01,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 0.95,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 0.95,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 1.05,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 1.05,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 1.25,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "atempo",
+"rate": 1.25,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 1.0,
+"codec": "none",
+"ok": true
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 1.0,
+"codec": "aac64",
+"ok": true
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 0.9999,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 0.9999,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 1.0001,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 1.0001,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 0.999,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 0.999,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 1.001,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 1.001,
+"codec": "aac64",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 1.01,
+"codec": "none",
+"ok": false
+},
+{
+"host": "tonal",
+"how": "asetrate",
+"rate": 1.01,
+"codec": "aac64",
+"ok": false
+}
+]
