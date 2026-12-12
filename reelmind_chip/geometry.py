@@ -369,7 +369,7 @@ def _estimate_with_B(mhp, f, phi, canvas, K, B, ninl, peaks, route):
             ctl.append(abs(dtft(mhp, c)))
     null = float(np.sqrt(np.mean(np.square(ctl)))) if ctl else 1.0
     out = dict(cands[0])
-    out.update({"inliers": ninl, "snr": float(np.median(mag) / max(null, 1e-9)), "null_mag": null, "cands": cands, "route": route})
+    out.update({"inliers": (ninl if route == "peaks" else None), "snr": float(np.median(mag) / max(null, 1e-9)), "null_mag": null, "cands": cands, "route": route})
     return out
 
 

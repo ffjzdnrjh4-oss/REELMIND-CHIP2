@@ -125,7 +125,7 @@ def decode_geometric(path, p, canvas, ids=None, K=8, sync_frames=30, n_decoy_key
     if true_bits is not None:
         out["exact"] = bool(r.detected and np.array_equal(r.bits, true_bits))
     for k in ("inliers", "coherence", "snr", "quality", "lat_quality"):
-        if k in est:
+        if est.get(k) is not None:                        # "inliers" is None on the constellation-search route (no peak matching took place)
             out[k] = float(est[k])
     if ids is not None:
         zs = [d.result().z for d in dets]

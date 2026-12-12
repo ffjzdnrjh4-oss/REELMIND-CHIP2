@@ -224,3 +224,15 @@ def test_dihedral_route_does_not_accept_unmarked_or_wrong_key(tmp_path):
         r = cli.detect(f, key, 8.0, 0.05, canvas=(640, 360), ids=ids, dihedral=True)
         assert not r.get("closed_set", {}).get("accepted") and not r.get("detected"), (f, key, r)
         assert not cli.detect(f, key, 8.0, 0.05, canvas=(640, 360), dihedral=True)["detected"]
+
+
+def test_dihedral_flag_is_rejected_with_joint_or_align(tmp_path, capsys):
+    f = str(tmp_path / "x.mp4"); open(f, "wb").write(b"")
+    for extra in (["--joint"], ["--align"]):
+        try:
+            cli.main(["detect", f, "--key", "k", "--dihedral"] + extra)
+        except SystemExit as e:
+            assert e.code == 2
+        else:
+            raise AssertionError("expected the argument parser to reject --dihedral with " + extra[0])
+    assert "--dihedral works with" in capsys.readouterr().err

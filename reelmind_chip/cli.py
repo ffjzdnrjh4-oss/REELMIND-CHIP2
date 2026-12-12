@@ -310,6 +310,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "detect" and a.audio_rate_scan and not a.audio:
         ap.error("--audio-rate-scan needs --audio")
+    if a.cmd == "detect" and a.dihedral and (a.joint or a.align):
+        ap.error("--dihedral works with the plain and --geometry routes only (not with --joint or --align)")
     a.key = resolve_key(a.key, a.key_file)
     if a.cmd == "embed":
         res = embed(a.input, a.output, a.key, a.id, a.strength, a.floor, a.start, a.duration, n_pos=a.n_pos, band=a.band, audio_db=a.audio_db, pilots=a.pilots, pilot_k=a.pilot_k)

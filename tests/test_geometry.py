@@ -48,7 +48,7 @@ def test_no_pilots_means_no_confident_sync():
     frames = [textured_frame(i, W, H) for i in range(6)]
     mf, _ = G.mean_frame(frames)
     est = G.estimate(mf, "geo", (W, H), 12)
-    assert est is None or est.get("inliers", 0) < 8
+    assert est is None or (est.get("inliers") or 0) < 8
 
 
 def test_watson_embedding_roundtrip_and_amp_cap():

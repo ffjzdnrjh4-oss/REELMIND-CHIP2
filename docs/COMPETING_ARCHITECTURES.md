@@ -49,10 +49,15 @@ Status words: **adopted** = default in the prototype; **optional** = implemented
 
 ## 5. Selected prototype architecture (on measured results)
 
-1. **Video base:** V1 (α chosen per source, not a fixed visual cost) with V3 closed-set detection when ids are known.
-2. **Geometry:** V7 pilots as an **optional** arm, K12 α0.6 candidate; cost disclosed (D +25 %, size +11 % over the base). Not part of an "imperceptible" claim until a human test.
-3. **Audio:** A2 + A3 detector, A4 autotune embedding; A5 per EXP-044.
+1. **Video base:** V1 (α chosen per source, not a fixed visual cost) with V3 closed-set detection when ids are known. Codec-agnostic on the tested encoders (EXP-051: HEVC, AV1 and H.264 chains of up to four generations 16/16; two cumulative ×0.75 downscales 12/16).
+2. **Geometry, by expected edit:**
+   - nothing beyond overlays, filters, speed changes, cuts, unmarked inserts, double transcodes → **no pilots** (EXP-035 48/48, EXP-052 60/60);
+   - mirror / flips / 90° rotation only → **V11 dihedral route on the unpiloted marker** (`detect --dihedral`; EXP-050 63/64; no visibility or size cost);
+   - rotation by small angles, scale/pad, zoom, 9:16 crop, blurred-background layout, PiP ≳ 0.8×, screen-record chain → **V7 pilots K12**: amplitude 0.6 for ≤ 3-s clips (core 129/132, D +24 %, size +5 %), 0.45 for ≥ 8-s clips with `--sync-frames 200` (core 39/40, D +12 %, size +4 %), 1.0 as the robust option; EXP-052: 15/15 on crop-zoom / bg-blur / PiP vs 0/15 without pilots. The pilot cost is not part of an "imperceptible" claim until a human test.
+3. **Audio:** A2 + A3 detector, A4 autotune embedding, A5 wide lag (`MAX_LAG_S = 12`), A6 rate scan opt-in (≤ 0.15 % time-scale error).
 4. **Combination:** M1 optional.
 5. **Independent verification:** two blinded clean-room decoders (EXP-041, EXP-041b) recovered 28/28 video and 22/22 audio marked test files (the second implementer iterated on the same files; caveats in the reports) with 0/24 false detections on controls.
 
-What would change this selection: a human test showing the V1 α-range visible on typical content (then a lower-energy, closed-set-only operating point becomes the default); any H3 evidence; a neural-watermark comparison under an approved environment.
+Alternatives measured and **not** selected: QIM (V2), tile lattice (V6), Watson amplitude (V4), informed gains (V5), temporal luma (V8), chroma planes (V10), echo hiding (A7). Not run: neural watermarking (V9, needs torch + weights and approval).
+
+What would change this selection: a human test showing the V1 α-range visible on typical content (then a lower-energy, closed-set-only operating point becomes the default); a human test showing pilots visible at the recommended amplitude; any H3 evidence; a neural-watermark comparison under an approved environment; a measured Instagram re-encode that differs materially from the generic ffmpeg profiles.
