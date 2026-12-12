@@ -1,0 +1,49 @@
+{
+ "fixed -44": {
+  "held_out": 0.7582417582417583,
+  "mean_level": -44.0,
+  "flagged": []
+ },
+ "fixed -40": {
+  "held_out": 0.8131868131868132,
+  "mean_level": -40.0,
+  "flagged": []
+ },
+ "fixed -36": {
+  "held_out": 0.8901098901098901,
+  "mean_level": -36.0,
+  "flagged": []
+ },
+ "fixed -32": {
+  "held_out": 1.0,
+  "mean_level": -32.0,
+  "flagged": []
+ },
+ "fixed -28": {
+  "held_out": 1.0,
+  "mean_level": -28.0,
+  "flagged": []
+ },
+ "autotune +0": {
+  "held_out": 0.7142857142857141,
+  "mean_level": -50.15384615384615,
+  "flagged": []
+ },
+ "autotune +4": {
+  "held_out": 0.9450549450549451,
+  "mean_level": -46.15384615384615,
+  "flagged": []
+ },
+ "autotune +8": {
+  "held_out": 0.967032967032967,
+  "mean_level": -42.15384615384615,
+  "flagged": []
+ },
+ "oracle (held-out)": {
+  "held_out": 1.0,
+  "mean_level": -44.0,
+  "flagged": []
+ },
+ "H_T1": true,
+ "H_T2": true
+}

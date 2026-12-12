@@ -1,4 +1,4 @@
-import json, os, subprocess, sys
+import argparse, json, os, subprocess, sys
 import numpy as np
 import pytest
 from reelmind_chip import cli, video_io
@@ -143,3 +143,35 @@ def test_joint_audio_video_decode_and_controls(tmp_path):
     assert not cli.detect_joint(out, "wrong-key", 12.0, 0.05, ids=cli._read_ids(str(ids)))["joint"]["detected"]
     u = cli.detect_joint(src, "jt-key", 12.0, 0.05, ids=cli._read_ids(str(ids)))
     assert not u["joint"]["detected"] and not u["joint"]["closed_set"]["accepted"]
+
+
+def _tonal_clip(path, secs=13):
+    expr = "0.3*sin(2*PI*220*t)+0.2*sin(2*PI*660*t)*(1+0.5*sin(2*PI*2*t))+0.1*sin(2*PI*1750*t)"
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-f", "lavfi", "-i", "testsrc2=size=320x192:rate=30", "-f", "lavfi",
+                    "-i", f"aevalsrc={expr}:s=48000:d={secs}", "-t", str(secs), "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", path], check=True)
+
+
+def test_embed_audio_db_auto_picks_a_quiet_level_and_decodes(tmp_path):
+    src, out = str(tmp_path / "s.mp4"), str(tmp_path / "m.mp4")
+    _tonal_clip(src)
+    r = cli.embed(src, out, "auto-key", 2468, 8.0, 0.05, audio_db="auto")
+    assert -64.0 <= r["audio_db"] <= -20.0 and r["audio_db"] >= cli.AUTO_AUDIO_MIN_DB    # floored (post-hoc) at -48 dB
+    assert r["audio_autotune"]["lowest_passing_db"] is not None and r["audio_autotune"]["margin_db"] == 4.0
+    a = cli.detect_audio(out, "auto-key")
+    assert a["detected"] and a["content_id"] == 2468
+    assert not cli.detect_audio(out, "other-key")["detected"]
+
+
+def test_embed_audio_db_auto_refuses_unsuitable_host(tmp_path, monkeypatch):
+    from reelmind_chip import audio_v2
+    src, out = str(tmp_path / "s.mp4"), str(tmp_path / "m.mp4")
+    _tonal_clip(src)
+    monkeypatch.setattr(audio_v2, "autotune_level", lambda *a, **k: {"level": -20.0, "found": None, "suitable": False, "margin_db": 4.0, "trace": []})
+    with pytest.raises(SystemExit):
+        cli.embed(src, out, "auto-key", 2468, 8.0, 0.05, audio_db="auto")
+
+
+def test_audio_db_argument_parser():
+    assert cli._audio_db_arg("auto") == "auto" and cli._audio_db_arg("-32") == -32.0
+    with pytest.raises(argparse.ArgumentTypeError):
+        cli._audio_db_arg("loud")

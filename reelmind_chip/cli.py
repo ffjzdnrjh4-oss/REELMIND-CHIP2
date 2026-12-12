@@ -45,6 +45,28 @@ def _params(info, key, strength, floor, n_pos=10, band="mid"):
 AUDIO_FS = 48000
 
 
+AUTO_AUDIO_MARGIN_DB = 4.0     # EXP-040 pre-registered margin above the lowest level at which every panel codec decodes
+AUTO_AUDIO_MIN_DB = -48.0      # POST-HOC floor (EXP-040/posthoc_floor.py: +3 of 91 held-out cells, mean level +2.8 dB); not validated on fresh data
+AUTO_AUDIO_EXCERPT_S = 14.0    # EXP-040 tuned on 14-s excerpts
+
+
+def _auto_audio_level(raw, key, content_id, min_db=AUTO_AUDIO_MIN_DB, margin_db=AUTO_AUDIO_MARGIN_DB):
+    """EXP-040 closed-loop level choice on (up to) the first 14 s of the (channel-mixed) audio: lowest level at which AAC 64/32 and MP3 64
+    all decode the exact id, plus `margin_db`, floored at `min_db`. Returns (level_db, info). A host for which no level up to -20 dB passes
+    is UNSUITABLE (e.g. very noisy or very dynamic audio) and the audio channel is refused instead of marked at an arbitrary level."""
+    from . import audio_v2
+    mono = raw.mean(axis=1) if raw.ndim == 2 else raw
+    seg = mono[: int(AUTO_AUDIO_EXCERPT_S * AUDIO_FS)].astype("float64")
+    need = audio_v2.layout_len(AUDIO_FS, 0.09)[1]
+    if len(seg) < need:
+        raise SystemExit(f"--audio-db auto needs >= {need / AUDIO_FS:.1f} s of audio, found {len(seg) / AUDIO_FS:.1f} s")
+    r = audio_v2.autotune_level(seg, AUDIO_FS, payload.pack(content_id), key, margin_db=margin_db)
+    if not r["suitable"]:
+        raise SystemExit("--audio-db auto: this audio is UNSUITABLE (no level up to -20 dB survived the codec panel); not marking the audio channel. "
+                         "Embed video-only, or choose a fixed --audio-db at your own risk (audibility is untested).")
+    return float(max(r["level"], min_db)), {"lowest_passing_db": r["found"], "margin_db": margin_db, "floor_db": min_db}
+
+
 def _mux_marked_audio(video_only, src, dst, key, content_id, audio_db, start, duration):
     """Mark the audio of src (every channel, same PN; EXP-023/025/034) and mux it with the already marked video. The 10.4 s layout is repeated as
     many times as fits (up to 4); the v2 detector combines the copies."""
@@ -56,11 +78,15 @@ def _mux_marked_audio(video_only, src, dst, key, content_id, audio_db, start, du
     import subprocess
     raw = np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, dtype="<f4").reshape(-1, ch)
     bits = payload.pack(content_id)
+    auto_info = None
+    if audio_db == "auto":
+        audio_db, auto_info = _auto_audio_level(raw, key, content_id)
     reps = max(1, audio_v2.max_repeats(raw.shape[0], AUDIO_FS))
     marked = np.stack([audio_v2.embed(raw[:, c], AUDIO_FS, bits, key, audio_db, repeats=reps) for c in range(ch)], axis=1)
     marked = np.clip(marked, -1.0, 1.0).astype("<f4")                  # clip once, at export
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", video_only, "-f", "f32le", "-ar", str(AUDIO_FS), "-ac", str(ch), "-i", "-",
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", dst], input=marked.tobytes(), check=True)
+    return audio_db, auto_info
 
 
 def _embed_luma(y, i, bits, p, key, pilots, pilot_k):
@@ -82,8 +108,11 @@ def embed(src, dst, key, content_id, strength, floor, start=None, duration=None,
         with tempfile.TemporaryDirectory() as d:
             vo = os.path.join(d, "v.mp4")
             video_io.write_video(frames, vo, info["width"], info["height"], info["fps"], crf=crf)
-            _mux_marked_audio(vo, src, dst, key, content_id, float(audio_db), start, duration)
-        return {"out": dst, "params": p.tag(), "content_id": content_id, "audio_db": float(audio_db), "pilots": float(pilots)}
+            used_db, auto_info = _mux_marked_audio(vo, src, dst, key, content_id, audio_db if audio_db == "auto" else float(audio_db), start, duration)
+        res = {"out": dst, "params": p.tag(), "content_id": content_id, "audio_db": float(used_db), "pilots": float(pilots)}
+        if auto_info is not None:
+            res["audio_autotune"] = auto_info
+        return res
     video_io.write_video(frames, dst, info["width"], info["height"], info["fps"], crf=crf, audio_src=src if info["audio"] else None,
                          audio_start=start, audio_dur=duration)
     return {"out": dst, "params": p.tag(), "content_id": content_id, "pilots": float(pilots)}
@@ -195,6 +224,15 @@ def preflight(src, key, strength, floor, start=0.0, duration=3.0, profiles=PREFL
     return out
 
 
+def _audio_db_arg(v):
+    if str(v).lower() == "auto":
+        return "auto"
+    try:
+        return float(v)
+    except ValueError:
+        raise argparse.ArgumentTypeError("--audio-db takes a number (dB) or 'auto'")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="reelmind_chip")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -204,7 +242,7 @@ def main(argv=None):
         if name == "embed":
             s.add_argument("output"); s.add_argument("--id", type=int, required=True)
             s.add_argument("--start", type=float); s.add_argument("--duration", type=float)
-            s.add_argument("--audio-db", type=float, help="also mark the audio channel at this strength in dB relative to the local RMS (EXP-034: with the v2 detector -32 dB decoded 91%% of codec cells over 7 sources, -26 dB 100%%; needs >= 10.4 s of audio; repeated up to 4x when longer; audibility UNTESTED on humans)")
+            s.add_argument("--audio-db", type=_audio_db_arg, help="also mark the audio channel at this strength in dB relative to the local RMS, or 'auto' (EXP-040: closed-loop search on the first 14 s: lowest level at which AAC64/AAC32/MP3-64 all decode, +4 dB margin, floored at -48 dB [post-hoc floor]; held-out recovery 94.5%% over 13 hosts x 7 transforms vs 75.8%% for fixed -44 dB; noise-like hosts get louder levels, refused when UNSUITABLE). Fixed values: EXP-034/036 (-32 dB decoded 91%% of codec cells over 7 sources, -26 dB 100%%). Needs >= 10.4 s of audio; repeated up to 4x when longer; audibility UNTESTED on humans)")
             s.add_argument("--pilots", type=float, default=0.0, help="amplitude (luma levels) of the geometry pilots (0 = off). EXP-033: 1.0-1.5 recover rotation/mirror/scale/crop/screen-record but raise the visibility proxy by +73..+140%% and file size by +24..+39%%; see EXP-037 for cheaper settings")
             s.add_argument("--pilot-k", type=int, default=12, help="number of pilots (embed and detect must agree)")
         if name in ("preflight", "autotune"):
