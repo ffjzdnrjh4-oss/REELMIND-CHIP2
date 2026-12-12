@@ -1,0 +1,123 @@
+{
+ "cells": {
+  "gradients|floor0.35": {
+   "exact": "6/12",
+   "per_transform": {
+    "x264_crf33": "2/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "0/4"
+   },
+   "psnr_y": 46.59,
+   "ssim_y": 0.9762,
+   "size": 3.868
+  },
+  "gradients|floor0.15": {
+   "exact": "0/12",
+   "per_transform": {
+    "x264_crf33": "0/4",
+    "scale75_crf28": "0/4",
+    "x264_crf36": "0/4"
+   },
+   "psnr_y": 53.32,
+   "ssim_y": 0.9949,
+   "size": 2.266
+  },
+  "gradients|floor0.05": {
+   "exact": "0/12",
+   "per_transform": {
+    "x264_crf33": "0/4",
+    "scale75_crf28": "0/4",
+    "x264_crf36": "0/4"
+   },
+   "psnr_y": 62.62,
+   "ssim_y": 0.9995,
+   "size": 0.97
+  },
+  "testsrc2|floor0.35": {
+   "exact": "11/12",
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "3/4"
+   },
+   "psnr_y": 40.56,
+   "ssim_y": 0.9659,
+   "size": 1.173
+  },
+  "testsrc2|floor0.15": {
+   "exact": "9/12",
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "1/4"
+   },
+   "psnr_y": 41.32,
+   "ssim_y": 0.9808,
+   "size": 1.155
+  },
+  "testsrc2|floor0.05": {
+   "exact": "10/12",
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "2/4"
+   },
+   "psnr_y": 41.59,
+   "ssim_y": 0.9854,
+   "size": 1.115
+  },
+  "real_dark|floor0.35": {
+   "exact": "12/12",
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "4/4"
+   },
+   "psnr_y": 40.95,
+   "ssim_y": 0.9606,
+   "size": 1.323
+  },
+  "real_dark|floor0.15": {
+   "exact": "12/12",
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "4/4"
+   },
+   "psnr_y": 41.7,
+   "ssim_y": 0.9738,
+   "size": 1.346
+  },
+  "real_dark|floor0.05": {
+   "exact": "12/12",
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "4/4"
+   },
+   "psnr_y": 41.88,
+   "ssim_y": 0.9767,
+   "size": 1.295
+  }
+ },
+ "tests": {
+  "H_D1": {
+   "gradients_floor0.35": "6/12",
+   "supported": false
+  },
+  "H_D2": {
+   "0.35": "6/12",
+   "0.15": "0/12",
+   "0.05": "0/12"
+  },
+  "H_D4": {
+   "0.35": "3/4",
+   "0.15": "1/4",
+   "0.05": "2/4"
+  },
+  "controls": {
+   "wrong_key_decodes": 108,
+   "false_detections": 0
+  }
+ }
+}

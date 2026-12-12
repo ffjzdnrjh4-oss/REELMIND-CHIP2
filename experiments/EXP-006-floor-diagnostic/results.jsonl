@@ -1,0 +1,253 @@
+{"kind": "env", "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers", "python": "3.13.18", "numpy": "2.5.3", "src_sha256": "cc81f9d97e96230f4a5f28e9c89427bcbf2bf879e0d29ef45629f4a9ff00a8fa", "jobs": 36}
+{"content": "gradients", "trial": 0, "floor": 0.15, "key": "d6-gradients-0", "kind": "quality", "psnr_y_export": 53.296657, "ssim_y_export": 0.9949, "size_ratio": 2.240106609088762}
+{"content": "gradients", "trial": 0, "floor": 0.15, "key": "d6-gradients-0", "kind": "marked", "transform": "x264_crf33", "detected": false, "mean_abs_z": 2.525, "ber": 0.4375, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.15, "key": "d6-gradients-0", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 2.156, "ber": 0.5625, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.15, "key": "d6-gradients-0", "kind": "marked", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 2.182, "ber": 0.625, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.15, "key": "d6-gradients-0", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 1.809, "ber": 0.625, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.15, "key": "d6-gradients-0", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.064, "ber": 0.375, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.15, "key": "d6-gradients-0", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.159, "ber": 0.5208333333333334, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.05, "key": "d6-gradients-0", "kind": "quality", "psnr_y_export": 62.630479, "ssim_y_export": 0.99947, "size_ratio": 0.978188994973179}
+{"content": "gradients", "trial": 0, "floor": 0.05, "key": "d6-gradients-0", "kind": "marked", "transform": "x264_crf33", "detected": false, "mean_abs_z": 1.987, "ber": 0.5, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.05, "key": "d6-gradients-0", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 1.804, "ber": 0.6041666666666666, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.05, "key": "d6-gradients-0", "kind": "marked", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 1.631, "ber": 0.4166666666666667, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.05, "key": "d6-gradients-0", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 1.931, "ber": 0.4375, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.05, "key": "d6-gradients-0", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 1.975, "ber": 0.4583333333333333, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.05, "key": "d6-gradients-0", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 1.93, "ber": 0.5625, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.35, "key": "d6-gradients-1", "kind": "quality", "psnr_y_export": 46.589874, "ssim_y_export": 0.976205, "size_ratio": 3.8521136263958704}
+{"content": "gradients", "trial": 1, "floor": 0.35, "key": "d6-gradients-1", "kind": "marked", "transform": "x264_crf33", "detected": false, "mean_abs_z": 4.368, "ber": 0.2708333333333333, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.35, "key": "d6-gradients-1", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.01, "ber": 0.3958333333333333, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.35, "key": "d6-gradients-1", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 17.895, "ber": 0.0, "exact": true}
+{"content": "gradients", "trial": 1, "floor": 0.35, "key": "d6-gradients-1", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 5.939, "ber": 0.5416666666666666, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.35, "key": "d6-gradients-1", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.463, "ber": 0.6041666666666666, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.35, "key": "d6-gradients-1", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.349, "ber": 0.375, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.35, "key": "d6-gradients-0", "kind": "quality", "psnr_y_export": 46.481466, "ssim_y_export": 0.975605, "size_ratio": 3.840575554131102}
+{"content": "gradients", "trial": 0, "floor": 0.35, "key": "d6-gradients-0", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 4.51, "ber": 0.0, "exact": true}
+{"content": "gradients", "trial": 0, "floor": 0.35, "key": "d6-gradients-0", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.063, "ber": 0.3333333333333333, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.35, "key": "d6-gradients-0", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 19.698, "ber": 0.0, "exact": true}
+{"content": "gradients", "trial": 0, "floor": 0.35, "key": "d6-gradients-0", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 5.998, "ber": 0.4583333333333333, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.35, "key": "d6-gradients-0", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.823, "ber": 0.4583333333333333, "exact": false}
+{"content": "gradients", "trial": 0, "floor": 0.35, "key": "d6-gradients-0", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.59, "ber": 0.5, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.15, "key": "d6-gradients-1", "kind": "quality", "psnr_y_export": 53.33297, "ssim_y_export": 0.994944, "size_ratio": 2.259606625957289}
+{"content": "gradients", "trial": 1, "floor": 0.15, "key": "d6-gradients-1", "kind": "marked", "transform": "x264_crf33", "detected": false, "mean_abs_z": 2.425, "ber": 0.4375, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.15, "key": "d6-gradients-1", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 2.183, "ber": 0.5208333333333334, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.15, "key": "d6-gradients-1", "kind": "marked", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 2.148, "ber": 0.4791666666666667, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.15, "key": "d6-gradients-1", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 1.947, "ber": 0.625, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.15, "key": "d6-gradients-1", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.027, "ber": 0.4791666666666667, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.15, "key": "d6-gradients-1", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.038, "ber": 0.4166666666666667, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.05, "key": "d6-gradients-1", "kind": "quality", "psnr_y_export": 62.645784, "ssim_y_export": 0.999471, "size_ratio": 0.9642049863364933}
+{"content": "gradients", "trial": 1, "floor": 0.05, "key": "d6-gradients-1", "kind": "marked", "transform": "x264_crf33", "detected": false, "mean_abs_z": 1.73, "ber": 0.4375, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.05, "key": "d6-gradients-1", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 1.864, "ber": 0.625, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.05, "key": "d6-gradients-1", "kind": "marked", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 1.719, "ber": 0.4166666666666667, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.05, "key": "d6-gradients-1", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 1.618, "ber": 0.4791666666666667, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.05, "key": "d6-gradients-1", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.094, "ber": 0.5416666666666666, "exact": false}
+{"content": "gradients", "trial": 1, "floor": 0.05, "key": "d6-gradients-1", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.073, "ber": 0.5416666666666666, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.35, "key": "d6-gradients-2", "kind": "quality", "psnr_y_export": 46.822104, "ssim_y_export": 0.977443, "size_ratio": 3.9386491683816334}
+{"content": "gradients", "trial": 2, "floor": 0.35, "key": "d6-gradients-2", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 4.615, "ber": 0.0, "exact": true}
+{"content": "gradients", "trial": 2, "floor": 0.35, "key": "d6-gradients-2", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.255, "ber": 0.5833333333333334, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.35, "key": "d6-gradients-2", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 17.819, "ber": 0.0, "exact": true}
+{"content": "gradients", "trial": 2, "floor": 0.35, "key": "d6-gradients-2", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 5.466, "ber": 0.5416666666666666, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.35, "key": "d6-gradients-2", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.009, "ber": 0.5208333333333334, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.35, "key": "d6-gradients-2", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.528, "ber": 0.3958333333333333, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.15, "key": "d6-gradients-2", "kind": "quality", "psnr_y_export": 53.344694, "ssim_y_export": 0.994961, "size_ratio": 2.2867480854222193}
+{"content": "gradients", "trial": 2, "floor": 0.15, "key": "d6-gradients-2", "kind": "marked", "transform": "x264_crf33", "detected": false, "mean_abs_z": 2.487, "ber": 0.5833333333333334, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.15, "key": "d6-gradients-2", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 2.322, "ber": 0.3958333333333333, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.15, "key": "d6-gradients-2", "kind": "marked", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 2.227, "ber": 0.5625, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.15, "key": "d6-gradients-2", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 2.097, "ber": 0.5208333333333334, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.15, "key": "d6-gradients-2", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.329, "ber": 0.7083333333333334, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.15, "key": "d6-gradients-2", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.208, "ber": 0.5208333333333334, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.05, "key": "d6-gradients-2", "kind": "quality", "psnr_y_export": 62.608742, "ssim_y_export": 0.999466, "size_ratio": 0.9626193448264229}
+{"content": "gradients", "trial": 2, "floor": 0.05, "key": "d6-gradients-2", "kind": "marked", "transform": "x264_crf33", "detected": false, "mean_abs_z": 1.894, "ber": 0.4583333333333333, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.05, "key": "d6-gradients-2", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 1.849, "ber": 0.4791666666666667, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.05, "key": "d6-gradients-2", "kind": "marked", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 1.751, "ber": 0.5208333333333334, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.05, "key": "d6-gradients-2", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 2.024, "ber": 0.4583333333333333, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.05, "key": "d6-gradients-2", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.071, "ber": 0.4791666666666667, "exact": false}
+{"content": "gradients", "trial": 2, "floor": 0.05, "key": "d6-gradients-2", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.017, "ber": 0.5208333333333334, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.35, "key": "d6-gradients-3", "kind": "quality", "psnr_y_export": 46.480562, "ssim_y_export": 0.975598, "size_ratio": 3.841688876893492}
+{"content": "gradients", "trial": 3, "floor": 0.35, "key": "d6-gradients-3", "kind": "marked", "transform": "x264_crf33", "detected": false, "mean_abs_z": 5.152, "ber": 0.041666666666666664, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.35, "key": "d6-gradients-3", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.304, "ber": 0.4583333333333333, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.35, "key": "d6-gradients-3", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 20.879, "ber": 0.0, "exact": true}
+{"content": "gradients", "trial": 3, "floor": 0.35, "key": "d6-gradients-3", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 6.136, "ber": 0.3958333333333333, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.35, "key": "d6-gradients-3", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.942, "ber": 0.4791666666666667, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.35, "key": "d6-gradients-3", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.476, "ber": 0.5, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.15, "key": "d6-gradients-3", "kind": "quality", "psnr_y_export": 53.310419, "ssim_y_export": 0.994918, "size_ratio": 2.2765088897135723}
+{"content": "gradients", "trial": 3, "floor": 0.15, "key": "d6-gradients-3", "kind": "marked", "transform": "x264_crf33", "detected": false, "mean_abs_z": 2.34, "ber": 0.5208333333333334, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.15, "key": "d6-gradients-3", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 1.972, "ber": 0.4166666666666667, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.15, "key": "d6-gradients-3", "kind": "marked", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 1.994, "ber": 0.4583333333333333, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.15, "key": "d6-gradients-3", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 1.957, "ber": 0.5, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.15, "key": "d6-gradients-3", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.211, "ber": 0.4375, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.15, "key": "d6-gradients-3", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 2.271, "ber": 0.375, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.05, "key": "d6-gradients-3", "kind": "quality", "psnr_y_export": 62.59336, "ssim_y_export": 0.999465, "size_ratio": 0.9765864849364057}
+{"content": "gradients", "trial": 3, "floor": 0.05, "key": "d6-gradients-3", "kind": "marked", "transform": "x264_crf33", "detected": false, "mean_abs_z": 1.857, "ber": 0.3958333333333333, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.05, "key": "d6-gradients-3", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 2.02, "ber": 0.4375, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.05, "key": "d6-gradients-3", "kind": "marked", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 1.617, "ber": 0.5833333333333334, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.05, "key": "d6-gradients-3", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 1.742, "ber": 0.4791666666666667, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.05, "key": "d6-gradients-3", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 1.77, "ber": 0.625, "exact": false}
+{"content": "gradients", "trial": 3, "floor": 0.05, "key": "d6-gradients-3", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 1.873, "ber": 0.5208333333333334, "exact": false}
+{"content": "testsrc2", "trial": 0, "floor": 0.35, "key": "d6-testsrc2-0", "kind": "quality", "psnr_y_export": 40.572053, "ssim_y_export": 0.966068, "size_ratio": 1.1766600234780424}
+{"content": "testsrc2", "trial": 0, "floor": 0.35, "key": "d6-testsrc2-0", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 9.345, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 0, "floor": 0.35, "key": "d6-testsrc2-0", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.42, "ber": 0.4791666666666667, "exact": false}
+{"content": "testsrc2", "trial": 0, "floor": 0.35, "key": "d6-testsrc2-0", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 19.172, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 0, "floor": 0.35, "key": "d6-testsrc2-0", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 4.637, "ber": 0.5625, "exact": false}
+{"content": "testsrc2", "trial": 0, "floor": 0.35, "key": "d6-testsrc2-0", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.064, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 0, "floor": 0.35, "key": "d6-testsrc2-0", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.999, "ber": 0.5833333333333334, "exact": false}
+{"content": "testsrc2", "trial": 0, "floor": 0.15, "key": "d6-testsrc2-0", "kind": "quality", "psnr_y_export": 41.313769, "ssim_y_export": 0.980762, "size_ratio": 1.1574731884970122}
+{"content": "testsrc2", "trial": 0, "floor": 0.15, "key": "d6-testsrc2-0", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 9.715, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 0, "floor": 0.15, "key": "d6-testsrc2-0", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.753, "ber": 0.5208333333333334, "exact": false}
+{"content": "testsrc2", "trial": 0, "floor": 0.15, "key": "d6-testsrc2-0", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 18.712, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 0, "floor": 0.15, "key": "d6-testsrc2-0", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 4.173, "ber": 0.4583333333333333, "exact": false}
+{"content": "testsrc2", "trial": 0, "floor": 0.15, "key": "d6-testsrc2-0", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 5.229, "ber": 0.4791666666666667, "exact": false}
+{"content": "testsrc2", "trial": 0, "floor": 0.15, "key": "d6-testsrc2-0", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.896, "ber": 0.4166666666666667, "exact": false}
+{"content": "testsrc2", "trial": 1, "floor": 0.35, "key": "d6-testsrc2-1", "kind": "quality", "psnr_y_export": 40.562332, "ssim_y_export": 0.96589, "size_ratio": 1.1664816484524827}
+{"content": "testsrc2", "trial": 1, "floor": 0.35, "key": "d6-testsrc2-1", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 9.055, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 1, "floor": 0.35, "key": "d6-testsrc2-1", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.894, "ber": 0.4583333333333333, "exact": false}
+{"content": "testsrc2", "trial": 1, "floor": 0.35, "key": "d6-testsrc2-1", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 18.772, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 1, "floor": 0.35, "key": "d6-testsrc2-1", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 4.066, "ber": 0.5208333333333334, "exact": false}
+{"content": "testsrc2", "trial": 1, "floor": 0.35, "key": "d6-testsrc2-1", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.539, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 1, "floor": 0.35, "key": "d6-testsrc2-1", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.814, "ber": 0.5208333333333334, "exact": false}
+{"content": "testsrc2", "trial": 0, "floor": 0.05, "key": "d6-testsrc2-0", "kind": "quality", "psnr_y_export": 41.618619, "ssim_y_export": 0.98551, "size_ratio": 1.1147154697060917}
+{"content": "testsrc2", "trial": 0, "floor": 0.05, "key": "d6-testsrc2-0", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 9.403, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 0, "floor": 0.05, "key": "d6-testsrc2-0", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.854, "ber": 0.4791666666666667, "exact": false}
+{"content": "testsrc2", "trial": 0, "floor": 0.05, "key": "d6-testsrc2-0", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 18.842, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 0, "floor": 0.05, "key": "d6-testsrc2-0", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 4.852, "ber": 0.4791666666666667, "exact": false}
+{"content": "testsrc2", "trial": 0, "floor": 0.05, "key": "d6-testsrc2-0", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 5.372, "ber": 0.14583333333333334, "exact": false}
+{"content": "testsrc2", "trial": 0, "floor": 0.05, "key": "d6-testsrc2-0", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.709, "ber": 0.5, "exact": false}
+{"content": "testsrc2", "trial": 1, "floor": 0.15, "key": "d6-testsrc2-1", "kind": "quality", "psnr_y_export": 41.322205, "ssim_y_export": 0.980882, "size_ratio": 1.1524922209761101}
+{"content": "testsrc2", "trial": 1, "floor": 0.15, "key": "d6-testsrc2-1", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 9.116, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 1, "floor": 0.15, "key": "d6-testsrc2-1", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 4.05, "ber": 0.4375, "exact": false}
+{"content": "testsrc2", "trial": 1, "floor": 0.15, "key": "d6-testsrc2-1", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 19.033, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 1, "floor": 0.15, "key": "d6-testsrc2-1", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 4.469, "ber": 0.5, "exact": false}
+{"content": "testsrc2", "trial": 1, "floor": 0.15, "key": "d6-testsrc2-1", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 5.395, "ber": 0.5416666666666666, "exact": false}
+{"content": "testsrc2", "trial": 1, "floor": 0.15, "key": "d6-testsrc2-1", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.971, "ber": 0.5208333333333334, "exact": false}
+{"content": "testsrc2", "trial": 1, "floor": 0.05, "key": "d6-testsrc2-1", "kind": "quality", "psnr_y_export": 41.569464, "ssim_y_export": 0.98544, "size_ratio": 1.1154012427072542}
+{"content": "testsrc2", "trial": 1, "floor": 0.05, "key": "d6-testsrc2-1", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 9.135, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 1, "floor": 0.05, "key": "d6-testsrc2-1", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.661, "ber": 0.6666666666666666, "exact": false}
+{"content": "testsrc2", "trial": 1, "floor": 0.05, "key": "d6-testsrc2-1", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 19.183, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 1, "floor": 0.05, "key": "d6-testsrc2-1", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.909, "ber": 0.4791666666666667, "exact": false}
+{"content": "testsrc2", "trial": 1, "floor": 0.05, "key": "d6-testsrc2-1", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 5.476, "ber": 0.16666666666666666, "exact": false}
+{"content": "testsrc2", "trial": 1, "floor": 0.05, "key": "d6-testsrc2-1", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.992, "ber": 0.5625, "exact": false}
+{"content": "testsrc2", "trial": 2, "floor": 0.35, "key": "d6-testsrc2-2", "kind": "quality", "psnr_y_export": 40.540187, "ssim_y_export": 0.965726, "size_ratio": 1.1773537705838697}
+{"content": "testsrc2", "trial": 2, "floor": 0.35, "key": "d6-testsrc2-2", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 9.877, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 2, "floor": 0.35, "key": "d6-testsrc2-2", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.358, "ber": 0.5208333333333334, "exact": false}
+{"content": "testsrc2", "trial": 2, "floor": 0.35, "key": "d6-testsrc2-2", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 18.761, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 2, "floor": 0.35, "key": "d6-testsrc2-2", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 4.164, "ber": 0.4375, "exact": false}
+{"content": "testsrc2", "trial": 2, "floor": 0.35, "key": "d6-testsrc2-2", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.518, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 2, "floor": 0.35, "key": "d6-testsrc2-2", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 4.115, "ber": 0.6041666666666666, "exact": false}
+{"content": "testsrc2", "trial": 2, "floor": 0.15, "key": "d6-testsrc2-2", "kind": "quality", "psnr_y_export": 41.3315, "ssim_y_export": 0.980891, "size_ratio": 1.156694004555492}
+{"content": "testsrc2", "trial": 2, "floor": 0.15, "key": "d6-testsrc2-2", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.276, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 2, "floor": 0.15, "key": "d6-testsrc2-2", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.408, "ber": 0.5208333333333334, "exact": false}
+{"content": "testsrc2", "trial": 2, "floor": 0.15, "key": "d6-testsrc2-2", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 18.915, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 2, "floor": 0.15, "key": "d6-testsrc2-2", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 4.066, "ber": 0.5625, "exact": false}
+{"content": "testsrc2", "trial": 2, "floor": 0.15, "key": "d6-testsrc2-2", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.758, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 2, "floor": 0.15, "key": "d6-testsrc2-2", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.703, "ber": 0.5208333333333334, "exact": false}
+{"content": "testsrc2", "trial": 2, "floor": 0.05, "key": "d6-testsrc2-2", "kind": "quality", "psnr_y_export": 41.587831, "ssim_y_export": 0.985418, "size_ratio": 1.1189588325455109}
+{"content": "testsrc2", "trial": 2, "floor": 0.05, "key": "d6-testsrc2-2", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 9.637, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 2, "floor": 0.05, "key": "d6-testsrc2-2", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.683, "ber": 0.4583333333333333, "exact": false}
+{"content": "testsrc2", "trial": 2, "floor": 0.05, "key": "d6-testsrc2-2", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 18.666, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 2, "floor": 0.05, "key": "d6-testsrc2-2", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 4.35, "ber": 0.4791666666666667, "exact": false}
+{"content": "testsrc2", "trial": 2, "floor": 0.05, "key": "d6-testsrc2-2", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.349, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 2, "floor": 0.05, "key": "d6-testsrc2-2", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.735, "ber": 0.3958333333333333, "exact": false}
+{"content": "testsrc2", "trial": 3, "floor": 0.15, "key": "d6-testsrc2-3", "kind": "quality", "psnr_y_export": 41.318773, "ssim_y_export": 0.980746, "size_ratio": 1.1547927501718704}
+{"content": "testsrc2", "trial": 3, "floor": 0.15, "key": "d6-testsrc2-3", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 9.045, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 3, "floor": 0.15, "key": "d6-testsrc2-3", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.744, "ber": 0.5208333333333334, "exact": false}
+{"content": "testsrc2", "trial": 3, "floor": 0.15, "key": "d6-testsrc2-3", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 18.176, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 3, "floor": 0.15, "key": "d6-testsrc2-3", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.94, "ber": 0.5, "exact": false}
+{"content": "testsrc2", "trial": 3, "floor": 0.15, "key": "d6-testsrc2-3", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 5.433, "ber": 0.0625, "exact": false}
+{"content": "testsrc2", "trial": 3, "floor": 0.15, "key": "d6-testsrc2-3", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.806, "ber": 0.4791666666666667, "exact": false}
+{"content": "testsrc2", "trial": 3, "floor": 0.35, "key": "d6-testsrc2-3", "kind": "quality", "psnr_y_export": 40.565945, "ssim_y_export": 0.966011, "size_ratio": 1.173499430136306}
+{"content": "testsrc2", "trial": 3, "floor": 0.35, "key": "d6-testsrc2-3", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 9.97, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 3, "floor": 0.35, "key": "d6-testsrc2-3", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 4.228, "ber": 0.6041666666666666, "exact": false}
+{"content": "testsrc2", "trial": 3, "floor": 0.35, "key": "d6-testsrc2-3", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 19.621, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 3, "floor": 0.35, "key": "d6-testsrc2-3", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 4.694, "ber": 0.5208333333333334, "exact": false}
+{"content": "testsrc2", "trial": 3, "floor": 0.35, "key": "d6-testsrc2-3", "kind": "marked", "transform": "x264_crf36", "detected": false, "mean_abs_z": 5.572, "ber": 0.0625, "exact": false}
+{"content": "testsrc2", "trial": 3, "floor": 0.35, "key": "d6-testsrc2-3", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.702, "ber": 0.4791666666666667, "exact": false}
+{"content": "testsrc2", "trial": 3, "floor": 0.05, "key": "d6-testsrc2-3", "kind": "quality", "psnr_y_export": 41.576995, "ssim_y_export": 0.985374, "size_ratio": 1.1127789014303835}
+{"content": "testsrc2", "trial": 3, "floor": 0.05, "key": "d6-testsrc2-3", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 9.927, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 3, "floor": 0.05, "key": "d6-testsrc2-3", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.823, "ber": 0.6666666666666666, "exact": false}
+{"content": "testsrc2", "trial": 3, "floor": 0.05, "key": "d6-testsrc2-3", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 18.512, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 3, "floor": 0.05, "key": "d6-testsrc2-3", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 4.343, "ber": 0.5208333333333334, "exact": false}
+{"content": "testsrc2", "trial": 3, "floor": 0.05, "key": "d6-testsrc2-3", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.775, "ber": 0.0, "exact": true}
+{"content": "testsrc2", "trial": 3, "floor": 0.05, "key": "d6-testsrc2-3", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.948, "ber": 0.4166666666666667, "exact": false}
+{"content": "real_dark", "trial": 0, "floor": 0.35, "key": "d6-real_dark-0", "kind": "quality", "psnr_y_export": 40.951394, "ssim_y_export": 0.96062, "size_ratio": 1.3233312750384048}
+{"content": "real_dark", "trial": 0, "floor": 0.35, "key": "d6-real_dark-0", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.837, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 0, "floor": 0.35, "key": "d6-real_dark-0", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.894, "ber": 0.4583333333333333, "exact": false}
+{"content": "real_dark", "trial": 0, "floor": 0.35, "key": "d6-real_dark-0", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.726, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 0, "floor": 0.35, "key": "d6-real_dark-0", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.431, "ber": 0.4583333333333333, "exact": false}
+{"content": "real_dark", "trial": 0, "floor": 0.35, "key": "d6-real_dark-0", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 6.263, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 0, "floor": 0.35, "key": "d6-real_dark-0", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.721, "ber": 0.5, "exact": false}
+{"content": "real_dark", "trial": 0, "floor": 0.15, "key": "d6-real_dark-0", "kind": "quality", "psnr_y_export": 41.697426, "ssim_y_export": 0.973864, "size_ratio": 1.3472898280068677}
+{"content": "real_dark", "trial": 0, "floor": 0.15, "key": "d6-real_dark-0", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.525, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 0, "floor": 0.15, "key": "d6-real_dark-0", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.723, "ber": 0.5, "exact": false}
+{"content": "real_dark", "trial": 0, "floor": 0.15, "key": "d6-real_dark-0", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.519, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 0, "floor": 0.15, "key": "d6-real_dark-0", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.658, "ber": 0.4583333333333333, "exact": false}
+{"content": "real_dark", "trial": 0, "floor": 0.15, "key": "d6-real_dark-0", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 6.254, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 0, "floor": 0.15, "key": "d6-real_dark-0", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.502, "ber": 0.375, "exact": false}
+{"content": "real_dark", "trial": 0, "floor": 0.05, "key": "d6-real_dark-0", "kind": "quality", "psnr_y_export": 41.881018, "ssim_y_export": 0.976742, "size_ratio": 1.2944840206030301}
+{"content": "real_dark", "trial": 0, "floor": 0.05, "key": "d6-real_dark-0", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.47, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 0, "floor": 0.05, "key": "d6-real_dark-0", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.649, "ber": 0.5625, "exact": false}
+{"content": "real_dark", "trial": 0, "floor": 0.05, "key": "d6-real_dark-0", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.343, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 0, "floor": 0.05, "key": "d6-real_dark-0", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.605, "ber": 0.4583333333333333, "exact": false}
+{"content": "real_dark", "trial": 0, "floor": 0.05, "key": "d6-real_dark-0", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 6.138, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 0, "floor": 0.05, "key": "d6-real_dark-0", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.519, "ber": 0.4583333333333333, "exact": false}
+{"content": "real_dark", "trial": 1, "floor": 0.35, "key": "d6-real_dark-1", "kind": "quality", "psnr_y_export": 40.945799, "ssim_y_export": 0.960551, "size_ratio": 1.322185909214133}
+{"content": "real_dark", "trial": 1, "floor": 0.35, "key": "d6-real_dark-1", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.35, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 1, "floor": 0.35, "key": "d6-real_dark-1", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.557, "ber": 0.4791666666666667, "exact": false}
+{"content": "real_dark", "trial": 1, "floor": 0.35, "key": "d6-real_dark-1", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.64, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 1, "floor": 0.35, "key": "d6-real_dark-1", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.153, "ber": 0.4166666666666667, "exact": false}
+{"content": "real_dark", "trial": 1, "floor": 0.35, "key": "d6-real_dark-1", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.96, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 1, "floor": 0.35, "key": "d6-real_dark-1", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.558, "ber": 0.5833333333333334, "exact": false}
+{"content": "real_dark", "trial": 1, "floor": 0.15, "key": "d6-real_dark-1", "kind": "quality", "psnr_y_export": 41.696999, "ssim_y_export": 0.973836, "size_ratio": 1.3463861863309137}
+{"content": "real_dark", "trial": 1, "floor": 0.15, "key": "d6-real_dark-1", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.179, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 1, "floor": 0.15, "key": "d6-real_dark-1", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.359, "ber": 0.4791666666666667, "exact": false}
+{"content": "real_dark", "trial": 1, "floor": 0.15, "key": "d6-real_dark-1", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.127, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 1, "floor": 0.15, "key": "d6-real_dark-1", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.395, "ber": 0.7083333333333334, "exact": false}
+{"content": "real_dark", "trial": 1, "floor": 0.15, "key": "d6-real_dark-1", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.915, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 1, "floor": 0.15, "key": "d6-real_dark-1", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.623, "ber": 0.4791666666666667, "exact": false}
+{"content": "real_dark", "trial": 1, "floor": 0.05, "key": "d6-real_dark-1", "kind": "quality", "psnr_y_export": 41.880464, "ssim_y_export": 0.976736, "size_ratio": 1.295748365914636}
+{"content": "real_dark", "trial": 1, "floor": 0.05, "key": "d6-real_dark-1", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.2, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 1, "floor": 0.05, "key": "d6-real_dark-1", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.52, "ber": 0.5, "exact": false}
+{"content": "real_dark", "trial": 1, "floor": 0.05, "key": "d6-real_dark-1", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.278, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 1, "floor": 0.05, "key": "d6-real_dark-1", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.356, "ber": 0.5, "exact": false}
+{"content": "real_dark", "trial": 1, "floor": 0.05, "key": "d6-real_dark-1", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.911, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 1, "floor": 0.05, "key": "d6-real_dark-1", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.796, "ber": 0.6041666666666666, "exact": false}
+{"content": "real_dark", "trial": 2, "floor": 0.35, "key": "d6-real_dark-2", "kind": "quality", "psnr_y_export": 40.948388, "ssim_y_export": 0.960545, "size_ratio": 1.324488689418356}
+{"content": "real_dark", "trial": 2, "floor": 0.35, "key": "d6-real_dark-2", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.741, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 2, "floor": 0.35, "key": "d6-real_dark-2", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.389, "ber": 0.4583333333333333, "exact": false}
+{"content": "real_dark", "trial": 2, "floor": 0.35, "key": "d6-real_dark-2", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.588, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 2, "floor": 0.35, "key": "d6-real_dark-2", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.094, "ber": 0.4375, "exact": false}
+{"content": "real_dark", "trial": 2, "floor": 0.35, "key": "d6-real_dark-2", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 6.003, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 2, "floor": 0.35, "key": "d6-real_dark-2", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.581, "ber": 0.5416666666666666, "exact": false}
+{"content": "real_dark", "trial": 2, "floor": 0.15, "key": "d6-real_dark-2", "kind": "quality", "psnr_y_export": 41.694087, "ssim_y_export": 0.973782, "size_ratio": 1.346359830115365}
+{"content": "real_dark", "trial": 2, "floor": 0.15, "key": "d6-real_dark-2", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.755, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 2, "floor": 0.15, "key": "d6-real_dark-2", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.656, "ber": 0.4791666666666667, "exact": false}
+{"content": "real_dark", "trial": 2, "floor": 0.15, "key": "d6-real_dark-2", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.647, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 2, "floor": 0.15, "key": "d6-real_dark-2", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.055, "ber": 0.4791666666666667, "exact": false}
+{"content": "real_dark", "trial": 2, "floor": 0.15, "key": "d6-real_dark-2", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.733, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 2, "floor": 0.15, "key": "d6-real_dark-2", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.628, "ber": 0.5208333333333334, "exact": false}
+{"content": "real_dark", "trial": 2, "floor": 0.05, "key": "d6-real_dark-2", "kind": "quality", "psnr_y_export": 41.877227, "ssim_y_export": 0.976676, "size_ratio": 1.2944855266724902}
+{"content": "real_dark", "trial": 2, "floor": 0.05, "key": "d6-real_dark-2", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.441, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 2, "floor": 0.05, "key": "d6-real_dark-2", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.452, "ber": 0.4375, "exact": false}
+{"content": "real_dark", "trial": 2, "floor": 0.05, "key": "d6-real_dark-2", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.646, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 2, "floor": 0.05, "key": "d6-real_dark-2", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.289, "ber": 0.4583333333333333, "exact": false}
+{"content": "real_dark", "trial": 2, "floor": 0.05, "key": "d6-real_dark-2", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.891, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 2, "floor": 0.05, "key": "d6-real_dark-2", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.621, "ber": 0.5416666666666666, "exact": false}
+{"content": "real_dark", "trial": 3, "floor": 0.35, "key": "d6-real_dark-3", "kind": "quality", "psnr_y_export": 40.950407, "ssim_y_export": 0.960561, "size_ratio": 1.3227634868520137}
+{"content": "real_dark", "trial": 3, "floor": 0.35, "key": "d6-real_dark-3", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.148, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 3, "floor": 0.35, "key": "d6-real_dark-3", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.132, "ber": 0.4791666666666667, "exact": false}
+{"content": "real_dark", "trial": 3, "floor": 0.35, "key": "d6-real_dark-3", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.826, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 3, "floor": 0.35, "key": "d6-real_dark-3", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.147, "ber": 0.4375, "exact": false}
+{"content": "real_dark", "trial": 3, "floor": 0.35, "key": "d6-real_dark-3", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.834, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 3, "floor": 0.35, "key": "d6-real_dark-3", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.313, "ber": 0.4583333333333333, "exact": false}
+{"content": "real_dark", "trial": 3, "floor": 0.15, "key": "d6-real_dark-3", "kind": "quality", "psnr_y_export": 41.694488, "ssim_y_export": 0.973787, "size_ratio": 1.3446180607849634}
+{"content": "real_dark", "trial": 3, "floor": 0.15, "key": "d6-real_dark-3", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.345, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 3, "floor": 0.15, "key": "d6-real_dark-3", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.333, "ber": 0.4791666666666667, "exact": false}
+{"content": "real_dark", "trial": 3, "floor": 0.15, "key": "d6-real_dark-3", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.428, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 3, "floor": 0.15, "key": "d6-real_dark-3", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.312, "ber": 0.4791666666666667, "exact": false}
+{"content": "real_dark", "trial": 3, "floor": 0.15, "key": "d6-real_dark-3", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.997, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 3, "floor": 0.15, "key": "d6-real_dark-3", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.115, "ber": 0.5416666666666666, "exact": false}
+{"content": "real_dark", "trial": 3, "floor": 0.05, "key": "d6-real_dark-3", "kind": "quality", "psnr_y_export": 41.874349, "ssim_y_export": 0.976672, "size_ratio": 1.2956158318021627}
+{"content": "real_dark", "trial": 3, "floor": 0.05, "key": "d6-real_dark-3", "kind": "marked", "transform": "x264_crf33", "detected": true, "mean_abs_z": 10.204, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 3, "floor": 0.05, "key": "d6-real_dark-3", "kind": "sham_wrong_key", "transform": "x264_crf33", "detected": false, "mean_abs_z": 3.328, "ber": 0.5208333333333334, "exact": false}
+{"content": "real_dark", "trial": 3, "floor": 0.05, "key": "d6-real_dark-3", "kind": "marked", "transform": "scale75_crf28", "detected": true, "mean_abs_z": 11.556, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 3, "floor": 0.05, "key": "d6-real_dark-3", "kind": "sham_wrong_key", "transform": "scale75_crf28", "detected": false, "mean_abs_z": 3.421, "ber": 0.3958333333333333, "exact": false}
+{"content": "real_dark", "trial": 3, "floor": 0.05, "key": "d6-real_dark-3", "kind": "marked", "transform": "x264_crf36", "detected": true, "mean_abs_z": 5.828, "ber": 0.0, "exact": true}
+{"content": "real_dark", "trial": 3, "floor": 0.05, "key": "d6-real_dark-3", "kind": "sham_wrong_key", "transform": "x264_crf36", "detected": false, "mean_abs_z": 3.413, "ber": 0.4583333333333333, "exact": false}
