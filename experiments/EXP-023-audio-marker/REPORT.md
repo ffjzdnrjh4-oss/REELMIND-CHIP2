@@ -16,3 +16,5 @@ H_A1 supported (9/9, 9/9). H_A2 supported (9/9 for all four). H_A3: the weakest 
 
 ## Limits
 One recording, three segments, 14-s clips (the payload needs ≈ 10.4 s of audio); mono; generic codecs; **SNR 13–19 dB is probably audible** as faint band-limited noise on quiet passages (the amplitude rule follows local loudness but this is untested by listening); a **replaced audio track removes the marker entirely** (common on Reels with library audio). No claim about any platform.
+
+> **Correction (see EXP-025):** the SNR column above was biased by host clipping in the embedder; host-to-watermark SNR at -12/-16/-20 dB strength is about 13.5/17.5/21.5 dB. Recovery counts are unaffected in kind (ceiling).

@@ -1,0 +1,63 @@
+{
+ "cells": {
+  "-20": {
+   "none": "9/9",
+   "aac_48k": "9/9",
+   "aac_24k_22k05": "9/9",
+   "mp3_128k": "9/9",
+   "resample_16k": "9/9",
+   "trim_0.3s": "9/9"
+  },
+  "-26": {
+   "none": "8/9",
+   "aac_48k": "8/9",
+   "aac_24k_22k05": "8/9",
+   "mp3_128k": "8/9",
+   "resample_16k": "8/9",
+   "trim_0.3s": "8/9"
+  },
+  "-30": {
+   "none": "2/9",
+   "aac_48k": "3/9",
+   "aac_24k_22k05": "2/9",
+   "mp3_128k": "2/9",
+   "resample_16k": "2/9",
+   "trim_0.3s": "4/9"
+  },
+  "-34": {
+   "none": "0/9",
+   "aac_48k": "0/9",
+   "aac_24k_22k05": "0/9",
+   "mp3_128k": "0/9",
+   "resample_16k": "0/9",
+   "trim_0.3s": "0/9"
+  }
+ },
+ "snr": {
+  "-20": 21.48,
+  "-26": 27.48,
+  "-30": 31.48,
+  "-34": 35.48
+ },
+ "tests": {
+  "H_A1": {
+   "none": 8,
+   "aac_48k": 8,
+   "aac_24k_22k05": 8,
+   "mp3_128k": 8,
+   "resample_16k": 8,
+   "trim_0.3s": 8,
+   "supported": true
+  },
+  "H_A2_lowest_strength_ok_on_all": -26,
+  "H_A2_snr_at_that_strength": 27.48,
+  "control_unmarked": {
+   "decodes": 36,
+   "false_detections": 0
+  },
+  "sham_wrong_key": {
+   "decodes": 216,
+   "false_detections": 0
+  }
+ }
+}
