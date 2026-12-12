@@ -1,0 +1,27 @@
+{
+  "id": "EXP-008",
+  "title": "Content signature (Architecture C prototype): robustness to re-encoding vs discrimination between contents",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "Local engineering only. Says nothing about H3-H5. A signature is NOT a marker: Instagram documents audio/visual matching for originality (META-011); this experiment only measures our own fingerprints.",
+  "source": {"sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false},
+  "contents": "12 non-overlapping 3.0 s segments of the user video starting at 0,3,...,33 s (all from ONE video with a consistent monochrome style: a hard discrimination test, not representative of a diverse catalogue)",
+  "visual": {"sample_every_s": 0.5, "hash": "63-bit 32x32 DCT low-8x8 median hash (reelmind_chip.signature.frame_hash)", "reference": "CRF-18 export of the segment at 1280x720 / 30 fps"},
+  "visual_transforms": ["x264_crf33", "scale75_crf28", "fps_24", "crop_5_3", "scale_0.5_crf23", "combo_scale_fps_crf28"],
+  "audio": {"sr": 8000, "fingerprint": "33-band spectral-difference bits (reelmind_chip.signature.audio_fingerprint)", "reference": "original segment audio (AAC 48 kHz stereo -> mono 8 kHz)"},
+  "audio_transforms": [
+    {"name": "aac_48k", "args": ["-c:a", "aac", "-b:a", "48k"]},
+    {"name": "aac_24k_22k05", "args": ["-c:a", "aac", "-b:a", "24k", "-ar", "22050"]},
+    {"name": "volume_0.5", "args": ["-af", "volume=0.5", "-c:a", "aac", "-b:a", "96k"]},
+    {"name": "volume_2_clip", "args": ["-af", "volume=2.0", "-c:a", "aac", "-b:a", "96k"]}
+  ],
+  "marker_interaction": "visual signature of the marked CRF-18 export (SS alpha 8, FEC, mask floor 0.05, new keys) vs the unmarked export",
+  "metrics": ["distance (mean Hamming over aligned samples) for same-content pairs (original vs transformed) and different-content pairs (transformed segment i vs original segment j != i)", "AUC = P(same distance < different distance)", "max same / min different", "fraction of transformed clips whose content_id28 equals the original's"],
+  "hypotheses": {
+    "H_S1": "Visual signature separates same from different content under every visual transform: AUC >= 0.95 for each transform.",
+    "H_S2": "Audio fingerprint separates same from different content under every audio transform: AUC >= 0.95 for each.",
+    "H_S3": "The embedded marker does not change the visual signature materially: mean distance(marked, unmarked) <= the smallest same-content mean distance among visual transforms.",
+    "H_S4": "content_id28 derived by hashing the signature is NOT stable under re-encoding (descriptive: reports equality fraction; expected low, which would imply the registry must use nearest-neighbour matching, not exact id equality)."
+  },
+  "stop_rules": "Single run, no tuning of hash parameters after seeing results.",
+  "known_limitations": ["One video; 12 contents; same visual style", "Time-aligned comparison only (no offset search)", "Local fingerprints, not Instagram's matching system", "AUC from 12 positives and 132 negatives per transform: coarse"]
+}
