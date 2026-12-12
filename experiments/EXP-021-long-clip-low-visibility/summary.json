@@ -1,0 +1,132 @@
+{
+ "cells": {
+  "mid-n10-a4.0": {
+   "abr_720w_400k": {
+    "exact": "6/6",
+    "mean_abs_z": 4.83
+   },
+   "abr_540w_400k": {
+    "exact": "3/6",
+    "mean_abs_z": 3.71
+   },
+   "abr_360w_400k": {
+    "exact": "0/6",
+    "mean_abs_z": 3.31
+   },
+   "x264_crf36": {
+    "exact": "3/6",
+    "mean_abs_z": 4.02
+   }
+  },
+  "mid-n2-a7.18": {
+   "abr_720w_400k": {
+    "exact": "6/6",
+    "mean_abs_z": 5.39
+   },
+   "abr_540w_400k": {
+    "exact": "3/6",
+    "mean_abs_z": 4.39
+   },
+   "abr_360w_400k": {
+    "exact": "0/6",
+    "mean_abs_z": 3.77
+   },
+   "x264_crf36": {
+    "exact": "1/6",
+    "mean_abs_z": 3.81
+   }
+  },
+  "mid-n10-a2.8": {
+   "abr_720w_400k": {
+    "exact": "0/6",
+    "mean_abs_z": 3.5
+   },
+   "abr_540w_400k": {
+    "exact": "0/6",
+    "mean_abs_z": 3.07
+   },
+   "abr_360w_400k": {
+    "exact": "0/6",
+    "mean_abs_z": 2.96
+   },
+   "x264_crf36": {
+    "exact": "1/6",
+    "mean_abs_z": 3.17
+   }
+  },
+  "mid-n2-a5.02": {
+   "abr_720w_400k": {
+    "exact": "1/6",
+    "mean_abs_z": 3.84
+   },
+   "abr_540w_400k": {
+    "exact": "0/6",
+    "mean_abs_z": 3.29
+   },
+   "abr_360w_400k": {
+    "exact": "0/6",
+    "mean_abs_z": 3.24
+   },
+   "x264_crf36": {
+    "exact": "0/6",
+    "mean_abs_z": 3.27
+   }
+  }
+ },
+ "tests": {
+  "H_V1": {
+   "n2": 10,
+   "n10": 12,
+   "supported": false
+  },
+  "H_V2": {
+   "n2_V0.35": 1,
+   "n10_V0.35": 1,
+   "supported": false
+  },
+  "control_unmarked": {
+   "decodes": 16,
+   "false_detections": 0
+  },
+  "sham_wrong_key": {
+   "decodes": 96,
+   "false_detections": 0
+  }
+ },
+ "quality": {
+  "mid-n10-a4.0": {
+   "psnr_y": 48.1,
+   "ssim_y": 0.9916,
+   "size": 1.115,
+   "V_rel": 0.5,
+   "pooled_exact": "12/24"
+  },
+  "mid-n2-a7.18": {
+   "psnr_y": 48.97,
+   "ssim_y": 0.9927,
+   "size": 1.089,
+   "V_rel": 0.501,
+   "pooled_exact": "10/24"
+  },
+  "mid-n10-a2.8": {
+   "psnr_y": 49.51,
+   "ssim_y": 0.9933,
+   "size": 1.051,
+   "V_rel": 0.35,
+   "pooled_exact": "1/24"
+  },
+  "mid-n2-a5.02": {
+   "psnr_y": 49.94,
+   "ssim_y": 0.9937,
+   "size": 1.041,
+   "V_rel": 0.35,
+   "pooled_exact": "1/24"
+  }
+ },
+ "pooled": {
+  "mid-n10-a4.0": 12,
+  "mid-n2-a7.18": 10,
+  "mid-n10-a2.8": 1,
+  "mid-n2-a5.02": 1
+ }
+}

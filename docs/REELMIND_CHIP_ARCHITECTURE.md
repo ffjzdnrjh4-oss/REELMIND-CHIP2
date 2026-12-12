@@ -28,7 +28,9 @@ B3 (neural, Video Seal-class) is literature-only (WM-001/002): not installed; a 
 2. Strength can be lowered on long clips: alpha 5-6 on 12-s clips passes 720w/540w@400k (EXP-014); PSNR_Y 47-49 dB, SSIM_Y 0.990-0.993, size +7..17 %.
 3. Geometry: the detector needs the exact block grid; a signed (pad/crop) alignment search with one CRC test recovers offsets up to 21 px (84/84, EXP-012); a scale mismatch of 0.3 % already destroys recovery, so the delivered frame must be rescaled to the exact marked canvas.
 4. Preflight autotune (`tune.py`) chooses (alpha, floor) per video; it is exactly as protective as the harshest profile in its list (EXP-011/015/016) and returns 'unsafe' for content that cannot carry the mark (3-s smooth/noisy content; 12-s gradients become markable at alpha 8 / floor 0.35 at 3x size).
-5. False-positive control: CRC-16 + version rule, 9/20M Gaussian-null trials (EXP-009); empirical 0 in several hundred control decodes per experiment.
+5. Band/position count (EXP-017..021): at equal PSNR/SSIM, 2-4 first positions survive starved delivery of 3-s clips far better than 10 (EXP-017/019: 26/36 vs 13/36 at equal proxy visibility); on landscape/synthetic content under CRF the benefit is mostly quality/size (EXP-020); on 12-s clips at lower strength there is no advantage (EXP-021). Lower-frequency bands raise |z| but also visibility, and near-DC positions fail through host interference (|z| is not a recoverability proxy).
+6. Identification: registry nearest-neighbour matching on content signatures (`registry.py`; EXP-022: 216/216 correct, 215/216 unregistered rejected; in-sample, one video).
+7. False-positive control: CRC-16 + version rule, 9/20M Gaussian-null trials (EXP-009); empirical 0 in several hundred control decodes per experiment.
 
 ## Costs and limits (observed)
 Marked CRF-18 export is 1.2-1.4x the unmarked size; export PSNR_Y 40-45 dB; imperceptibility is **not** established (no human test, no VMAF; Video Seal's authors state PSNR/SSIM/VMAF do not capture video artifacts). One real source video. Failure boundaries: CRF36 at low alpha, 360x640@400k, smooth content, unknown geometry.
