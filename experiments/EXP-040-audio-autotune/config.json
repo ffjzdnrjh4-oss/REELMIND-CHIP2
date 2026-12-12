@@ -1,0 +1,34 @@
+{
+  "id": "EXP-040",
+  "title": "Audio marker level policy: fixed levels vs closed-loop per-host autotune, evaluated on 13 NEW hosts and held-out transforms",
+  "status": "pre-registered (committed before the first run)",
+  "evidence_scope": "local lab, H0-H2 with our own v2 detector (non-coherent sync, whitened), generic ffmpeg codecs; audibility only by unvalidated proxies; H3-H5 NOT TESTED",
+  "motivation": "EXP-036: the v2 detector decodes 6 of 7 hosts at -44 dB through every codec, but the stationary pink-noise host fails at every level <= -38 dB, i.e. the level a host needs depends on the host. A fixed level is either too loud for easy hosts or too weak for noise-like hosts. This experiment measures a full host x level x transform table on 13 hosts NOT used before, then evaluates level policies offline on identical decodes (no policy parameter is fitted on these hosts).",
+  "hosts": {
+    "dir": "/tmp/aud_corpus2 (built by make_hosts.py; local only)",
+    "real": ["user_c (user's own video, 24.8 s+14 s)", "speech_c (speech corpus, 27.5 s+14 s)", "bbb_loop (Big Buck Bunny soundtrack, 5.3 s looped)"],
+    "synthetic": ["flite_kal", "flite_awb", "flite_rms", "flite_slt2", "babble (4 TTS voices)", "speech_noise (speech_a + pink at -10 dB)", "brown", "white", "music_synth", "crowd"],
+    "caveat": "10 of 13 hosts are synthetic; they widen the host-statistics range (stationary noise, babble, percussive music, TTS) but are not independent real recordings"
+  },
+  "marker": {"fs": 48000, "beta": 0.0, "sync": "noncoherent", "whitened": true, "key_prefix": "exp040", "content_id_seed": 40},
+  "levels_db": [-64, -60, -56, -52, -48, -44, -40, -36, -32, -28, -24, -20],
+  "panel_transforms": ["aac64", "aac32", "mp3_64"],
+  "heldout_transforms": ["aac128", "opus24", "loudnorm_aac64", "noise20_aac64", "echo_aac64", "phone_aac32", "delay0p7"],
+  "controls": {"unmarked_true_key": ["aac64", "aac32", "mp3_64"], "marked_wrong_key": {"levels_db": [-44, -32], "transforms": ["aac64"]}},
+  "policies": {
+    "fixed": [-44, -38, -32, -26],
+    "autotune": "L* = lowest grid level at which ALL panel transforms decode exactly; policy level = L* + margin, margin in {0, 4, 8} dB (rounded up to the grid); if no grid level passes the host is flagged UNSUITABLE and policy level = -20 (loudest grid level)",
+    "oracle": "lowest grid level at which every held-out transform decodes exactly (reference only; uses the test data)"
+  },
+  "metrics": ["held-out exact recovery per policy (pooled over hosts x 7 held-out transforms)", "mean and per-host policy level (dB)", "audibility proxies at the policy level: fraction of TF cells above mask, NMR p95, A-weighted SNR (unvalidated)", "number of hosts flagged UNSUITABLE", "false detections in controls"],
+  "hypotheses": {
+    "H_T1": "Autotune (margin 4 dB) held-out recovery >= 90% pooled over 13 hosts x 7 transforms AND exceeds fixed -44 dB by >= 10 percentage points.",
+    "H_T2": "Quietness: the mean policy level of autotune (margin 4 dB), over hosts that are not flagged, is <= -40 dB (quieter than fixed -38) and its held-out recovery on those hosts is >= that of fixed -38.",
+    "H_T3": "Noise-like hosts (brown, white, crowd, speech_noise, babble): fixed -44 recovers < 50% of their held-out cells (expected), and autotune either flags them UNSUITABLE or raises the level so that held-out recovery >= 80%.",
+    "H_T4": "Autotune with margin 0 loses >= 5 percentage points of held-out recovery relative to margin 4 (evidence that a margin is needed for held-out conditions).",
+    "H_T5": "Controls: 0 false detections (unmarked with true key; marked with wrong key).",
+    "H_T6": "Descriptive: monotonicity. For each host x transform, the fraction of (level pairs) where a higher level decodes but a lower one does not vs the reverse; reports whether 'lowest passing level' is a stable summary."
+  },
+  "decision_rule": "If H_T1 and H_T5 hold, the CLI default for --audio-db becomes 'auto' (closed-loop level search with margin 4 dB; refuse and say so when the host is UNSUITABLE); otherwise keep a fixed default of -38 dB and document the failure.",
+  "limits": ["13 hosts, 10 synthetic", "14 s excerpts, single run, generic ffmpeg codecs", "autotune uses the same detector it is judged by (a lab protocol; nothing about audibility is established)"]
+}
