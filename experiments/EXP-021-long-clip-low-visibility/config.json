@@ -1,0 +1,94 @@
+{
+ "id": "EXP-021",
+ "title": "12-s clips at reduced visibility proxy: mid n_pos 2 vs 10 at V_rel 0.5 and 0.35",
+ "preregistered_before_any_run": true,
+ "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+ "motivation": "EXP-014: 12-s clips carry alpha 5-6 (n_pos 10). EXP-019/020: at equal proxy visibility n_pos 2 is at least as robust. Combine: can a 12-s clip carry a mark at half or a third of the reference proxy visibility, and does n_pos 2 extend the range over n_pos 10?",
+ "source": {
+  "sha256_prefix": "cc81f9d97e96230f",
+  "stored_in_repo": false
+ },
+ "contents": {
+  "real_portrait": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "user video from 24 s, crop=405:720 centre, scale=1080:1920 bicubic, first D seconds"
+  },
+  "real_portrait_b": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "user video from 8 s (different scene), crop=405:720 centre, scale 1080:1920 bicubic, first 3 s"
+  }
+ },
+ "durations_s": [
+  12
+ ],
+ "export": {
+  "codec": "libx264",
+  "crf": 18,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "ss_base": {
+  "n_pos": 10,
+  "masking": true,
+  "temporal": "static",
+  "fec": true
+ },
+ "conditions": [
+  {
+   "band": "mid",
+   "n_pos": 10,
+   "alpha": 4.0,
+   "floor": 0.05
+  },
+  {
+   "band": "mid",
+   "n_pos": 2,
+   "alpha": 7.18,
+   "floor": 0.05
+  },
+  {
+   "band": "mid",
+   "n_pos": 10,
+   "alpha": 2.8,
+   "floor": 0.05
+  },
+  {
+   "band": "mid",
+   "n_pos": 2,
+   "alpha": 5.02,
+   "floor": 0.05
+  }
+ ],
+ "transforms": [
+  "abr_720w_400k",
+  "abr_540w_400k",
+  "abr_360w_400k",
+  "x264_crf36"
+ ],
+ "trials_per_content": 3,
+ "seed": 21021,
+ "key_prefix": "d21",
+ "hypotheses": {
+  "H_V1": "At V_rel 0.5, mid n_pos 2 recovers at least 4 more files than mid n_pos 10, pooled over 4 transforms (24 files per arm).",
+  "H_V2": "At V_rel 0.35, mid n_pos 2 recovers at least 12 of 24 files (descriptive feasibility threshold for a third of the reference proxy visibility).",
+  "H_V3": "Descriptive: PSNR_Y, SSIM_Y, size and per-transform recovery per arm."
+ },
+ "controls": "wrong-key decode on every marked file; unmarked export of each content x duration through each transform decoded with 2 keys.",
+ "stop_rules": "Single run; no re-tuning.",
+ "known_limitations": [
+  "2 contents from one video",
+  "12-s clips only",
+  "V is an unvalidated analytic proxy",
+  "generic x264 ABR",
+  "n=6 files per cell",
+  "local only"
+ ],
+ "energy": "V_rel = 0.5 (alpha 4.0 n10; 7.18 n2) and 0.35 (2.8 n10; 5.02 n2)",
+ "visibility_proxy": "V = sqrt(sum_j (alpha/Q_j)^2) with Q the JPEG luminance quantisation table entry at each used DCT position (u,v), normalised to V of the EXP-017 reference arm (mid, n_pos 10, alpha 8) = 1. An analytic ASSUMPTION-LEVEL proxy for contrast sensitivity; not validated against human viewers. Masking gain not included."
+}
