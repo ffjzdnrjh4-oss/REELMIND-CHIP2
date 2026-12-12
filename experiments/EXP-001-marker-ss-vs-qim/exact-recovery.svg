@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="monospace" font-size="11"><rect width="100%" height="100%" fill="#05070d"/>
+<text x="50" y="20" fill="#cfe3ff">EXP-001 exact recovery by transform (bars) with Wilson 95% interval; n per bar in labels</text>
+<rect x="54.0" y="40.0" width="29.3" height="250.0" fill="#2f7bff"/>
+<line x1="68.7" x2="68.7" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="68.7" y="302" fill="#2f7bff" text-anchor="middle">16/16</text>
+<rect x="87.3" y="40.0" width="29.3" height="250.0" fill="#ffc24d"/>
+<line x1="102.0" x2="102.0" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="102.0" y="313" fill="#ffc24d" text-anchor="middle">16/16</text>
+<text x="90.0" y="335" fill="#8d99ad" text-anchor="middle" transform="rotate(-18 90.0 335)">none</text>
+<rect x="134.0" y="40.0" width="29.3" height="250.0" fill="#2f7bff"/>
+<line x1="148.7" x2="148.7" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="148.7" y="302" fill="#2f7bff" text-anchor="middle">16/16</text>
+<rect x="167.3" y="40.0" width="29.3" height="250.0" fill="#ffc24d"/>
+<line x1="182.0" x2="182.0" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="182.0" y="313" fill="#ffc24d" text-anchor="middle">16/16</text>
+<text x="170.0" y="335" fill="#8d99ad" text-anchor="middle" transform="rotate(-18 170.0 335)">x264_crf23</text>
+<rect x="214.0" y="40.0" width="29.3" height="250.0" fill="#2f7bff"/>
+<line x1="228.7" x2="228.7" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="228.7" y="302" fill="#2f7bff" text-anchor="middle">16/16</text>
+<rect x="247.3" y="40.0" width="29.3" height="250.0" fill="#ffc24d"/>
+<line x1="262.0" x2="262.0" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="262.0" y="313" fill="#ffc24d" text-anchor="middle">16/16</text>
+<text x="250.0" y="335" fill="#8d99ad" text-anchor="middle" transform="rotate(-18 250.0 335)">x264_crf28</text>
+<rect x="294.0" y="40.0" width="29.3" height="250.0" fill="#2f7bff"/>
+<line x1="308.7" x2="308.7" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="308.7" y="302" fill="#2f7bff" text-anchor="middle">16/16</text>
+<rect x="327.3" y="165.0" width="29.3" height="125.0" fill="#ffc24d"/>
+<line x1="342.0" x2="342.0" y1="110.0" y2="220.0" stroke="#fff"/>
+<text x="342.0" y="313" fill="#ffc24d" text-anchor="middle">8/16</text>
+<text x="330.0" y="335" fill="#8d99ad" text-anchor="middle" transform="rotate(-18 330.0 335)">x264_crf33</text>
+<rect x="374.0" y="40.0" width="29.3" height="250.0" fill="#2f7bff"/>
+<line x1="388.7" x2="388.7" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="388.7" y="302" fill="#2f7bff" text-anchor="middle">16/16</text>
+<rect x="407.3" y="40.0" width="29.3" height="250.0" fill="#ffc24d"/>
+<line x1="422.0" x2="422.0" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="422.0" y="313" fill="#ffc24d" text-anchor="middle">16/16</text>
+<text x="410.0" y="335" fill="#8d99ad" text-anchor="middle" transform="rotate(-18 410.0 335)">x264_crf28_twice</text>
+<rect x="454.0" y="40.0" width="29.3" height="250.0" fill="#2f7bff"/>
+<line x1="468.7" x2="468.7" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="468.7" y="302" fill="#2f7bff" text-anchor="middle">16/16</text>
+<rect x="487.3" y="40.0" width="29.3" height="250.0" fill="#ffc24d"/>
+<line x1="502.0" x2="502.0" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="502.0" y="313" fill="#ffc24d" text-anchor="middle">16/16</text>
+<text x="490.0" y="335" fill="#8d99ad" text-anchor="middle" transform="rotate(-18 490.0 335)">x265_crf28</text>
+<rect x="534.0" y="40.0" width="29.3" height="250.0" fill="#2f7bff"/>
+<line x1="548.7" x2="548.7" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="548.7" y="302" fill="#2f7bff" text-anchor="middle">16/16</text>
+<rect x="567.3" y="40.0" width="29.3" height="250.0" fill="#ffc24d"/>
+<line x1="582.0" x2="582.0" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="582.0" y="313" fill="#ffc24d" text-anchor="middle">16/16</text>
+<text x="570.0" y="335" fill="#8d99ad" text-anchor="middle" transform="rotate(-18 570.0 335)">scale_0.75</text>
+<rect x="614.0" y="40.0" width="29.3" height="250.0" fill="#2f7bff"/>
+<line x1="628.7" x2="628.7" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="628.7" y="302" fill="#2f7bff" text-anchor="middle">16/16</text>
+<rect x="647.3" y="40.0" width="29.3" height="250.0" fill="#ffc24d"/>
+<line x1="662.0" x2="662.0" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="662.0" y="313" fill="#ffc24d" text-anchor="middle">16/16</text>
+<text x="650.0" y="335" fill="#8d99ad" text-anchor="middle" transform="rotate(-18 650.0 335)">fps_24</text>
+<rect x="694.0" y="40.0" width="29.3" height="250.0" fill="#2f7bff"/>
+<line x1="708.7" x2="708.7" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="708.7" y="302" fill="#2f7bff" text-anchor="middle">16/16</text>
+<rect x="727.3" y="40.0" width="29.3" height="250.0" fill="#ffc24d"/>
+<line x1="742.0" x2="742.0" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="742.0" y="313" fill="#ffc24d" text-anchor="middle">16/16</text>
+<text x="730.0" y="335" fill="#8d99ad" text-anchor="middle" transform="rotate(-18 730.0 335)">crop_5_3</text>
+<rect x="774.0" y="40.0" width="29.3" height="250.0" fill="#2f7bff"/>
+<line x1="788.7" x2="788.7" y1="40.0" y2="88.5" stroke="#fff"/>
+<text x="788.7" y="302" fill="#2f7bff" text-anchor="middle">16/16</text>
+<rect x="807.3" y="290.0" width="29.3" height="0.0" fill="#ffc24d"/>
+<line x1="822.0" x2="822.0" y1="241.5" y2="290.0" stroke="#fff"/>
+<text x="822.0" y="313" fill="#ffc24d" text-anchor="middle">0/16</text>
+<text x="810.0" y="335" fill="#8d99ad" text-anchor="middle" transform="rotate(-18 810.0 335)">combo_scale_fps_crf28</text>
+<rect x="730" y="12" width="10" height="10" fill="#2f7bff"/><text x="746" y="21" fill="#cfe3ff">ss (strength 8)</text>
+<rect x="730" y="28" width="10" height="10" fill="#ffc24d"/><text x="746" y="37" fill="#cfe3ff">qim (strength 24)</text>
+</svg>

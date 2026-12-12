@@ -17,6 +17,8 @@ A proposed hidden textual marker or “chip” that directly instructs Instagram
 - [Experiment template](experiments/EXPERIMENT_TEMPLATE.md)
 - [Source register](research/SOURCE_REGISTER.md)
 - [Security policy](SECURITY.md)
+- [HANDOFF](HANDOFF.md) — current state and next steps.
+- [Project audit](docs/PROJECT_RESEARCH_AUDIT.md), [Marker spec](docs/MARKER_SPECIFICATION.md), [Validation report](docs/VALIDATION_REPORT.md), [Experiment protocol](docs/EXPERIMENT_PROTOCOL.md), [Competing architectures](docs/COMPETING_ARCHITECTURES.md)
 
 ## Principles
 1. Measure before claiming.
