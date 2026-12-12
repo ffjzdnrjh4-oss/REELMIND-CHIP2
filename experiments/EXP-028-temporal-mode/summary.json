@@ -1,0 +1,80 @@
+{
+ "cells": {
+  "static": {
+   "abr_720w_400k": {
+    "exact": "7/8",
+    "ber": 0.018,
+    "mean_abs_z": 4.58
+   },
+   "abr_540w_400k": {
+    "exact": "3/8",
+    "ber": 0.115,
+    "mean_abs_z": 4.07
+   },
+   "x264_crf36": {
+    "exact": "7/8",
+    "ber": 0.003,
+    "mean_abs_z": 4.65
+   },
+   "fps24_crf28": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 16.81
+   }
+  },
+  "pn": {
+   "abr_720w_400k": {
+    "exact": "7/8",
+    "ber": 0.008,
+    "mean_abs_z": 1.32
+   },
+   "abr_540w_400k": {
+    "exact": "6/8",
+    "ber": 0.062,
+    "mean_abs_z": 1.26
+   },
+   "x264_crf36": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 1.54
+   },
+   "fps24_crf28": {
+    "exact": "3/8",
+    "ber": 0.208,
+    "mean_abs_z": 1.59
+   }
+  }
+ },
+ "tests": {
+  "H_T1": {
+   "pn": 21,
+   "static": 17,
+   "supported": false
+  },
+  "H_T2": {
+   "pn_fps24": 3,
+   "static_fps24": 8,
+   "supported": false
+  },
+  "control_unmarked": {
+   "decodes": 16,
+   "false_detections": 0
+  },
+  "sham_wrong_key": {
+   "decodes": 64,
+   "false_detections": 0
+  }
+ },
+ "quality": {
+  "static": {
+   "psnr_y": 44.3,
+   "ssim_y": 0.983,
+   "size": 1.408
+  },
+  "pn": {
+   "psnr_y": 44.24,
+   "ssim_y": 0.983,
+   "size": 1.499
+  }
+ }
+}
