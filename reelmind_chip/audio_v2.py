@@ -259,6 +259,19 @@ def symbol_stats(y, fs, key, beta=0.0, whiten=True, sym_s=0.09, max_lag_s=2.0, e
     return (zsum[0], best[0], best[1], zsum[1:]) if decoy_keys else (zsum[0], best[0], best[1])
 
 
+def null_z(y, fs, key, n=6, **kw):
+    """Selection-matched null statistics: z vectors of n decoy keys, each with ITS OWN full synchronisation search (symbol_stats). The true-key z is
+    taken at the lag that maximises a statistic over many candidate lags, which inflates its null rms (measured x1.10-1.29, mean 1.18, EXP-039,
+    unmarked files); decoys evaluated at the true key's lag do NOT share that inflation and understate the null scale. Use these for sigma_null
+    in closed-set tests and fusion weights. Costs about n times one decode."""
+    out = []
+    for i in range(n):
+        z = symbol_stats(y, fs, f"{key}|nulldecoy{i}", **kw)[0]
+        if z is not None:
+            out.append(z)
+    return out
+
+
 def decode_z(z):
     bits = fec.decode_soft(-np.asarray(z))
     u = payload.unpack(bits)

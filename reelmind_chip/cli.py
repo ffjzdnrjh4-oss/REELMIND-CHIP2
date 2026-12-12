@@ -159,10 +159,9 @@ def detect_joint(path, key, strength, floor, canvas=None, n_pos=10, band="mid", 
     if info["audio"]:
         x = signature.audio_pcm(path, sr=AUDIO_FS).astype("float32")
         if len(x) >= audio_v2.layout_len(AUDIO_FS, 0.09)[1]:
-            dk = tuple(f"{key}|decoy{i}" for i in range(n_decoy))
-            z, alag, _, zd = audio_v2.symbol_stats(x, AUDIO_FS, key, 0.0, True, decoy_keys=dk)
-            if z is not None:
-                za, sa = np.asarray(z, dtype=np.float64), cs.calibrated_sigma(zd)
+            z, alag, _ = audio_v2.symbol_stats(x, AUDIO_FS, key, 0.0, True)
+            if z is not None:                                  # selection-matched null (EXP-039): decoy keys run their OWN sync search
+                za, sa = np.asarray(z, dtype=np.float64), cs.calibrated_sigma(audio_v2.null_z(x, AUDIO_FS, key, 4))
     bits, ok, cid, ws = fusion.decode_blind([zv, za], [sv, sa])
     res = {"joint": {"detected": bool(ok), "content_id": int(cid) if ok else None, "weights": {"video": round(ws[0], 3), "audio": round(ws[1], 3)}},
            "video": {"detected": bool(payload.unpack(fec.decode_soft(-zv))["crc_ok"]), "sigma_null": round(sv, 2)},
