@@ -1,0 +1,77 @@
+{
+ "id": "EXP-014",
+ "title": "Lower strength on 12-s clips (duration-aware strength)",
+ "preregistered_before_any_run": true,
+ "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+ "motivation": "EXP-013: evidence accumulates ~sqrt(frames); a 12-s clip at alpha 8 recovered 8/8 at 720w@400k and 540w@400k. If so, a lower alpha (less visible) should suffice on long clips. Test alpha 4/5/6 at 12 s with the same sources as EXP-013.",
+ "source": {
+  "sha256_prefix": "cc81f9d97e96230f",
+  "stored_in_repo": false
+ },
+ "contents": {
+  "real_portrait": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "user video from 24 s, crop=405:720 centre, scale=1080:1920 bicubic, first D seconds"
+  },
+  "real_portrait_inv": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "same, then negate"
+  }
+ },
+ "durations_s": [
+  12
+ ],
+ "export": {
+  "codec": "libx264",
+  "crf": 18,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "ss_base": {
+  "n_pos": 10,
+  "masking": true,
+  "temporal": "static",
+  "fec": true
+ },
+ "conditions": [
+  {
+   "alpha": 4,
+   "floor": 0.05
+  },
+  {
+   "alpha": 5,
+   "floor": 0.05
+  },
+  {
+   "alpha": 6,
+   "floor": 0.05
+  }
+ ],
+ "transforms": [
+  "abr_720w_800k",
+  "abr_720w_400k",
+  "abr_540w_400k"
+ ],
+ "trials_per_content": 4,
+ "seed": 14014,
+ "key_prefix": "d14",
+ "hypotheses": {
+  "H_E1": "alpha 6 at 12 s recovers >= 7/8 at abr_720w_800k AND >= 6/8 at abr_720w_400k.",
+  "H_E2": "alpha 4 at 12 s recovers <= 4/8 at abr_720w_400k (a lower bound exists; descriptive limit).",
+  "H_E3": "Descriptive: PSNR_Y, SSIM_Y and size of alpha 4/5/6 versus alpha 8 at 12 s from EXP-013 (SSIM_Y 0.9859, size 1.257)."
+ },
+ "controls": "wrong-key decode on every marked file; unmarked export of each content x duration through each transform decoded with 2 keys.",
+ "stop_rules": "Single run; no re-tuning.",
+ "known_limitations": [
+  "same source segment as EXP-013 (24-36 s), one source video",
+  "generic x264 ABR",
+  "n=8 per cell",
+  "local only"
+ ]
+}
