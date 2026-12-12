@@ -1,0 +1,27 @@
+{
+  "id": "EXP-026",
+  "title": "Multimodal marker (same registry id in video and audio): recovery per channel and union under delivery scenarios, including audio replacement",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 (local, own detectors). H3/H4/H5 NOT TESTED. Audibility and visibility are NOT tested.",
+  "source": {"sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false},
+  "design": {
+    "contents": {"real_portrait": {"ss": 24}, "real_portrait_b": {"ss": 8}}, "canvas": [1080, 1920], "clip_s": 14, "trials_per_content": 3, "seed": 26026, "key_prefix": "d26",
+    "video_marker": {"alpha": 6, "floor": 0.05, "n_pos": 10, "fec": true}, "audio_marker_db": -26,
+    "scenarios": {
+      "S1_abr540_400k_aac64": {"video": "abr_540w_400k", "audio": "aac_64k"},
+      "S2_abr360_400k_aac64": {"video": "abr_360w_400k", "audio": "aac_64k"},
+      "S3_crf38_aac64": {"video": "x264_crf38", "audio": "aac_64k"},
+      "S4_abr540_400k_audio_replaced": {"video": "abr_540w_400k", "audio": "replaced"},
+      "S5_abr360_400k_audio_replaced": {"video": "abr_360w_400k", "audio": "replaced"}
+    },
+    "replacement_audio": "unrelated pink noise 14 s, AAC 64k (stands for a library track)"
+  },
+  "hypotheses": {
+    "H_M1": "S2: audio recovers >= 5/6 files while video recovers <= 3/6 (the audio channel rescues a video-starved delivery).",
+    "H_M2": "S4: video recovers >= 5/6, audio detects 0/6 (audio replacement kills the audio marker but not the video one).",
+    "H_M3": "Descriptive: per scenario video, audio, union (either channel recovers the exact id) and the count of files where both channels detect but disagree on the id (must be 0)."
+  },
+  "controls": "unmarked source through S1 with 2 keys on both channels; wrong-key decode of every marked file on both channels.",
+  "stop_rules": "Single run; no re-tuning.",
+  "known_limitations": ["one source video; 14-s clips", "same key for both channels (a design choice)", "generic ffmpeg", "no audibility/visibility test", "audio replacement simulated by pink noise", "local only"]
+}
