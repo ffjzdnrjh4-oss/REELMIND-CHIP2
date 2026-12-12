@@ -34,7 +34,7 @@ H_V1, H_V2 and H_V3 hold, so the rate scan is exposed as the **opt-in** `reelmin
 ## Still open (not solved, not claimed)
 - Errors larger than 0.15 % and real speed edits (±5 %, ×1.25, ×0.5); they need an outer loop that resamples first (≈ 3 s per hypothesis ε-block), not built or tested.
 - **Pitch-preserving tempo changes (WSOLA / `atempo`)** distort the bursts themselves; not covered, not tested in this experiment.
-- Layouts that start later than 2 s (the rate scan uses a ±2 s lag window; the ordinary route searches ±12 s).
+- Layouts that start later than 2 s (the rate scan uses a ±2 s lag window; the ordinary route searches ±12 s) and multi-copy layouts: the scan decodes ONE layout copy (no combining gain, no use of a second copy when the first is trimmed). An independent review of the code (not of the result) found this; it is documented in the CLI help.
 - 7 hosts, 3 codecs, 2 levels; the `pink` host (noise-like) fails regardless; blind acceptance multiplicity (two decodes) is not measured at the 10⁻⁴ level by 84 controls and rests on CRC-16 + version theory.
 
 ## Development disclosure

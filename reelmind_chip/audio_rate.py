@@ -34,7 +34,7 @@ def resample_rate(y, eps):
 
 
 def _curves(y, fs, key, sym_s, lo, span, d=4):
-    """(R, lo, d, Ld): R[k, i] = rho_k(i)^2, i in decimated start indices relative to `lo` (see module doc)."""
+    """Returns (R, Ld, nsym): R[k, i] = rho_k(i)^2 for symbol k, with i the decimated start index relative to `lo`; Ld = symbol length in decimated samples."""
     L, total = layout_len(fs, sym_s)
     nsym = N_PRE + fec.coded_len(payload.NBITS)
     seg = y[lo:lo + span]
@@ -56,7 +56,8 @@ def _curves(y, fs, key, sym_s, lo, span, d=4):
 
 def scan(y, fs, key, sym_s=0.09, max_lag_s=2.0, expected_start=0, eps_max=EPS_MAX, step=EPS_STEP, ntop=3, d=None):
     """Stage 1. Returns a list of (score, eps, lag_samples) for the best distinct peaks. d = decimation (default: effective rate of about 12 kHz)."""
-    d = d or max(1, int(fs // 12000))
+    L0 = layout_len(fs, sym_s)[0]
+    d = d or max(q for q in range(1, max(1, int(fs // 12000)) + 1) if L0 % q == 0)        # effective rate of about 12 kHz; d must divide the symbol length
     L, total = layout_len(fs, sym_s)
     lo = max(0, expected_start - int(max_lag_s * fs))
     hi = min(len(y) - int(total * (1 + eps_max)) - 2 * L, expected_start + int(max_lag_s * fs))          # the (possibly stretched) layout must fit inside y

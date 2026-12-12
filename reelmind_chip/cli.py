@@ -128,10 +128,10 @@ def detect_audio(path, key, rate_scan=False):
     if len(x) < audio_v2.layout_len(AUDIO_FS, 0.09)[1]:
         return {"detected": False, "reason": "audio missing or shorter than the 10.4 s the payload needs"}
     z, lag, _ = audio_v2.symbol_stats(x, AUDIO_FS, key, 0.0, True)
-    res = {"detected": False, "reason": "no synchronisation candidate"}
+    res = {"detected": False, "reason": "no synchronisation candidate", "route": "plain"}
     if z is not None:
         _, ok, cid = audio_v2.decode_z(z)
-        res = {"detected": bool(ok), "content_id": int(cid) if ok else None, "mean_abs_z": round(float(np.mean(np.abs(z))), 2), "lag_samples": int(lag)}
+        res = {"detected": bool(ok), "content_id": int(cid) if ok else None, "mean_abs_z": round(float(np.mean(np.abs(z))), 2), "lag_samples": int(lag), "route": "plain"}
     if rate_scan and not res["detected"]:
         from . import audio_rate
         zr, lr, eps, _ = audio_rate.symbol_stats_rate(x.astype("float64"), AUDIO_FS, key)
@@ -150,7 +150,7 @@ def _read_ids(path):
     return ids
 
 
-def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=False, geometry=False, ids=None, pilot_k=12, sync_frames=60):
+def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=False, geometry=False, ids=None, pilot_k=12, sync_frames=60, plain_fallback=True):
     """align=True: search the block-grid phase/shift (crop or pad up to ~23 px at top/left; EXP-012) before the single CRC decision.
     geometry=True: blind pilot-constellation synchronisation (needs a file embedded with --pilots; EXP-033). ids: closed-set identification among
     a known id list with a per-file calibrated null (EXP-030/031); the result then also reports `closed_set`."""
@@ -167,11 +167,11 @@ def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=
         if ids is not None and r["sync"]:
             res["closed_set"] = {"id": r["cs_id"], "accepted": bool(r["cs_accepted"]), "score": round(r["cs_score"], 1), "threshold": round(r["cs_threshold"], 1)}
         res["route"] = "pilot"
-        if not (res["detected"] or res.get("closed_set", {}).get("accepted")):
+        if plain_fallback and not (res["detected"] or res.get("closed_set", {}).get("accepted")):
             # Fallback (exploration scale_boundary): pilots can fail to sync on a file that the ordinary rescale-to-canvas decode still reads (e.g. a pure
             # 0.4x downscale puts the upper pilots beyond Nyquist, plain decode 2/2). Try the ordinary route; an acceptance by EITHER route is a
             # decision from two tests (blind CRC acceptance roughly doubles; the closed-set alpha is applied per route).
-            plain = detect(path, key, strength, floor, canvas, n_pos, band, False, False, ids, pilot_k, sync_frames)
+            plain = detect(path, key, strength, floor, canvas, n_pos, band, align, False, ids, pilot_k, sync_frames)
             if plain.get("detected") or plain.get("closed_set", {}).get("accepted"):
                 plain["route"] = "plain-fallback"; plain["sync"] = res["sync"]
                 return plain
@@ -278,15 +278,18 @@ def main(argv=None):
             s.add_argument("--strength", type=float, default=DEFAULT["strength"]); s.add_argument("--floor", type=float, default=DEFAULT["floor"])
         if name == "detect":
             s.add_argument("--audio", action="store_true", help="also run the audio-channel detector")
-            s.add_argument("--audio-rate-scan", action="store_true", help="with --audio: if the ordinary audio decode finds nothing, also search a time-scale error of the received audio, |eps| <= 0.15%% (plain resampling only; EXP-047: 209/252 vs 0/252 retimed cells, ~1.7x decode time; no help against pitch-preserving tempo editors or larger speed changes). Acceptance by either route is two CRC tests")
+            s.add_argument("--audio-rate-scan", action="store_true", help="with --audio: if the ordinary audio decode finds nothing, also search a time-scale error of the received audio, |eps| <= 0.15%% (plain resampling only; EXP-047: 209/252 vs 0/252 retimed cells, ~1.7x decode time; one layout copy and a +-2 s start window only; no help against pitch-preserving tempo editors or larger speed changes). Acceptance by either route is two CRC tests")
             s.add_argument("--joint", action="store_true", help="joint audio+video soft-decision decoding (EXP-039); reports single-channel and joint results; with --ids also a joint closed-set decision")
             s.add_argument("--align", action="store_true", help="search crop/pad offsets before decoding (about 20 s per 720p file)")
             s.add_argument("--canvas", help="WxH of the originally marked canvas (default: the file's own size)")
             s.add_argument("--geometry", action="store_true", help="blind pilot-constellation geometry sync (file must have been embedded with --pilots); needs --canvas of the originally marked size when the file was rescaled. If the pilot route does not decode, the ordinary rescale-to-canvas route is tried too (result field `route`)")
             s.add_argument("--ids", help="text file with one candidate content id per line: closed-set identification with a per-file calibrated false-alarm control (EXP-030/031)")
             s.add_argument("--pilot-k", type=int, default=12, help="number of pilots used at embedding")
+            s.add_argument("--no-plain-fallback", action="store_true", help="with --geometry: do not try the ordinary rescale-to-canvas route when the pilot route does not decode (saves one decode pass on files that carry no readable marker)")
             s.add_argument("--sync-frames", type=int, default=60, help="frames averaged for the pilot sync (EXP-037/043/046 used 60; EXP-033/042 used 30; clips with fewer frames use all)")
     a = ap.parse_args(argv)
+    if a.cmd == "detect" and a.audio_rate_scan and not a.audio:
+        ap.error("--audio-rate-scan needs --audio")
     a.key = resolve_key(a.key, a.key_file)
     if a.cmd == "embed":
         res = embed(a.input, a.output, a.key, a.id, a.strength, a.floor, a.start, a.duration, n_pos=a.n_pos, band=a.band, audio_db=a.audio_db, pilots=a.pilots, pilot_k=a.pilot_k)
@@ -294,7 +297,7 @@ def main(argv=None):
         if a.joint:
             res = detect_joint(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, _read_ids(a.ids) if a.ids else None)
             print(json.dumps(res, indent=1)); return
-        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, a.align, a.geometry, _read_ids(a.ids) if a.ids else None, a.pilot_k, a.sync_frames)
+        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, a.align, a.geometry, _read_ids(a.ids) if a.ids else None, a.pilot_k, a.sync_frames, not a.no_plain_fallback)
         if a.audio:
             res = {"video": res, "audio": detect_audio(a.input, a.key, a.audio_rate_scan)}
     elif a.cmd == "autotune":
