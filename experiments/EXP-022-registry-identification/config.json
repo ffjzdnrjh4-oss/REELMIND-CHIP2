@@ -1,0 +1,15 @@
+{
+  "id": "EXP-022",
+  "title": "Registry identification from stored EXP-008 signatures: closed-set accuracy, offset tolerance, rejection of unregistered content",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "Local engineering (Architecture C identification only). Not H3-H5.",
+  "data": "experiments/EXP-008-signature/results.json (12 segments x 3 s of ONE video; reference signature + 6 visual transforms per segment; 6 samples per signature). No new video processing.",
+  "method": "Registry of the 12 reference signatures with ids 1000+i. Queries: every transformed signature, optionally with the first k samples dropped (k = 0,1,2) to simulate a late start. Registry.match with max_offset=2 and accept=0.13 (EXP-008-derived midpoint, fixed in advance).",
+  "hypotheses": {
+    "H_R1": "Closed set: top-1 accepted-and-correct fraction >= 95 % over all 12 x 6 x 3 = 216 queries.",
+    "H_R2": "Open set: with the query's own reference removed from the registry (11 items), the fraction of queries that are NOT accepted is >= 95 % over the same 216 queries.",
+    "H_R3": "Descriptive: distribution of the best distance and of the margin for correct matches, and which (transform, k) cells produce failures."
+  },
+  "stop_rules": "Single run; threshold and offsets fixed in advance.",
+  "known_limitations": ["One video, same visual style, 12 items", "6-sample signatures (3 s); real registries would use longer clips", "late start is simulated by dropping samples, not by re-sampling a real shifted clip", "fixed 0.5-s sampling grid", "threshold derived from the same 12 segments (in-sample), so H_R1/H_R2 are optimistic"]
+}

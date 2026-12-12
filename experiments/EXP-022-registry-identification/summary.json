@@ -1,0 +1,29 @@
+{
+ "queries": 216,
+ "H_R1": {
+  "correct": 216,
+  "rate": 1.0,
+  "supported": true
+ },
+ "H_R2": {
+  "rejected": 215,
+  "rate": 0.9954,
+  "supported": true
+ },
+ "H_R3": {
+  "correct_dist_mean": 0.01,
+  "correct_dist_max": 0.0635,
+  "margin_min": 0.0635,
+  "margin_mean": 0.2432,
+  "closed_failures": [],
+  "open_false_accepts": [
+   [
+    1007,
+    "crop_5_3",
+    2,
+    0.127
+   ]
+  ],
+  "open_dist_min": 0.127
+ }
+}
