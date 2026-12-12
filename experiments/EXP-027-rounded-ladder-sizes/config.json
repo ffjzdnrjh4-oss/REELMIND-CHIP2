@@ -1,0 +1,73 @@
+{
+ "id": "EXP-027",
+ "title": "Rounded ladder sizes (aspect error below 0.1 %) vs an off-ladder mismatch",
+ "preregistered_before_any_run": true,
+ "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+ "motivation": "EXP-012: a 0.3 % canvas-scale mismatch is fatal. Real delivery ladders round sizes (e.g. 1080x1920 -> 480x854 has a +0.08 % aspect error). Test whether rescaling the delivered frame to the marked canvas still decodes at 0.04 % and 0.08 % error, and confirm failure at -0.39 %.",
+ "source": {
+  "sha256_prefix": "cc81f9d97e96230f",
+  "stored_in_repo": false
+ },
+ "contents": {
+  "real_portrait": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "user video from 24 s, crop=405:720 centre, scale=1080:1920 bicubic, first D seconds"
+  },
+  "real_portrait_inv": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "same, then negate"
+  }
+ },
+ "durations_s": [
+  3
+ ],
+ "export": {
+  "codec": "libx264",
+  "crf": 18,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "ss_base": {
+  "n_pos": 10,
+  "masking": true,
+  "temporal": "static",
+  "fec": true
+ },
+ "conditions": [
+  {
+   "n_pos": 10,
+   "alpha": 8.0,
+   "floor": 0.05
+  }
+ ],
+ "transforms": [
+  "scale_720x1280_crf23",
+  "scale_352x626_crf23",
+  "scale_480x854_crf23",
+  "scale_480x850_crf23"
+ ],
+ "trials_per_content": 4,
+ "seed": 27027,
+ "key_prefix": "d27",
+ "hypotheses": {
+  "H_G1": "scale_480x854_crf23 (+0.08 % aspect error) and scale_352x626_crf23 (+0.04 %) each recover >= 7/8 files.",
+  "H_G2": "scale_720x1280_crf23 (exact 9:16 control) recovers >= 7/8.",
+  "H_G3": "scale_480x850_crf23 (-0.39 % vertical mismatch) recovers <= 2/8 (confirms the fatal boundary of EXP-012 in the delivery-scaling setting)."
+ },
+ "controls": "wrong-key decode on every marked file; unmarked export of each content x duration through each transform decoded with 2 keys.",
+ "stop_rules": "Single run; no re-tuning.",
+ "known_limitations": [
+  "3-s clips",
+  "one source video",
+  "vertical-only mismatch; the decoder rescales to the canonical canvas without any mismatch search",
+  "generic x264",
+  "n=8 per cell",
+  "local only"
+ ]
+}

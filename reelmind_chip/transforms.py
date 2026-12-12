@@ -55,6 +55,10 @@ CATALOG = {t.name: t for t in [
        ("-vf", "scale=720:1280:flags=bicubic") + ABR("400k", "500k", "1000k")),
     _t("abr_540w_400k", "Portrait -> 540x960, H.264 ABR 400k (maxrate 500k, bufsize 1000k)",
        ("-vf", "scale=540:960:flags=bicubic") + ABR("400k", "500k", "1000k")),
+    _t("scale_720x1280_crf23", "Portrait -> 720x1280 (exact 9:16) then H.264 CRF 23", ("-vf", "scale=720:1280:flags=bicubic") + X264(23)),
+    _t("scale_480x854_crf23", "Portrait -> 480x854 (aspect error +0.08 % vs 9:16, a common rounded ladder size) then H.264 CRF 23", ("-vf", "scale=480:854:flags=bicubic") + X264(23)),
+    _t("scale_352x626_crf23", "Portrait -> 352x626 (aspect error +0.04 %) then H.264 CRF 23", ("-vf", "scale=352:626:flags=bicubic") + X264(23)),
+    _t("scale_480x850_crf23", "Portrait -> 480x850 (aspect error -0.39 %: an off-ladder deliberately mismatched size) then H.264 CRF 23", ("-vf", "scale=480:850:flags=bicubic") + X264(23)),
     _t("combo_scale_fps_crf28", "Downscale 75% + 24 fps + H.264 CRF 28", ("-vf", SCALE75 + ",fps=24") + X264(28)),
 ]}
 
