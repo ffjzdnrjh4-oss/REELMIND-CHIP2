@@ -25,7 +25,17 @@ def embed_frame(y, bits, p: Params, frame_idx=0):
     blocks = dct.to_blocks(y.astype(np.float32))
     coefs = dct.dct_blocks(blocks)
     b = bits[lay.bit_idx]                                          # (nby,nbx) bit value per block
-    if p.method == "ss":
+    if p.method == "ss" and p.perc == "watson":
+        from .perceptual import watson_mask
+        mk = watson_mask(coefs)
+        pos = positions(p)
+        amp = np.stack([p.strength * mk[:, :, u, v] for (u, v) in pos], axis=-1)
+        amp = np.minimum(amp, p.amp_cap).astype(np.float32)
+        sgn = (2 * b - 1).astype(np.float32)[..., None] * lay.tsign(frame_idx)
+        delta = amp * sgn * lay.signs[..., : p.n_pos]
+        for j, (u, v) in enumerate(pos):
+            coefs[:, :, u, v] += delta[:, :, j]
+    elif p.method == "ss":
         gain = 1.0
         if p.masking:
             gain = np.clip(blocks.reshape(blocks.shape[0], blocks.shape[1], -1).std(axis=2) / p.mask_ref, p.mask_floor, 2.0)

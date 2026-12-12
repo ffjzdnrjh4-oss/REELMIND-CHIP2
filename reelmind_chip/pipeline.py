@@ -53,7 +53,7 @@ def decode_aligned(path, p, canvas=None, search_frames=3, max_shift=3, true_bits
     return row
 
 
-def decode_closed_set(path, p, canvas, ids, n_decoy_keys=8, alpha=1e-3, extra_null_keys=0):
+def decode_closed_set(path, p, canvas, ids, n_decoy_keys=8, alpha=1e-3, extra_null_keys=0, weighting="none"):
     """Closed-set identification with per-file null calibration. One pass over the file: the true-key detector, `n_decoy_keys` decoy-key
     detectors (their z vectors give the null scale of THIS file) and optionally `extra_null_keys` further decoy keys used only to measure
     false alarms in experiments. Returns dict(id, score, threshold, accepted, sigma_null, runner_up, z, null_scores_accepted)."""
@@ -61,7 +61,7 @@ def decode_closed_set(path, p, canvas, ids, n_decoy_keys=8, alpha=1e-3, extra_nu
     from . import closed_set as cs
     W, H = canvas
     keys = [p.key] + [f"{p.key}|decoy{i}" for i in range(n_decoy_keys + extra_null_keys)]
-    dets = [Detector(replace(p, key=k)) for k in keys]
+    dets = [Detector(replace(p, key=k), weighting=weighting) for k in keys]
     info = video_io.probe(path)
     scale = None if (info["width"], info["height"]) == (W, H) else (W, H)
     for i, (y, _, _) in enumerate(video_io.read_frames(path, scale_to=scale)):

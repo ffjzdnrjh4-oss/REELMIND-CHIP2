@@ -1,0 +1,22 @@
+{
+  "id": "EXP-032", "title": "Watson-JND-driven embedding amplitude vs block-activity gain, compared at equal measured visibility",
+  "status": "pre-registered before running",
+  "motivation": "EXP-029 showed that the SAME alpha gives very different visibility proxies on different sources: Watson-style mean block distortion D at alpha 8 was 4.4 (user), 1.6 (cockatoo), 7.1 (bbb), 7.2 (bikes); PSNR_Y 41/47/35/36 dB, size ratio 1.4-2.9x. A fixed alpha is therefore not a fixed visual cost. Hypothesis: allocating per-coefficient amplitude as a fraction of the Watson masking threshold (amplitude = kappa * mask) equalises visibility across content and gives better recovery at the same measured D.",
+  "clips": "the 12 EXP-029 clips (user x4, cockatoo x3, bbb x2, bikes x3; 3 s; native canvas), keys and content ids from this config's seed",
+  "conditions": [
+    {"name": "std_a3", "perc": "std", "strength": 3.0}, {"name": "std_a4.5", "perc": "std", "strength": 4.5}, {"name": "std_a6", "perc": "std", "strength": 6.0}, {"name": "std_a8", "perc": "std", "strength": 8.0},
+    {"name": "w_k0.4", "perc": "watson", "strength": 0.4}, {"name": "w_k0.7", "perc": "watson", "strength": 0.7}, {"name": "w_k1.1", "perc": "watson", "strength": 1.1}, {"name": "w_k1.6", "perc": "watson", "strength": 1.6}
+  ],
+  "fixed": {"n_pos": 10, "band": "mid", "floor_std": 0.05, "amp_cap": 24.0, "fec": true, "temporal": "static", "export_crf": 18},
+  "transforms": ["crf33", "crf36", "abr_x0.5_400k", "scale75_crf28"],
+  "decoders": {"blind": ["none", "mask:1", "mask:-1"], "closed_set": {"weighting": "none", "N": 1000, "alpha": 0.001, "decoy_keys": 6}},
+  "visibility": "perceptual.video_visibility on the exported marked master vs the unmarked master (every 6th frame, max 12 frames): Watson D mean, D p95, local-SSIM p5, PSNR_Y, supra-threshold fraction, temporal fluctuation",
+  "seed": 32032, "key_prefix": "exp032",
+  "hypotheses": {
+    "H_W1": "Logistic model, clip-cluster bootstrap (2000 resamples): P(closed-set hit on the harsh cells {crf36, abr_x0.5_400k}) ~ a + b*log(D_clip) + c*[watson]. H_W1 is supported if c > 0 with the 95% bootstrap CI excluding 0, i.e. Watson-driven embedding recovers more at the same measured D. Falsified if the CI includes 0 or c < 0. (Primary outcome uses closed-set hits because blind exact saturates.)",
+    "H_W2": "Spread of visibility across sources at the same nominal strength is smaller for Watson mode: the ratio max/min of mean-D across the 4 sources at kappa=1.1 is < 2.0, while for std alpha 6 it is >= 2.0 (EXP-029: 4.4/1.6 at alpha 8 = 2.8).",
+    "H_W3": "Detector weighting (exploratory): for Watson-embedded files, a blind weighting mask:1 or mask:-1 increases pooled blind exact recovery on harsh cells vs equal weighting (paired exact McNemar, alpha 0.05). Either direction may fail; report both.",
+    "H_W4": "The marker is recovered by the equal-weight blind decoder at the mildest nominal condition of each family on the mild transform scale75_crf28 in >= 80% of clips (sanity)."
+  },
+  "limits": "Watson D is an unvalidated proxy (table typed from memory of Cox et al.); equal D is not equal perceived visibility. No human data."
+}

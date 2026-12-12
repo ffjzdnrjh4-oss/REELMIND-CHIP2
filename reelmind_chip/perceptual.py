@@ -38,15 +38,22 @@ def ssim_map(a, b, k=7):
     return ((2 * ma * mb + C1) * (2 * cab + C2)) / ((ma * ma + mb * mb + C1) * (va + vb + C2))
 
 
+def watson_mask(coefs):
+    """Watson masking threshold (DCT-amplitude units) for every coefficient of every 8x8 block of a HOST (or received) plane.
+    coefs: (nby, nbx, 8, 8) orthonormal DCT. Luminance masking from the block DC, contrast masking from the coefficient itself."""
+    c = coefs.astype(np.float64)
+    dc = np.maximum(c[:, :, 0, 0], 1.0)
+    tl = WATSON_T[None, None] * ((dc / 1024.0) ** 0.649)[:, :, None, None]
+    return np.maximum(tl, (np.abs(c) ** 0.7) * tl ** 0.3)
+
+
 def watson_blocks(ref, test):
     """Per-block Watson-style distortion (Minkowski-4 pool of |dC|/mask over the 64 coefficients) and the fraction of coefficients with
     |dC|/mask > 1 (supra-threshold). Returns (D[nby,nbx], frac_supra[nby,nbx])."""
     h, w = ref.shape[0] // 8 * 8, ref.shape[1] // 8 * 8
     cr = dct.dct_blocks(dct.to_blocks(ref.astype(np.float32), h, w)).astype(np.float64)
     ct = dct.dct_blocks(dct.to_blocks(test.astype(np.float32), h, w)).astype(np.float64)
-    dc = np.maximum(cr[:, :, 0, 0], 1.0)
-    tl = WATSON_T[None, None] * ((dc / 1024.0) ** 0.649)[:, :, None, None]
-    mask = np.maximum(tl, (np.abs(cr) ** 0.7) * tl ** 0.3)
+    mask = watson_mask(cr)
     r = np.abs(ct - cr) / mask
     return (np.sum(r ** 4, axis=(2, 3))) ** 0.25, np.mean(r > 1.0, axis=(2, 3))
 

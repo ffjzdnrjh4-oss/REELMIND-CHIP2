@@ -55,8 +55,13 @@ class Detector:
         stat = np.zeros((nby, nbx), dtype=np.float64)
         if p.method == "ss":
             e = np.zeros((nby, nbx), dtype=np.float64)
+            mk = None
+            if self.weighting.startswith("mask:"):
+                from .perceptual import watson_mask
+                mk = watson_mask(coefs) ** float(self.weighting.split(":")[1])     # blind: mask estimated from the received coefficients
             for j, (u, v) in enumerate(positions(p)):
-                stat += sg[:, :, j] * coefs[:, :, u, v]
+                w = 1.0 if mk is None else mk[:, :, u, v]
+                stat += sg[:, :, j] * coefs[:, :, u, v] * w
                 e += coefs[:, :, u, v].astype(np.float64) ** 2
             stat *= lay.tsign(frame_idx)
             if self.weighting == "inv_e":

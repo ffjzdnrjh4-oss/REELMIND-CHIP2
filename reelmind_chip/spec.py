@@ -35,6 +35,8 @@ class Params:
     mask_floor: float = 0.35    # ss masking: minimum gain (0 = leave perfectly flat blocks unmarked)
     temporal: str = "static"    # "static" pattern or "pn" (pseudo-random per-frame sign)
     band: str = "mid"           # DCT position band, see BANDS (EXP-017/018)
+    perc: str = "std"           # ss gain rule: "std" (block-activity gain, v1) | "watson" (amplitude = strength x Watson JND mask per coefficient; strength is then in JND units)
+    amp_cap: float = 24.0       # watson mode: maximum per-coefficient amplitude (DCT units)
     fec: bool = False           # True: payload is convolutionally coded (rate 1/2, K=7) -> 108 transmitted symbols
 
     @property
@@ -42,7 +44,7 @@ class Params:
         return fec_mod.coded_len(NBITS) if self.fec else NBITS
 
     def tag(self):
-        return f"{self.method}-s{self.strength:g}-p{self.n_pos}-{'m' if self.masking else 'n'}-{self.temporal}{'-fec' if self.fec else ''}{'' if self.band == 'mid' else '-' + self.band}"
+        return f"{self.method}-s{self.strength:g}-p{self.n_pos}-{'m' if self.masking else 'n'}{'W' if self.perc == 'watson' else ''}-{self.temporal}{'-fec' if self.fec else ''}{'' if self.band == 'mid' else '-' + self.band}"
 
 
 class Layout:
