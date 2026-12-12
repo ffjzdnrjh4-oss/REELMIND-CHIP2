@@ -3,7 +3,7 @@ Operating defaults = the measured candidate (SS, FEC, alpha 8). Defaults are NOT
 and experiments/*/REPORT.md for what was and was not tested."""
 import argparse, json, os, tempfile
 import numpy as np
-from . import payload, video_io, transforms
+from . import payload, video_io, transforms, fec
 from .spec import Params
 from .embedder import embed_frame
 from .pipeline import decode_file, decode_geometric, decode_closed_set
@@ -145,6 +145,36 @@ def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=
     return {"detected": res.detected, "content_id": int(res.content_id) if res.detected else None, "mean_abs_z": round(res.mean_abs_z, 2), "frames": res.n_frames}
 
 
+def detect_joint(path, key, strength, floor, canvas=None, n_pos=10, band="mid", ids=None, n_decoy=8):
+    """Joint audio+video soft-decision decoding (fusion.py; EXP-039). Both channels carry the same FEC codeword; their per-symbol statistics are
+    combined with weights mu/sigma^2 (sigma = per-file null scale from decoy keys), so two channels that are each too weak to decode alone can
+    still decode together, and a channel without a marker gets weight ~0. The joint decision is ONE CRC test (not three). Lab decoding aid only."""
+    from . import audio_v2, fusion, signature, closed_set as cs
+    info = video_io.probe(path)
+    canvas = canvas or (info["width"], info["height"])
+    p = Params(method="ss", strength=float(strength), key=key, width=canvas[0], height=canvas[1], n_pos=int(n_pos), band=band, masking=True, temporal="static", fec=True, mask_floor=float(floor))
+    rv = decode_closed_set(path, p, canvas, ids or [0], n_decoy, 1e-3, 0, return_decoy_z=False)
+    zv, sv = np.asarray(rv["z"], dtype=np.float64), float(rv["sigma_null"])
+    za, sa, alag = None, 1.0, None
+    if info["audio"]:
+        x = signature.audio_pcm(path, sr=AUDIO_FS).astype("float32")
+        if len(x) >= audio_v2.layout_len(AUDIO_FS, 0.09)[1]:
+            dk = tuple(f"{key}|decoy{i}" for i in range(n_decoy))
+            z, alag, _, zd = audio_v2.symbol_stats(x, AUDIO_FS, key, 0.0, True, decoy_keys=dk)
+            if z is not None:
+                za, sa = np.asarray(z, dtype=np.float64), cs.calibrated_sigma(zd)
+    bits, ok, cid, ws = fusion.decode_blind([zv, za], [sv, sa])
+    res = {"joint": {"detected": bool(ok), "content_id": int(cid) if ok else None, "weights": {"video": round(ws[0], 3), "audio": round(ws[1], 3)}},
+           "video": {"detected": bool(payload.unpack(fec.decode_soft(-zv))["crc_ok"]), "sigma_null": round(sv, 2)},
+           "audio": {"present": za is not None, "sigma_null": round(sa, 2), "lag_samples": None if alag is None else int(alag)}}
+    if za is not None:
+        u = payload.unpack(fec.decode_soft(-za)); res["audio"]["detected"] = bool(u["crc_ok"])
+    if ids is not None:
+        r = fusion.identify([zv, za], [sv, sa], cs.codebook(ids), ids)
+        res["joint"]["closed_set"] = {"id": r["id"], "accepted": bool(r["accepted"]), "score": round(r["score"], 1), "threshold": round(r["threshold"], 1)}
+    return res
+
+
 def preflight(src, key, strength, floor, start=0.0, duration=3.0, profiles=PREFLIGHT_PROFILES, n_pos=10, band="mid"):
     """Embed a short excerpt of YOUR video, push it through generic re-encodes and report exact recovery. Local lab result for this
     excerpt only; it predicts nothing about a platform."""
@@ -192,6 +222,7 @@ def main(argv=None):
             s.add_argument("--strength", type=float, default=DEFAULT["strength"]); s.add_argument("--floor", type=float, default=DEFAULT["floor"])
         if name == "detect":
             s.add_argument("--audio", action="store_true", help="also run the audio-channel detector")
+            s.add_argument("--joint", action="store_true", help="joint audio+video soft-decision decoding (EXP-039); reports single-channel and joint results; with --ids also a joint closed-set decision")
             s.add_argument("--align", action="store_true", help="search crop/pad offsets before decoding (about 20 s per 720p file)")
             s.add_argument("--canvas", help="WxH of the originally marked canvas (default: the file's own size)")
             s.add_argument("--geometry", action="store_true", help="blind pilot-constellation geometry sync (file must have been embedded with --pilots); needs --canvas of the originally marked size when the file was rescaled")
@@ -202,6 +233,9 @@ def main(argv=None):
     if a.cmd == "embed":
         res = embed(a.input, a.output, a.key, a.id, a.strength, a.floor, a.start, a.duration, n_pos=a.n_pos, band=a.band, audio_db=a.audio_db, pilots=a.pilots, pilot_k=a.pilot_k)
     elif a.cmd == "detect":
+        if a.joint:
+            res = detect_joint(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, _read_ids(a.ids) if a.ids else None)
+            print(json.dumps(res, indent=1)); return
         res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, a.align, a.geometry, _read_ids(a.ids) if a.ids else None, a.pilot_k)
         if a.audio:
             res = {"video": res, "audio": detect_audio(a.input, a.key)}

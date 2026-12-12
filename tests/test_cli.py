@@ -129,3 +129,17 @@ def test_audio_v2_embed_detect_through_cli_with_aac(tmp_path):
     assert r["detected"] and r["content_id"] == 777
     assert not cli.detect_audio(out, "wrong-key")["detected"]
     assert not cli.detect_audio(src, "au-key")["detected"]
+
+
+def test_joint_audio_video_decode_and_controls(tmp_path):
+    src, out = str(tmp_path / "s.mp4"), str(tmp_path / "m.mp4")
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-f", "lavfi", "-i", "testsrc2=size=320x192:rate=30", "-f", "lavfi",
+                    "-i", "anoisesrc=color=pink:amplitude=0.2:sample_rate=48000", "-t", "13", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", src], check=True)
+    cli.embed(src, out, "jt-key", 31337, 12.0, 0.05, audio_db=-16.0)
+    ids = tmp_path / "ids.txt"; ids.write_text("\n".join(str(i) for i in [5, 31337, 999999, 2 ** 26]) + "\n")
+    r = cli.detect_joint(out, "jt-key", 12.0, 0.05, ids=cli._read_ids(str(ids)))
+    assert r["joint"]["detected"] and r["joint"]["content_id"] == 31337 and r["joint"]["closed_set"]["accepted"] and r["joint"]["closed_set"]["id"] == 31337
+    assert r["audio"]["present"] and r["joint"]["weights"]["video"] > 0 and r["joint"]["weights"]["audio"] > 0
+    assert not cli.detect_joint(out, "wrong-key", 12.0, 0.05, ids=cli._read_ids(str(ids)))["joint"]["detected"]
+    u = cli.detect_joint(src, "jt-key", 12.0, 0.05, ids=cli._read_ids(str(ids)))
+    assert not u["joint"]["detected"] and not u["joint"]["closed_set"]["accepted"]
