@@ -5,16 +5,87 @@
   "evidence_scope": "local lab, H0-H2 with our own detectors and generic ffmpeg codecs. Visibility not assessed by humans. H3-H5 NOT TESTED. Says nothing about any platform reading either channel.",
   "motivation": "The video marker (EXP-029..033) and the audio marker (EXP-034/036) carry the same 108-symbol rate-1/2 FEC codeword for the same content id and return the same kind of per-symbol statistic z (z>0 favours coded bit 1). Under a Gaussian model the optimal joint decoder sums the z vectors with weights mu_i/sigma_i^2 (fusion.py). If each channel alone sits near its failure threshold, the combination should recover files neither channel decodes alone (+3 dB for equal channels), and a destroyed channel should cost nothing (its weight ~0). This lets each channel be embedded weaker, i.e. less visible/audible, at equal joint reliability.",
   "design_note": "Each stream of a real container is encoded by an independent ffmpeg encoder and detected independently; the file-level pairing is therefore statistically equivalent to separately processed streams. To keep cost bounded the VIDEO side (3 s, 1280x720 or native canvas) and the AUDIO side (14 s excerpt, 48 kHz mono) are processed as separate files and paired afterwards; a small end-to-end muxed validation (end_to_end set below) checks the equivalence. Video clips are only 3 s (about 75-90 frames), which is conservative for the video channel (real Reels have more frames).",
-  "marker": {"video": {"n_pos": 10, "floor": 0.05, "fec": true, "temporal": "static", "export_crf": 18}, "audio": {"fs": 48000, "beta": 0.0, "sync": "noncoherent", "whitened": true}, "content_id_seed": 39, "key_prefix": "exp039"},
-  "video_clips": [["user", 12], ["user", 22], ["cockatoo", 0.5], ["cockatoo", 5], ["bbb", 0.2], ["bikes", 3.5]],
-  "audio_hosts": ["user_a", "user_b", "speech_a", "speech_b", "flite", "tonal"],
-  "pairing": {"primary": "video clip i with audio host i", "cross": "video clip i with audio host (i+3) mod 6 (second pairing, shares the video decode; reported separately, not pooled into the primary tests)"},
-  "video_alphas": [3.0, 4.5, 6.0],
-  "audio_levels_db": [-44, -50, -56],
+  "marker": {
+    "video": {
+      "n_pos": 10,
+      "floor": 0.05,
+      "fec": true,
+      "temporal": "static",
+      "export_crf": 18
+    },
+    "audio": {
+      "fs": 48000,
+      "beta": 0.0,
+      "sync": "noncoherent",
+      "whitened": true
+    },
+    "content_id_seed": 39,
+    "key_prefix": "exp039"
+  },
+  "video_clips": [
+    [
+      "user",
+      12
+    ],
+    [
+      "user",
+      22
+    ],
+    [
+      "cockatoo",
+      0.5
+    ],
+    [
+      "cockatoo",
+      5
+    ],
+    [
+      "bbb",
+      0.2
+    ],
+    [
+      "bikes",
+      3.5
+    ]
+  ],
+  "audio_hosts": [
+    "user_a",
+    "user_b",
+    "speech_a",
+    "speech_b",
+    "flite",
+    "tonal"
+  ],
+  "pairing": {
+    "primary": "video clip i with audio host i",
+    "cross": "video clip i with audio host (i+3) mod 6 (second pairing, shares the video decode; reported separately, not pooled into the primary tests)"
+  },
+  "video_alphas": [
+    3.0,
+    4.5,
+    6.0
+  ],
+  "audio_levels_db": [
+    -44,
+    -50,
+    -56
+  ],
   "transform_pairs": [
-    {"name": "mild", "video": "crf33", "audio": "aac64"},
-    {"name": "harsh", "video": "crf36", "audio": "aac32"},
-    {"name": "abr", "video": "abr_x0.5_400k", "audio": "mp3_64"}
+    {
+      "name": "mild",
+      "video": "crf33",
+      "audio": "aac64"
+    },
+    {
+      "name": "harsh",
+      "video": "crf36",
+      "audio": "aac32"
+    },
+    {
+      "name": "abr",
+      "video": "abr_x0.5_400k",
+      "audio": "mp3_64"
+    }
   ],
   "decoders": {
     "video": "pipeline.decode_closed_set (no geometry; N=1000 ids incl. the true one; 6 calibration decoy keys + 8 extra null keys); blind exact from the same z",
@@ -27,19 +98,23 @@
     "video_absent_marker": "audio marked, video = UNMARKED clip through the same transform decoded with the true key: fused must not be worse than audio alone",
     "null": "fused decoy-key pairs (video decoy j with audio decoy j, j = 1..8) on every primary cell: closed-set acceptances counted"
   },
-  "end_to_end": {"n": 6, "desc": "one muxed mp4 per video clip with its paired audio (alpha 4.5, level -50, harsh pair): `-c:v libx264 -crf 36 -c:a aac -b:a 32k`; video decoded from the file, audio extracted with `-vn`; compare fused outcome with the paired-stream outcome of the same cell"},
+  "end_to_end": {
+    "n": 6,
+    "desc": "one muxed mp4 per video clip with its paired audio host (alpha 3.0, level -50, harsh pair): the 3 s marked clip is looped x4 (12 s) so that the container carries >= 10.4 s of audio; `-c:v libx264 -crf 36 -c:a aac -b:a 32k`; video decoded from the file, audio extracted with `-vn`. Plumbing / no-loss check, NOT a power test (12 s of video has 4x the frames of the paired-stream cells)."
+  },
   "hypotheses": {
     "H_F1": "Fusion helps: over the 162 primary cells (blind exact), rescues (fused ok, neither single channel ok) >= 10 and losses (a single channel ok, fused not) <= 2.",
     "H_F2": "Closed-set (N=1000, calibrated): fused accepted-and-correct >= max(video, audio) in all but <= 2 cells, with >= 8 cells where fused is correct and neither single channel is.",
     "H_F3": "Null: 0 fused closed-set false acceptances over the decoy-pair tests (8 per primary cell, 1296 tests); report the Wilson 95% upper bound.",
     "H_F4": "No harm when one channel carries no marker (both control types): fused blind-exact within 1 cell of the single marked channel's blind-exact over the control cells.",
     "H_F5": "Descriptive: pooled rates by (alpha, level, transform pair) for video alone, audio alone, fused; and the highest-alpha/lowest-level corner where fused >= 90% but both singles < 90%.",
-    "H_F6": "End-to-end muxed files: the fused outcome (exact/not) equals the paired-stream outcome in >= 5 of 6 files."
+    "H_F6": "End-to-end muxed files (6): both channels can be extracted from one container and decoded; the fused blind-exact count is >= the larger of the two single-channel counts (no loss), reported with the per-channel outcomes."
   },
   "decision_rule": "Adopt joint decoding as the default whenever both channels are present if H_F1 and H_F3 and H_F4 hold; otherwise keep it as an optional mode.",
   "limits": [
     "6 video clips from 4 sources x 3 s; 6 audio hosts (5 real/synthetic recordings of 3 distinct origins); pairings unrelated in content",
     "only generic ffmpeg encoders; no Instagram pipeline",
     "audio and video sync are independent here; a real Reel keeps both within one container but detection does not use that link"
-  ]
+  ],
+  "amendment": "Before any run: global content id (one id for all clips and hosts, keys differ per clip/host) so that cross-pairing carries the same codeword; H_F6 / end_to_end restated as a plumbing no-loss check."
 }
