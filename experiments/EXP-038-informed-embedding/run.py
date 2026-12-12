@@ -36,14 +36,14 @@ def job(a):
     base = dict(source=src, start=st, arm=arm["name"])
     rows = [{**base, "kind": "visibility", **v, **extra, "size_ratio": os.path.getsize(marked) / os.path.getsize(a["unmarked"])}]
     ids = [a["cid"]] + [int(x) for x in np.random.default_rng(a["seed"]).choice(1 << 28, size=999, replace=False)]
-    for tn in CFG["transforms"]:
+    for tn in TFS:
         tf = os.path.join(tmp, tn + ".mp4")
         try: lab.apply_panel(tn, marked, tf); r = analyse(tf, p, canvas, ids, truth)
         except Exception as e: r = {"exact": False, "closed_hit": False, "ser": 0.5, "error": str(e)[:200]}
         rows.append({**base, "kind": "decode", "transform": tn, **r})
         if os.path.exists(tf): os.remove(tf)
     if arm["name"] == CFG["controls"]["arm"]:
-        for tn in CFG["controls"]["unmarked_true_key"]:
+        for tn in [t for t in CFG["controls"]["unmarked_true_key"] if t in TFS]:
             tf = os.path.join(tmp, "c_" + tn + ".mp4")
             try:
                 lab.apply_panel(tn, a["unmarked"], tf); r = analyse(tf, p, canvas, ids, truth, 8)
@@ -51,6 +51,9 @@ def job(a):
             except Exception as e: rows.append({**base, "kind": "control", "transform": tn, "accepted": False, "error": str(e)[:200]})
             if os.path.exists(tf): os.remove(tf)
     shutil.rmtree(tmp, ignore_errors=True); return rows
+ONLY = os.environ.get("ONLY_TF")  # amendment: re-run only these transforms (comma list), e.g. ONLY_TF=none after the KeyError fix
+TFS = ONLY.split(",") if ONLY else CFG["transforms"]
+OUT = "results_" + ONLY.replace(",", "+") + ".jsonl" if ONLY else "results.jsonl"
 def build_jobs():
     rng = np.random.default_rng(38); jobs = []; os.makedirs(WORK, exist_ok=True)
     for src, st in CFG["clips"]:
@@ -60,4 +63,4 @@ def build_jobs():
     return jobs
 if __name__ == "__main__":
     jobs = build_jobs()
-    lab.run_jobs(jobs, job, os.path.join(HERE, "results.jsonl"), int(os.environ.get("W", "4")), header=lab.env_header({"exp": "EXP-038", "jobs": len(jobs)}), label="inf", mem_gb=5)
+    lab.run_jobs(jobs, job, os.path.join(HERE, OUT), int(os.environ.get("W", "4")), header=lab.env_header({"exp": "EXP-038", "jobs": len(jobs)}), label="inf", mem_gb=5)

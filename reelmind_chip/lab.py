@@ -77,6 +77,7 @@ def _abr(kbps):
 
 # Landscape / generic re-processing panel (name -> (vf chain or None, encoder args)). Stand-ins, NOT Instagram's pipeline.
 PANEL = {
+    "none": (None, ["-c", "copy"]),  # identity (added after EXP-038 raised KeyError on its pre-registered 'none' cell)
     "crf28": (None, _x264(28)), "crf33": (None, _x264(33)), "crf36": (None, _x264(36)), "crf38": (None, _x264(38)),
     "scale75_crf28": ("scale=trunc(iw*0.75/2)*2:trunc(ih*0.75/2)*2:flags=bicubic", _x264(28)),
     "fps24_crf28": ("fps=24", _x264(28)),
