@@ -40,6 +40,7 @@ payload (48-bit, CRC-16) · spec/layout (key-derived) · DCT · embedder (SS, QI
 - **EXP-012** geometry: signed crop/pad alignment search with FEC 84/84 (offsets up to 21 px), no search 1/60; ANY scale mismatch >= 0.3 % -> 0/12, so the delivered resolution must be known exactly (rescale to the canonical canvas). Search cost ~20 s per 720p file.
 - **EXP-013** clip duration: at 400 kbit/s, recovery rises with length (720w 4/8 -> 7/8 -> 8/8 for 3/6/12 s; 540w 3/8 -> 5/8 -> 8/8; 360w 0/8 -> 0/8 -> 6/8). The 3-s boundary statements of EXP-007/010 are conservative; z grows ~sqrt(frames). Segment variation is large (EXP-010 1/8 vs EXP-013 4/8 for the same 3-s profile).
 - **EXP-014** strength on 12-s clips: alpha 6 8/8 on 720w@800k, 720w@400k and 540w@400k; alpha 5 8/8/6-of-8; alpha 4 fails only at 540w@400k (0/8). PSNR_Y 47-49 dB, SSIM_Y 0.990-0.993, size +7..17% (vs alpha 8 on 3-s clips ~45 dB, +30%). Strength needed depends on clip length and harshest profile.
+- **EXP-015** autotune on 12-s clips (ladder from alpha 4): chose alpha 4 on real content (SSIM_Y 0.990) but held-out crf36 failed 0/3 per content (preflight lacked a profile that harsh): autotune is only as protective as the harshest preflight profile; 33/48 pooled for both arms. Gradients rescued at 12 s by alpha 8 / floor 0.35 (9/12, size 3x).
 Controls so far: 0 false detections in all unmarked/wrong-key decodes (largest n: 1408; Wilson upper bounds 0.3-7 %; CRC-16 theory 2^-16 per decode).
 
 ## Candidate operating point (one source video; NOT a platform claim)

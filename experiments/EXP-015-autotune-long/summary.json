@@ -1,0 +1,106 @@
+{
+ "units": {},
+ "tests": {
+  "H_L1": {
+   "autotune_rate": 0.688,
+   "fixed_rate": 0.688,
+   "autotune_only": 9,
+   "fixed_only": 9,
+   "mcnemar_p": 1.0,
+   "supported": false
+  },
+  "H_L2": {
+   "mean_chosen_alpha_real": 4.0,
+   "ssim_fixed_real": 0.9803,
+   "ssim_autotune_real": 0.9902,
+   "supported": true
+  },
+  "H_L3": {
+   "unsafe_units": 0,
+   "fixed_recovery_on_unsafe": "0/0",
+   "supported": null
+  },
+  "fixed_on_all_units": {
+   "real_portrait": "12/12",
+   "real_portrait_inv": "12/12",
+   "testsrc2": "9/12",
+   "gradients": "0/12"
+  },
+  "control_unmarked": {
+   "decodes": 32,
+   "false_detections": 0,
+   "wilson_upper": 0.1072
+  },
+  "sham_wrong_key": {
+   "decodes": 96,
+   "false_detections": 0,
+   "wilson_upper": 0.0385
+  }
+ },
+ "markable_units": 12,
+ "unsafe_units": 0,
+ "by_content": {
+  "real_portrait": {
+   "ok": 3,
+   "unsafe": 0,
+   "first_pass": [
+    "4/0.05",
+    "4/0.05",
+    "4/0.05"
+   ]
+  },
+  "real_portrait_inv": {
+   "ok": 3,
+   "unsafe": 0,
+   "first_pass": [
+    "4/0.05",
+    "4/0.05",
+    "4/0.05"
+   ]
+  },
+  "testsrc2": {
+   "ok": 3,
+   "unsafe": 0,
+   "first_pass": [
+    "4/0.05",
+    "6/0.05",
+    "4/0.05"
+   ]
+  },
+  "gradients": {
+   "ok": 3,
+   "unsafe": 0,
+   "first_pass": [
+    "8/0.35",
+    "8/0.35",
+    "8/0.35"
+   ]
+  }
+ },
+ "markable_pooled": {
+  "fixed": {
+   "k": 33,
+   "n": 48,
+   "rate": 0.688,
+   "wilson": [
+    0.547,
+    0.801
+   ],
+   "ssim_y": 0.9877,
+   "psnr_y": 48.45,
+   "size": 1.175
+  },
+  "autotune": {
+   "k": 33,
+   "n": 48,
+   "rate": 0.688,
+   "wilson": [
+    0.547,
+    0.801
+   ],
+   "ssim_y": 0.9879,
+   "psnr_y": 46.6,
+   "size": 1.561
+  }
+ }
+}
