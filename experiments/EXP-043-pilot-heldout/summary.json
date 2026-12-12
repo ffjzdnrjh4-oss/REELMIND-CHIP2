@@ -1,0 +1,216 @@
+{
+ "K12_a0.6": {
+  "core": [
+   124,
+   132
+  ],
+  "landscape": [
+   109,
+   116
+  ],
+  "vertical": [
+   15,
+   16
+  ],
+  "D": 5.3882137557877385,
+  "dD_pct": 22.560261218726453,
+  "size_pct": 5.460806427900411
+ },
+ "K12_a0.45": {
+  "core": [
+   114,
+   132
+  ],
+  "landscape": [
+   99,
+   116
+  ],
+  "vertical": [
+   15,
+   16
+  ],
+  "D": 4.970495883727958,
+  "dD_pct": 13.058854289503262,
+  "size_pct": 2.988645543610491
+ },
+ "K16_a0.45": {
+  "core": [
+   118,
+   132
+  ],
+  "landscape": [
+   103,
+   116
+  ],
+  "vertical": [
+   15,
+   16
+  ],
+  "D": 5.161331122449583,
+  "dD_pct": 17.399590898613717,
+  "size_pct": 4.006598592982469
+ },
+ "K24_a0.35": {
+  "core": [
+   109,
+   132
+  ],
+  "landscape": [
+   94,
+   116
+  ],
+  "vertical": [
+   15,
+   16
+  ],
+  "D": 5.10603886144707,
+  "dD_pct": 16.14191363134443,
+  "size_pct": 3.6748995685355945
+ },
+ "verdicts": {
+  "H_Q1": "supported",
+  "H_Q2": true,
+  "H_Q3": [],
+  "H_Q5": true,
+  "failures_K12_a0.6": [
+   [
+    "car",
+    2,
+    "scale0.8_pad",
+    false
+   ],
+   [
+    "car",
+    2,
+    "rot3_s0.9_crf30",
+    false
+   ],
+   [
+    "car",
+    2,
+    "mirror_s0.75_crf33",
+    false
+   ],
+   [
+    "car",
+    14,
+    "rot3_s0.9_crf30",
+    false
+   ],
+   [
+    "car",
+    14,
+    "mirror_s0.75_crf33",
+    false
+   ],
+   [
+    "pbc",
+    5,
+    "screen_record",
+    false
+   ],
+   [
+    "pbc",
+    5,
+    "mirror_s0.75_crf33",
+    false
+   ],
+   [
+    "pbc",
+    30,
+    "scale0.8_pad",
+    false
+   ],
+   [
+    "pbc",
+    30,
+    "screen_record",
+    false
+   ],
+   [
+    "pbc",
+    30,
+    "mirror_s0.75_crf33",
+    false
+   ],
+   [
+    "classroom",
+    4,
+    "screen_record",
+    true
+   ],
+   [
+    "classroom",
+    20,
+    "screen_record",
+    true
+   ],
+   [
+    "fruit",
+    5,
+    "rot3_s0.9_crf30",
+    true
+   ],
+   [
+    "fruit",
+    5,
+    "mirror_s0.75_crf33",
+    true
+   ],
+   [
+    "fruit",
+    35,
+    "rot3_s0.9_crf30",
+    true
+   ],
+   [
+    "fruit",
+    35,
+    "mirror_s0.75_crf33",
+    false
+   ],
+   [
+    "faces",
+    5,
+    "mirror_s0.75_crf33",
+    false
+   ],
+   [
+    "faces",
+    40,
+    "mirror_s0.75_crf33",
+    false
+   ],
+   [
+    "bolt",
+    18,
+    "crop916",
+    false
+   ],
+   [
+    "bolt",
+    18,
+    "mirror_s0.75_crf33",
+    true
+   ],
+   [
+    "fruit916",
+    5,
+    "scale0.8_pad",
+    false
+   ],
+   [
+    "fruit916",
+    5,
+    "rot3_s0.9_crf30",
+    true
+   ],
+   [
+    "fruit916",
+    5,
+    "mirror_s0.75_crf33",
+    false
+   ]
+  ]
+ }
+}
