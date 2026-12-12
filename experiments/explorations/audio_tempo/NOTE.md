@@ -10,3 +10,7 @@ Consequences stated honestly:
 - A speed edit or any audio retiming (even 0.01 %) loses the **audio** marker. The **video** marker is static and survives speed changes (EXP-035: speed 1.25× / 0.5×, 48/48 cells), which is the reason to keep two channels.
 - Standard re-encodes (AAC / MP3 / Opus, resampling to 44.1/48 kHz with exact duration) do not change the time scale and were decoded (EXP-036); whether a given platform pipeline conforms audio duration to video by stretching is **unknown (H3 territory)**.
 - Status: **open limit, documented, not eliminated.** First candidate for further work if audio retiming turns out to occur on the target pipeline.
+
+
+## Update (EXP-047)
+The open limit is now **partly solved** for plain-resampling time-scale errors up to |eps| <= 1.5e-3: `reelmind_chip/audio_rate.py` (joint lag + time-scale search) recovers 209/252 retimed cells vs 0/252 for the fixed-lag detector, with 0 false detections in 84 controls (`experiments/EXP-047-audio-rate-scan/REPORT.md`; opt-in CLI `--audio-rate-scan`). Larger errors, real speed edits and pitch-preserving tempo changes (WSOLA) remain unsolved.

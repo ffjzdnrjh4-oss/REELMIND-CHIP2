@@ -59,7 +59,7 @@ def scan(y, fs, key, sym_s=0.09, max_lag_s=2.0, expected_start=0, eps_max=EPS_MA
     d = d or max(1, int(fs // 12000))
     L, total = layout_len(fs, sym_s)
     lo = max(0, expected_start - int(max_lag_s * fs))
-    hi = min(len(y) - int(total * (1 - eps_max)), expected_start + int(max_lag_s * fs))
+    hi = min(len(y) - int(total * (1 + eps_max)) - 2 * L, expected_start + int(max_lag_s * fs))          # the (possibly stretched) layout must fit inside y
     if hi < lo:
         return []
     span = (hi - lo) + int(total * (1 + eps_max)) + 2 * L

@@ -118,18 +118,28 @@ def embed(src, dst, key, content_id, strength, floor, start=None, duration=None,
     return {"out": dst, "params": p.tag(), "content_id": content_id, "pilots": float(pilots)}
 
 
-def detect_audio(path, key):
+def detect_audio(path, key, rate_scan=False):
     """Blind audio-channel detection with the v2 detector (whitened matched filter, non-coherent whole-layout sync, copy combining; EXP-034/036).
-    Needs >= 10.4 s of audio; stereo is mixed to mono. Decodes v1- and v2-embedded files alike (the embedding is identical)."""
+    Needs >= 10.4 s of audio; stereo is mixed to mono. Decodes v1- and v2-embedded files alike (the embedding is identical).
+    rate_scan=True: if the ordinary decode finds nothing, search a time-scale error of the received audio, |eps| <= 1.5e-3 (plain resampling), jointly with the
+    start lag (audio_rate.py, EXP-047). Acceptance by either route is a decision from two CRC tests; the result reports `route` and the estimated `eps`."""
     from . import audio_v2, signature
     x = signature.audio_pcm(path, sr=AUDIO_FS).astype("float32")
     if len(x) < audio_v2.layout_len(AUDIO_FS, 0.09)[1]:
         return {"detected": False, "reason": "audio missing or shorter than the 10.4 s the payload needs"}
     z, lag, _ = audio_v2.symbol_stats(x, AUDIO_FS, key, 0.0, True)
-    if z is None:
-        return {"detected": False, "reason": "no synchronisation candidate"}
-    _, ok, cid = audio_v2.decode_z(z)
-    return {"detected": bool(ok), "content_id": int(cid) if ok else None, "mean_abs_z": round(float(np.mean(np.abs(z))), 2), "lag_samples": int(lag)}
+    res = {"detected": False, "reason": "no synchronisation candidate"}
+    if z is not None:
+        _, ok, cid = audio_v2.decode_z(z)
+        res = {"detected": bool(ok), "content_id": int(cid) if ok else None, "mean_abs_z": round(float(np.mean(np.abs(z))), 2), "lag_samples": int(lag)}
+    if rate_scan and not res["detected"]:
+        from . import audio_rate
+        zr, lr, eps, _ = audio_rate.symbol_stats_rate(x.astype("float64"), AUDIO_FS, key)
+        if zr is not None:
+            _, ok, cid = audio_v2.decode_z(zr)
+            if ok:
+                return {"detected": True, "content_id": int(cid), "mean_abs_z": round(float(np.mean(np.abs(zr))), 2), "lag_samples": int(lr), "eps": float(eps), "route": "rate-scan"}
+    return res
 
 
 def _read_ids(path):
@@ -268,6 +278,7 @@ def main(argv=None):
             s.add_argument("--strength", type=float, default=DEFAULT["strength"]); s.add_argument("--floor", type=float, default=DEFAULT["floor"])
         if name == "detect":
             s.add_argument("--audio", action="store_true", help="also run the audio-channel detector")
+            s.add_argument("--audio-rate-scan", action="store_true", help="with --audio: if the ordinary audio decode finds nothing, also search a time-scale error of the received audio, |eps| <= 0.15%% (plain resampling only; EXP-047: 209/252 vs 0/252 retimed cells, ~1.7x decode time; no help against pitch-preserving tempo editors or larger speed changes). Acceptance by either route is two CRC tests")
             s.add_argument("--joint", action="store_true", help="joint audio+video soft-decision decoding (EXP-039); reports single-channel and joint results; with --ids also a joint closed-set decision")
             s.add_argument("--align", action="store_true", help="search crop/pad offsets before decoding (about 20 s per 720p file)")
             s.add_argument("--canvas", help="WxH of the originally marked canvas (default: the file's own size)")
@@ -285,7 +296,7 @@ def main(argv=None):
             print(json.dumps(res, indent=1)); return
         res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, a.align, a.geometry, _read_ids(a.ids) if a.ids else None, a.pilot_k, a.sync_frames)
         if a.audio:
-            res = {"video": res, "audio": detect_audio(a.input, a.key)}
+            res = {"video": res, "audio": detect_audio(a.input, a.key, a.audio_rate_scan)}
     elif a.cmd == "autotune":
         from . import tune
         bad = [t for t in a.profiles if t not in transforms.CATALOG]

@@ -181,3 +181,16 @@ def test_audio_db_argument_parser():
     assert cli._audio_db_arg("auto") == "auto" and cli._audio_db_arg("-32") == -32.0
     with pytest.raises(argparse.ArgumentTypeError):
         cli._audio_db_arg("loud")
+
+
+def test_audio_rate_scan_option_recovers_a_retimed_audio_track(tmp_path):
+    src, out, rt = str(tmp_path / "s.mp4"), str(tmp_path / "m.mp4"), str(tmp_path / "rt.mp4")
+    _make_clip(src, w=320, h=192, secs=12)
+    cli.embed(src, out, "rs-key", 4321, 8.0, 0.05, audio_db=-30.0)
+    assert cli.detect_audio(out, "rs-key")["detected"]
+    # plain-resampling retime of the audio track by +0.07 % (the video stream is copied): ordinary decode fails, the opt-in scan recovers it
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", out, "-af", f"asetrate={int(cli.AUDIO_FS * 1.0007)},aresample={cli.AUDIO_FS}", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", rt], check=True)
+    assert not cli.detect_audio(rt, "rs-key")["detected"]
+    r = cli.detect_audio(rt, "rs-key", rate_scan=True)
+    assert r["detected"] and r["content_id"] == 4321 and r["route"] == "rate-scan" and abs(r["eps"] - (1 / 1.0007 - 1)) < 4e-5
+    assert not cli.detect_audio(rt, "wrong-key", rate_scan=True)["detected"]

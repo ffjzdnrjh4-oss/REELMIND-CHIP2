@@ -101,3 +101,16 @@ def test_rate_scan_does_not_decode_unmarked_or_wrong_key():
     for sig, key in ((x, "rk"), (a2.embed(x, FS, bits, "rk-other", -34.0), "rk")):
         z, lag, eps, M = ar.symbol_stats_rate(sig.astype(np.float64), FS, key)
         assert z is None or not a2.decode_z(z)[1]
+
+
+def test_rate_scan_on_a_file_barely_longer_than_the_layout():
+    """Regression: a stretched layout must still fit; the lag window used to run past the end of a short file and the scan returned no candidate at all."""
+    from reelmind_chip import audio_rate as ar
+    x = _host(secs=11.9); bits = payload.pack(779)
+    y = a2.embed(x, FS, bits, "rk", -34.0).astype(np.float64)
+    r = 1.0006
+    y_rec = np.interp(np.arange(int((len(y) - 1) / r)) * r, np.arange(len(y)), y)
+    z, lag, eps, M = ar.symbol_stats_rate(y_rec, FS, "rk")
+    assert z is not None
+    b, ok, cid = a2.decode_z(z)
+    assert ok and cid == 779

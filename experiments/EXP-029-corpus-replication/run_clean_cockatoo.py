@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path.insert(0, ROOT)
 import numpy as np
 from reelmind_chip import lab, video_io
-spec = importlib.util.spec_from_file_location("e29", os.path.join(HERE, "run.py")); R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
+spec = importlib.util.spec_from_file_location("e29", os.path.join(HERE, "run.py")); R = importlib.util.module_from_spec(spec); sys.modules["e29"] = R; spec.loader.exec_module(R)   # registered so that multiprocessing can pickle R.job by reference
 CFG = R.CFG
 if __name__ == "__main__":
     work = "/tmp/exp029"; rng = np.random.default_rng(20292); jobs, cjobs = [], []
