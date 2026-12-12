@@ -119,7 +119,7 @@ def decode_geometric(path, p, canvas, ids=None, K=8, sync_frames=30, n_decoy_key
         for d in dets:
             d.update_coefs(coefs, i)
     r = dets[0].result()
-    out.update({"A": np.asarray(est["A"]).tolist(), "t": np.asarray(est["t"]).tolist(), "detected": r.detected, "mean_abs_z": round(r.mean_abs_z, 3)})
+    out.update({"A": np.asarray(est["A"]).tolist(), "t": np.asarray(est["t"]).tolist(), "detected": r.detected, "content_id": int(r.content_id) if r.detected else None, "mean_abs_z": round(r.mean_abs_z, 3)})
     if true_bits is not None:
         out["exact"] = bool(r.detected and np.array_equal(r.bits, true_bits))
     for k in ("inliers", "coherence", "snr", "quality", "lat_quality"):

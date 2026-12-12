@@ -103,3 +103,29 @@ def test_multimodal_embed_detect_and_audio_replacement(tmp_path):
     assert not cli.detect_audio(out, "other")["detected"]
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", out, "-an", "-c:v", "copy", silent], check=True)   # audio replaced/removed
     assert not cli.detect_audio(silent, "mm-key")["detected"] and cli.detect(silent, "mm-key", 12.0, 0.05)["detected"]
+
+
+def test_closed_set_ids_and_geometry_pilots(tmp_path):
+    src, out, rot = str(tmp_path / "s.mp4"), str(tmp_path / "m.mp4"), str(tmp_path / "r.mp4")
+    _make_clip(src, w=640, h=384, secs=3)
+    cli.embed(src, out, "cs-key", 4242, 8.0, 0.05, pilots=1.5, pilot_k=12)
+    ids = tmp_path / "ids.txt"; ids.write_text("# candidate ids\n" + "\n".join(str(i) for i in [7, 99, 4242, 123456, 2 ** 27]) + "\n")
+    r = cli.detect(out, "cs-key", 8.0, 0.05, ids=cli._read_ids(str(ids)))
+    assert r["detected"] and r["closed_set"]["accepted"] and r["closed_set"]["id"] == 4242
+    # geometry: a horizontal flip is invisible to the plain detector, recovered by the pilots
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", out, "-vf", "hflip", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", rot], check=True)
+    assert not cli.detect(rot, "cs-key", 8.0, 0.05)["detected"]
+    g = cli.detect(rot, "cs-key", 8.0, 0.05, canvas=(640, 384), geometry=True, ids=cli._read_ids(str(ids)))
+    assert g["sync"] and g["detected"] and g["content_id"] == 4242 and g["closed_set"]["accepted"]
+    # an unmarked file must not be accepted
+    assert not cli.detect(src, "cs-key", 8.0, 0.05, ids=cli._read_ids(str(ids)))["closed_set"]["accepted"]
+
+
+def test_audio_v2_embed_detect_through_cli_with_aac(tmp_path):
+    src, out = str(tmp_path / "s.mp4"), str(tmp_path / "m.mp4")
+    _make_clip(src, w=320, h=192, secs=12)
+    cli.embed(src, out, "au-key", 777, 8.0, 0.05, audio_db=-30.0)
+    r = cli.detect_audio(out, "au-key")
+    assert r["detected"] and r["content_id"] == 777
+    assert not cli.detect_audio(out, "wrong-key")["detected"]
+    assert not cli.detect_audio(src, "au-key")["detected"]

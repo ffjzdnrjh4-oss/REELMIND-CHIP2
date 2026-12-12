@@ -6,7 +6,7 @@ import numpy as np
 from . import payload, video_io, transforms
 from .spec import Params
 from .embedder import embed_frame
-from .pipeline import decode_file
+from .pipeline import decode_file, decode_geometric, decode_closed_set
 
 DEFAULT = dict(strength=8.0, floor=0.05)
 PREFLIGHT_PROFILES = ("x264_crf33", "scale75_crf28", "x264_crf36")
@@ -46,26 +46,36 @@ AUDIO_FS = 48000
 
 
 def _mux_marked_audio(video_only, src, dst, key, content_id, audio_db, start, duration):
-    """Mark the audio of src (every channel, same PN; EXP-023/025) and mux it with the already marked video."""
+    """Mark the audio of src (every channel, same PN; EXP-023/025/034) and mux it with the already marked video. The 10.4 s layout is repeated as
+    many times as fits (up to 4); the v2 detector combines the copies."""
     import numpy as np
-    from . import audio_marker, signature
+    from . import audio_v2, signature
     probe = video_io.probe(src)["audio"]
     ch = max(1, min(2, int(probe["channels"])))
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin"] + (["-ss", str(start)] if start is not None else []) + ["-i", src] + (["-t", str(duration)] if duration is not None else []) + ["-vn", "-ac", str(ch), "-ar", str(AUDIO_FS), "-f", "f32le", "-"]
     import subprocess
     raw = np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, dtype="<f4").reshape(-1, ch)
     bits = payload.pack(content_id)
-    marked = np.stack([audio_marker.embed(raw[:, c], AUDIO_FS, bits, key, audio_db) for c in range(ch)], axis=1)
+    reps = max(1, audio_v2.max_repeats(raw.shape[0], AUDIO_FS))
+    marked = np.stack([audio_v2.embed(raw[:, c], AUDIO_FS, bits, key, audio_db, repeats=reps) for c in range(ch)], axis=1)
     marked = np.clip(marked, -1.0, 1.0).astype("<f4")                  # clip once, at export
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", video_only, "-f", "f32le", "-ar", str(AUDIO_FS), "-ac", str(ch), "-i", "-",
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", dst], input=marked.tobytes(), check=True)
 
 
-def embed(src, dst, key, content_id, strength, floor, start=None, duration=None, crf=18, n_pos=10, band="mid", audio_db=None):
+def _embed_luma(y, i, bits, p, key, pilots, pilot_k):
+    out = embed_frame(y, bits, p, i)
+    if pilots > 0:                                           # EXP-033/037: geometry pilots; NOTE their visibility/size cost
+        from . import geometry
+        out = np.clip(np.rint(geometry.embed_pilots(out.astype(np.float32), y, key, pilots, pilot_k)), 0, 255).astype(np.uint8)
+    return out
+
+
+def embed(src, dst, key, content_id, strength, floor, start=None, duration=None, crf=18, n_pos=10, band="mid", audio_db=None, pilots=0.0, pilot_k=12):
     info = video_io.probe(src)
     p = _params(info, key, strength, floor, n_pos, band)
     bits = payload.pack(content_id)
-    frames = ((embed_frame(y, bits, p, i), u, v) for i, (y, u, v) in enumerate(video_io.read_frames(src, start, duration)))
+    frames = ((_embed_luma(y, i, bits, p, key, pilots, pilot_k), u, v) for i, (y, u, v) in enumerate(video_io.read_frames(src, start, duration)))
     if audio_db is not None:
         if not info["audio"]:
             raise SystemExit("--audio-db needs a source with an audio stream")
@@ -73,29 +83,56 @@ def embed(src, dst, key, content_id, strength, floor, start=None, duration=None,
             vo = os.path.join(d, "v.mp4")
             video_io.write_video(frames, vo, info["width"], info["height"], info["fps"], crf=crf)
             _mux_marked_audio(vo, src, dst, key, content_id, float(audio_db), start, duration)
-        return {"out": dst, "params": p.tag(), "content_id": content_id, "audio_db": float(audio_db)}
+        return {"out": dst, "params": p.tag(), "content_id": content_id, "audio_db": float(audio_db), "pilots": float(pilots)}
     video_io.write_video(frames, dst, info["width"], info["height"], info["fps"], crf=crf, audio_src=src if info["audio"] else None,
                          audio_start=start, audio_dur=duration)
-    return {"out": dst, "params": p.tag(), "content_id": content_id}
+    return {"out": dst, "params": p.tag(), "content_id": content_id, "pilots": float(pilots)}
 
 
 def detect_audio(path, key):
-    """Blind audio-channel detection (needs >= 10.4 s of audio; stereo is mixed to mono)."""
-    from . import audio_marker, signature
+    """Blind audio-channel detection with the v2 detector (whitened matched filter, non-coherent whole-layout sync, copy combining; EXP-034/036).
+    Needs >= 10.4 s of audio; stereo is mixed to mono. Decodes v1- and v2-embedded files alike (the embedding is identical)."""
+    from . import audio_v2, signature
     x = signature.audio_pcm(path, sr=AUDIO_FS).astype("float32")
-    if len(x) < audio_marker.layout_len(AUDIO_FS, 0.09)[1]:
+    if len(x) < audio_v2.layout_len(AUDIO_FS, 0.09)[1]:
         return {"detected": False, "reason": "audio missing or shorter than the 10.4 s the payload needs"}
-    r = audio_marker.detect(x, AUDIO_FS, key)
-    return {"detected": r["detected"], "content_id": r["content_id"], "mean_abs_z": round(r["mean_abs_z"], 2)}
+    z, lag, _ = audio_v2.symbol_stats(x, AUDIO_FS, key, 0.0, True)
+    if z is None:
+        return {"detected": False, "reason": "no synchronisation candidate"}
+    _, ok, cid = audio_v2.decode_z(z)
+    return {"detected": bool(ok), "content_id": int(cid) if ok else None, "mean_abs_z": round(float(np.mean(np.abs(z))), 2), "lag_samples": int(lag)}
 
 
-def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=False):
-    """align=True: search the block-grid phase/shift (crop or pad up to ~23 px at top/left; EXP-012) before the single CRC decision."""
+def _read_ids(path):
+    with open(path, encoding="utf-8") as f:
+        ids = [int(l.split()[0]) for l in f if l.strip() and not l.lstrip().startswith("#")]
+    if not ids:
+        raise SystemExit("--ids file is empty")
+    return ids
+
+
+def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=False, geometry=False, ids=None, pilot_k=12):
+    """align=True: search the block-grid phase/shift (crop or pad up to ~23 px at top/left; EXP-012) before the single CRC decision.
+    geometry=True: blind pilot-constellation synchronisation (needs a file embedded with --pilots; EXP-033). ids: closed-set identification among
+    a known id list with a per-file calibrated null (EXP-030/031); the result then also reports `closed_set`."""
     info = video_io.probe(path)
     if align and canvas is None:
         raise SystemExit("--align needs --canvas WxH (the ORIGINALLY marked canvas): the key-derived layout depends on it")
     canvas = canvas or (info["width"], info["height"])
     p = Params(method="ss", strength=float(strength), key=key, width=canvas[0], height=canvas[1], n_pos=int(n_pos), band=band, masking=True, temporal="static", fec=True, mask_floor=float(floor))
+    if geometry:
+        r = decode_geometric(path, p, canvas, ids, pilot_k, 30, 8, 1e-3, None, "pilot", 0)
+        res = {"sync": r["sync"], "detected": bool(r.get("detected", False)), "content_id": r.get("content_id"), "mean_abs_z": r.get("mean_abs_z")}
+        if "A" in r:
+            res["A"], res["t"] = r["A"], r["t"]
+        if ids is not None and r["sync"]:
+            res["closed_set"] = {"id": r["cs_id"], "accepted": bool(r["cs_accepted"]), "score": round(r["cs_score"], 1), "threshold": round(r["cs_threshold"], 1)}
+        return res
+    if ids is not None:
+        r = decode_closed_set(path, p, canvas, ids, 8, 1e-3, 0)
+        d0 = detect(path, key, strength, floor, canvas, n_pos, band, False)
+        d0["closed_set"] = {"id": r["id"], "accepted": bool(r["accepted"]), "score": round(r["score"], 1), "threshold": round(r["threshold"], 1), "sigma_null": round(r["sigma_null"], 2)}
+        return d0
     if align:
         from .pipeline import decode_aligned
         r = decode_aligned(path, p)         # no rescale: crop/pad only; the file keeps its own size
@@ -138,7 +175,9 @@ def main(argv=None):
         if name == "embed":
             s.add_argument("output"); s.add_argument("--id", type=int, required=True)
             s.add_argument("--start", type=float); s.add_argument("--duration", type=float)
-            s.add_argument("--audio-db", type=float, help="also mark the audio channel at this strength in dB relative to the local RMS (EXP-025: -26 dB, host-to-watermark SNR ~27.5 dB, needs >= 10.4 s of audio, audibility untested)")
+            s.add_argument("--audio-db", type=float, help="also mark the audio channel at this strength in dB relative to the local RMS (EXP-034: with the v2 detector -32 dB decoded 91%% of codec cells over 7 sources, -26 dB 100%%; needs >= 10.4 s of audio; repeated up to 4x when longer; audibility UNTESTED on humans)")
+            s.add_argument("--pilots", type=float, default=0.0, help="amplitude (luma levels) of the geometry pilots (0 = off). EXP-033: 1.0-1.5 recover rotation/mirror/scale/crop/screen-record but raise the visibility proxy by +73..+140%% and file size by +24..+39%%; see EXP-037 for cheaper settings")
+            s.add_argument("--pilot-k", type=int, default=12, help="number of pilots (embed and detect must agree)")
         if name in ("preflight", "autotune"):
             s.add_argument("--start", type=float, default=0.0); s.add_argument("--duration", type=float, default=3.0)
         if name == "autotune":
@@ -155,12 +194,15 @@ def main(argv=None):
             s.add_argument("--audio", action="store_true", help="also run the audio-channel detector")
             s.add_argument("--align", action="store_true", help="search crop/pad offsets before decoding (about 20 s per 720p file)")
             s.add_argument("--canvas", help="WxH of the originally marked canvas (default: the file's own size)")
+            s.add_argument("--geometry", action="store_true", help="blind pilot-constellation geometry sync (file must have been embedded with --pilots); needs --canvas of the originally marked size when the file was rescaled")
+            s.add_argument("--ids", help="text file with one candidate content id per line: closed-set identification with a per-file calibrated false-alarm control (EXP-030/031)")
+            s.add_argument("--pilot-k", type=int, default=12, help="number of pilots used at embedding")
     a = ap.parse_args(argv)
     a.key = resolve_key(a.key, a.key_file)
     if a.cmd == "embed":
-        res = embed(a.input, a.output, a.key, a.id, a.strength, a.floor, a.start, a.duration, n_pos=a.n_pos, band=a.band, audio_db=a.audio_db)
+        res = embed(a.input, a.output, a.key, a.id, a.strength, a.floor, a.start, a.duration, n_pos=a.n_pos, band=a.band, audio_db=a.audio_db, pilots=a.pilots, pilot_k=a.pilot_k)
     elif a.cmd == "detect":
-        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, a.align)
+        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, a.align, a.geometry, _read_ids(a.ids) if a.ids else None, a.pilot_k)
         if a.audio:
             res = {"video": res, "audio": detect_audio(a.input, a.key)}
     elif a.cmd == "autotune":
