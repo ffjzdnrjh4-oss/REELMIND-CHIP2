@@ -1,0 +1,24 @@
+{
+  "id": "EXP-041b",
+  "title": "Second blinded clean-room round: a NEW implementer, spec revision 2, no role hints in the manifest, new sources, audio offsets / repeats / trimmed starts, more controls",
+  "status": "pre-registered (committed before the test set is built and before the implementer is started)",
+  "evidence_scope": "local lab; strengthens the H2 gate ('independent decoder') beyond EXP-041. H3-H5 NOT TESTED; says nothing about any platform.",
+  "differences_from_EXP-041": [
+    "a different implementer (fresh agent, no shared context) that sees ONLY docs/CLEAN_ROOM_SPEC.md revision 2 and the test files",
+    "manifest gives every file a key of the same form; wrong-key files are indistinguishable from the others (EXP-041 leaked the two wrong-key files through the key names)",
+    "controls: 10 video + 10 audio (EXP-041: 2 + 2), half unmarked, half wrong-key",
+    "video sources include the seven new CC-BY sources of EXP-042 (12-fps, full-range, 1080p, 60-fps material) and 4 files at alpha 6",
+    "audio: start offsets 0..2 s, two-copy layouts, and two files whose first 3 s were cut off (preamble of copy 1 lost, copy 2 intact), plus one stress file at -44 dB that the clean-room baseline is not expected to decode"
+  ],
+  "implementer_instructions": "use ONLY docs/CLEAN_ROOM_SPEC.md (revision 2) + numpy + ffmpeg/ffprobe; do not read reelmind_chip/, experiments/, /tmp/.indep_truth*, other /tmp paths; report every ambiguity or error in the spec; for each file output detected yes/no and the 28-bit content id (CRC-16 and version=1 must hold); a file with no valid payload must be reported as not detected (do not guess).",
+  "test_set": "make_testset_b.py -> /tmp/indep2/testset (media + manifest.json) and /tmp/.indep2_truth/truth.json (sealed). Files are shuffled into anonymous names V01.. / A01..; roles are not visible.",
+  "scoring": "score.py: exact recovery of the 28-bit content id; a detection on a control (unmarked or wrong-key) is a false detection; reference = pipeline.decode_file (video, blind exact) and audio_v2.symbol_stats + decode_z (audio, non-coherent sync).",
+  "hypotheses": {
+    "H_D1": "Video: the independent decoder recovers the exact id on >= 80% of the marked video files that the reference decoder recovers, and on >= 12 of the 16 marked files.",
+    "H_D2": "Audio (13 marked files, excluding the -44 dB stress file): the independent decoder recovers >= 70% of those that the reference v2 detector recovers.",
+    "H_D3": "Controls: 0 false detections among the 10 video + 10 audio controls (Wilson upper bound reported; 0/20 gives an upper bound of about 16%).",
+    "H_D4": "Spec revision 2 completeness (descriptive): the implementer's list of remaining ambiguities / errors; each is fixed in the spec before the project says 'independently verified'.",
+    "H_D5": "Descriptive: per-category audio results (offset 0.4-2.0 s; two copies; first 3 s trimmed; -44 dB stress) for the independent and the reference decoders, and every file on which the two disagree."
+  },
+  "limits": ["one implementer per round; 16 + 14 marked files", "the key-derivation recipe is in the spec (this tests decoding and spec completeness, not the PRNG/hash primitive)", "honour-system isolation of the agent", "geometry (pilots), closed-set rules and fusion are NOT in the spec and are not tested here"]
+}
