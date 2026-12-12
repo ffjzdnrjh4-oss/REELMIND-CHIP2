@@ -18,7 +18,10 @@
 5. Content limits: gradients (smooth) fail below floor 0.35 and are marginal there; high-frequency noise inflates size 6x (EXP-005/006). A per-video preflight is therefore required.
 6. Delivery-profile survival: 9:16 1080x1920 to 720x1280@1500k/800k and 540x960@800k 8/8; 360x640@400k 0/8, scale and bitrate confounded (EXP-007).
 7. Content signatures (visual DCT-hash, audio fingerprint) separate 12 segments perfectly under 6/4 transforms; hashing a signature into an id is unstable, so the id is a registry key (EXP-008; one video, coarse).
-8. Controls: no false detection in 0/176 unmarked and 0/1408 wrong-key decodes in EXP-002 and in later experiments; EXP-009 tests the decision rule against a Gaussian null (see its REPORT).
+8. Starved delivery is bitrate-driven (EXP-010) and clip length compensates (EXP-013: 12-s clips pass 400 kbit/s profiles); alpha 5-6 suffices on 12-s clips (EXP-014).
+9. Crop/pad up to 21 px recovered 84/84 by a signed alignment search; any scale mismatch >= 0.3 % is fatal (EXP-012).
+10. Preflight autotune chooses per-video strength and refuses unmarkable content but is limited by the harshest listed profile (EXP-011/015/016).
+11. Controls: no false detection in 0/176 unmarked and 0/1408 wrong-key decodes in EXP-002 and in later experiments; EXP-009 tests the decision rule against a Gaussian null (see its REPORT).
 
 ## Literature position (sources actually opened: see register)
 Video Seal (WM-001) reports compression-averaged bit accuracy 0.85 at 96 bits and cautions that PSNR/SSIM/VMAF do not capture video artifacts; not comparable numerically to our 48-bit FEC results and not run here (needs torch+weights, no approval). Pixel Seal (WM-002) abstract only. The 12-paper review in `PROJECT_RESEARCH_AUDIT.md` covers recommender context.

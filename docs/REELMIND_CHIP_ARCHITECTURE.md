@@ -17,11 +17,18 @@ Modules (all in `reelmind_chip/`, 30 tests): `payload`, `spec`, `dct`, `embedder
 | criterion | B1 SS+FEC (alpha 8) | B2 QIM (delta 32-40) | C signature alone | E metadata (C2PA/IPTC) |
 |---|---|---|---|---|
 | survives CRF33/36, 0.75x+CRF28 (EXP-001..005) | 12/12 per real content | 16/16 only at delta>=32 | n/a (no payload) | stripped by re-encode (not tested here; Meta itself says markers can be stripped) |
-| survives 540x960 @ 800k ABR (EXP-007) | 8/8 | not tested | n/a | not tested |
+| survives 540x960 @ 800k ABR (EXP-007) | 8/8 (3-s clips); at 400 kbit/s depends on clip length (EXP-013: 12 s 8/8 at 720w and 540w, 6/8 at 360w) | not tested | n/a | not tested |
 | SSIM_Y at that robustness (EXP-002/004) | 0.96-0.98 | 0.89-0.92 | unchanged | unchanged |
 | content dependence | fails on smooth gradients, high-frequency noise (EXP-005/006) | not tested | robust to all tested transforms (AUC 1.0, EXP-008) | n/a |
 | documented platform use | none found | none found | Instagram documents audio/visual matching for originality (META-011) | C2PA/IPTC AI labels for images only (META-010) |
 B3 (neural, Video Seal-class) is literature-only (WM-001/002): not installed; a fair comparison needs torch + weights + licence review + user approval.
+
+## Measured design rules (EXP-010..016, local, one real source video)
+1. Survival at low bitrate is **bitrate-driven, not scale-driven** (EXP-010) and **improves with clip length** ~ sqrt(frames) (EXP-013): 3-s boundary statements are conservative.
+2. Strength can be lowered on long clips: alpha 5-6 on 12-s clips passes 720w/540w@400k (EXP-014); PSNR_Y 47-49 dB, SSIM_Y 0.990-0.993, size +7..17 %.
+3. Geometry: the detector needs the exact block grid; a signed (pad/crop) alignment search with one CRC test recovers offsets up to 21 px (84/84, EXP-012); a scale mismatch of 0.3 % already destroys recovery, so the delivered frame must be rescaled to the exact marked canvas.
+4. Preflight autotune (`tune.py`) chooses (alpha, floor) per video; it is exactly as protective as the harshest profile in its list (EXP-011/015/016) and returns 'unsafe' for content that cannot carry the mark (3-s smooth/noisy content; 12-s gradients become markable at alpha 8 / floor 0.35 at 3x size).
+5. False-positive control: CRC-16 + version rule, 9/20M Gaussian-null trials (EXP-009); empirical 0 in several hundred control decodes per experiment.
 
 ## Costs and limits (observed)
 Marked CRF-18 export is 1.2-1.4x the unmarked size; export PSNR_Y 40-45 dB; imperceptibility is **not** established (no human test, no VMAF; Video Seal's authors state PSNR/SSIM/VMAF do not capture video artifacts). One real source video. Failure boundaries: CRF36 at low alpha, 360x640@400k, smooth content, unknown geometry.
