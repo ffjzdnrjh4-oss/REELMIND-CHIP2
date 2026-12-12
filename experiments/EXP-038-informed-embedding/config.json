@@ -1,0 +1,102 @@
+{
+  "id": "EXP-038",
+  "title": "Informed (host-aware) per-symbol gain embedding vs plain spread spectrum at equal energy",
+  "status": "pre-registered (committed before the first run)",
+  "evidence_scope": "local lab H0-H2; visibility proxies only; H3-H5 NOT TESTED",
+  "motivation": "EXP-028/031 showed that a static host adds coherently over frames (null z scale 1.2-6.1 across files), i.e. host interference is a large part of the detector noise for some contents. The embedder knows the host. informed.py gives each coded symbol a gain g_k = clip(kappa - b_k z_host_k / m, 0.4, 2.5), renormalised to mean(g^2)=1 (equal total energy), so symbols the host works against get more energy. Literature (research/LITERATURE_SCAN_2026-12.md) expects the gain to vanish when codec noise dominates host interference; this experiment measures it.",
+  "clips": [
+    [
+      "user",
+      12
+    ],
+    [
+      "user",
+      22
+    ],
+    [
+      "cockatoo",
+      0.5
+    ],
+    [
+      "cockatoo",
+      5
+    ],
+    [
+      "bbb",
+      0.2
+    ],
+    [
+      "bikes",
+      3.5
+    ]
+  ],
+  "clip_s": 3.0,
+  "marker": {
+    "n_pos": 10,
+    "floor": 0.05,
+    "fec": true,
+    "temporal": "static",
+    "export_crf": 18
+  },
+  "arms": [
+    {
+      "name": "plain6",
+      "alpha": 6.0,
+      "informed": false
+    },
+    {
+      "name": "inf6",
+      "alpha": 6.0,
+      "informed": true,
+      "kappa": 1.0
+    },
+    {
+      "name": "plain8",
+      "alpha": 8.0,
+      "informed": false
+    }
+  ],
+  "transforms": [
+    "none",
+    "crf28",
+    "crf33",
+    "crf36",
+    "scale75_crf28",
+    "fps24_crf28",
+    "abr_x0.667_800k",
+    "abr_x0.5_400k"
+  ],
+  "harsh": [
+    "crf36",
+    "abr_x0.667_800k",
+    "abr_x0.5_400k"
+  ],
+  "metrics": [
+    "exact (blind decode of the per-symbol statistics, CRC ok)",
+    "closed-set accepted and correct (N=1000, per-file calibration, 6 decoy keys)",
+    "raw symbol error rate: fraction of the 108 coded symbols whose hard decision differs from the truth (continuous, paired)",
+    "score/threshold ratio of the closed-set test",
+    "Watson D mean, PSNR_Y, size ratio"
+  ],
+  "controls": {
+    "unmarked_true_key": [
+      "none",
+      "crf33"
+    ],
+    "arm": "inf6"
+  },
+  "hypotheses": {
+    "H_I1": "On the harsh transforms (crf36, abr_x0.667_800k, abr_x0.5_400k; 6 clips x 3 = 18 paired cells) inf6 has a lower mean raw symbol error rate than plain6 by >= 15% (relative) AND a paired sign test (two-sided) p < 0.05.",
+    "H_I2": "inf6 closed-set recovers at least 2 more of the 18 harsh cells than plain6.",
+    "H_I3": "No visibility penalty: mean Watson D within +-10% and size ratio within +-5% of plain6.",
+    "H_I4": "No harm on mild transforms (none, crf28, scale75_crf28, fps24_crf28; 24 cells): inf6 closed-set >= plain6 - 1 cell.",
+    "H_I5": "Controls: 0 closed-set acceptances on unmarked masters (inf6).",
+    "H_I6": "Descriptive: how close inf6 gets to plain8 (the reference for 'what +2.5 dB energy buys') on the harsh cells."
+  },
+  "decision_rule": "Adopt informed embedding only if H_I1 AND H_I3 hold. Otherwise report it as a negative result (an expected one if codec noise dominates).",
+  "limits": [
+    "6 clips, 3 s, one run",
+    "host z computed from the unmarked source, applied before an unknown codec",
+    "the per-symbol gain depends on the layout: a different key gives different gains"
+  ]
+}

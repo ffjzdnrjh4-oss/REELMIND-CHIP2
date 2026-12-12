@@ -15,8 +15,9 @@ def get_layout(p: Params) -> Layout:
     return lay
 
 
-def embed_frame(y, bits, p: Params, frame_idx=0):
-    """y: uint8 luma (height x width) -> uint8 luma with marker. Frame size must equal p.height x p.width."""
+def embed_frame(y, bits, p: Params, frame_idx=0, symbol_gain=None):
+    """y: uint8 luma (height x width) -> uint8 luma with marker. Frame size must equal p.height x p.width.
+    symbol_gain (optional, length = number of coded symbols): per-symbol amplitude multipliers (informed embedding, informed.py)."""
     assert y.shape == (p.height, p.width), "frame must match the canonical canvas"
     lay = get_layout(p)
     bits = np.asarray(bits, dtype=np.int8)
@@ -42,6 +43,8 @@ def embed_frame(y, bits, p: Params, frame_idx=0):
             gain = gain[..., None]
         sgn = (2 * b - 1).astype(np.float32)[..., None] * lay.tsign(frame_idx)
         delta = p.strength * gain * sgn * lay.signs[..., : p.n_pos]
+        if symbol_gain is not None:
+            delta = delta * np.asarray(symbol_gain, dtype=np.float32)[lay.bit_idx][..., None]
         for j, (u, v) in enumerate(positions(p)):
             coefs[:, :, u, v] += delta[:, :, j]
     elif p.method == "qim":
