@@ -1,0 +1,141 @@
+{
+ "grid": [
+  {
+   "method": "ss",
+   "strength": 2,
+   "x264_crf28": "0/4",
+   "x264_crf33": "0/4",
+   "x264_crf36": "0/4",
+   "scale_0.75": "1/4",
+   "scale75_crf28": "0/4",
+   "fps24_crf28": "0/4",
+   "combo_scale_fps_crf28": "0/4",
+   "scale_0.5_crf23": "0/4"
+  },
+  {
+   "method": "ss",
+   "strength": 3,
+   "x264_crf28": "4/4",
+   "x264_crf33": "0/4",
+   "x264_crf36": "0/4",
+   "scale_0.75": "4/4",
+   "scale75_crf28": "0/4",
+   "fps24_crf28": "4/4",
+   "combo_scale_fps_crf28": "0/4",
+   "scale_0.5_crf23": "0/4"
+  },
+  {
+   "method": "ss",
+   "strength": 4,
+   "x264_crf28": "4/4",
+   "x264_crf33": "0/4",
+   "x264_crf36": "0/4",
+   "scale_0.75": "4/4",
+   "scale75_crf28": "4/4",
+   "fps24_crf28": "4/4",
+   "combo_scale_fps_crf28": "4/4",
+   "scale_0.5_crf23": "2/4"
+  },
+  {
+   "method": "ss",
+   "strength": 5,
+   "x264_crf28": "4/4",
+   "x264_crf33": "4/4",
+   "x264_crf36": "0/4",
+   "scale_0.75": "4/4",
+   "scale75_crf28": "4/4",
+   "fps24_crf28": "4/4",
+   "combo_scale_fps_crf28": "4/4",
+   "scale_0.5_crf23": "4/4"
+  },
+  {
+   "method": "ss",
+   "strength": 6,
+   "x264_crf28": "4/4",
+   "x264_crf33": "4/4",
+   "x264_crf36": "0/4",
+   "scale_0.75": "4/4",
+   "scale75_crf28": "4/4",
+   "fps24_crf28": "4/4",
+   "combo_scale_fps_crf28": "4/4",
+   "scale_0.5_crf23": "4/4"
+  },
+  {
+   "method": "ss",
+   "strength": 8,
+   "x264_crf28": "4/4",
+   "x264_crf33": "4/4",
+   "x264_crf36": "4/4",
+   "scale_0.75": "4/4",
+   "scale75_crf28": "4/4",
+   "fps24_crf28": "4/4",
+   "combo_scale_fps_crf28": "4/4",
+   "scale_0.5_crf23": "4/4"
+  },
+  {
+   "method": "qim",
+   "strength": 16,
+   "x264_crf28": "4/4",
+   "x264_crf33": "0/4",
+   "x264_crf36": "0/4",
+   "scale_0.75": "2/4",
+   "scale75_crf28": "0/4",
+   "fps24_crf28": "4/4",
+   "combo_scale_fps_crf28": "0/4",
+   "scale_0.5_crf23": "0/4"
+  },
+  {
+   "method": "qim",
+   "strength": 24,
+   "x264_crf28": "4/4",
+   "x264_crf33": "4/4",
+   "x264_crf36": "0/4",
+   "scale_0.75": "4/4",
+   "scale75_crf28": "0/4",
+   "fps24_crf28": "4/4",
+   "combo_scale_fps_crf28": "0/4",
+   "scale_0.5_crf23": "0/4"
+  },
+  {
+   "method": "qim",
+   "strength": 32,
+   "x264_crf28": "4/4",
+   "x264_crf33": "4/4",
+   "x264_crf36": "4/4",
+   "scale_0.75": "4/4",
+   "scale75_crf28": "0/4",
+   "fps24_crf28": "4/4",
+   "combo_scale_fps_crf28": "1/4",
+   "scale_0.5_crf23": "4/4"
+  },
+  {
+   "method": "qim",
+   "strength": 40,
+   "x264_crf28": "4/4",
+   "x264_crf33": "4/4",
+   "x264_crf36": "4/4",
+   "scale_0.75": "4/4",
+   "scale75_crf28": "4/4",
+   "fps24_crf28": "4/4",
+   "combo_scale_fps_crf28": "4/4",
+   "scale_0.5_crf23": "4/4"
+  },
+  {
+   "method": "qim",
+   "strength": 48,
+   "x264_crf28": "4/4",
+   "x264_crf33": "4/4",
+   "x264_crf36": "4/4",
+   "scale_0.75": "4/4",
+   "scale75_crf28": "4/4",
+   "fps24_crf28": "4/4",
+   "combo_scale_fps_crf28": "4/4",
+   "scale_0.5_crf23": "4/4"
+  }
+ ],
+ "selected": {
+  "ss": 5,
+  "qim": 40
+ },
+ "rule": "Per method, the SMALLEST grid strength whose dev exact recovery is 4/4 on every transform in target_set. If none, method FAILED the target. Selection uses dev only. The held-out test evaluates the WHOLE grid (robustness curves); the selected point is reported with its own CI and is not re-chosen from test data."
+}
