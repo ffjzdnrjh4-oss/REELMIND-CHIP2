@@ -3,10 +3,10 @@
 Read this first when resuming. Do not reload all skills; load only the one needed for the step (`reelmind-master` routing table says which). Do not re-read papers already registered (UP-001..012, META-001..009) without a concrete question.
 
 ## Where work stopped
-- Branch `claude/reelmind-chip-research-*` (from `origin/main` `c265f4a`): prototype + EXP-001 + docs. Not yet merged; PR for it not yet opened.
+- Branch `claude/reelmind-chip-research-*` (from `origin/main` `c265f4a`): prototype, EXP-001..010, CLI, signature module, docs. Not merged; no PR opened (not requested).
 - Separate branch `claude/reelmind-live-*` = REELMIND LIVE monitoring panel, **PR #1 open** (CI: no workflow triggered; unrelated to research). No more monitoring work planned.
-- A literature-scan agent was **stopped by the user before writing anything**. Literature scan outstanding.
-- Last step done: EXP-001 test analysis + docs. Next step: see "Next".
+- The literature-scan agent was stopped by the user; primary sources were read directly instead (META-010/011, WM-001/002 in the register).
+- Night-mode work 2026-12-12: EXP-002 analysed, FEC, EXP-003..010, CLI, signature, docs. Next step: see "Next".
 
 ## Evidence gates (honest status)
 H0 encoded VERIFIED · H1 survives PARTIAL (generic ffmpeg re-encodes only) · H2 independent decode PARTIAL (own decoder) · **H3 platform ingestion NOT TESTED · H4 effect NOT TESTED · H5 repeatability NOT TESTED**.
@@ -22,8 +22,8 @@ H0 encoded VERIFIED · H1 survives PARTIAL (generic ffmpeg re-encodes only) · H
   - **Net: no documented H3 path found.** The only documented marker-reading is C2PA/IPTC AI-provenance for images. H3 stays NOT TESTED and may not be observable from outside; it could only show up indirectly through H4.
   - Not done: later (2025-26) Meta announcements were not searched; Pixel Seal (arXiv 2512.16874) is an unopened lead; Video Seal repo licence/weights terms not read.
 
-## Built (`reelmind_chip/`, 15 tests pass: `python3 -m pytest -q tests`)
-payload (48-bit, CRC-16) · spec/layout (key-derived) · DCT · embedder (SS, QIM) · **independent** detector (+crop alignment search) · video_io (ffprobe/ffmpeg pipes) · transforms (10 ffmpeg transforms) · metrics (PSNR/SSIM via ffmpeg). Specification: `docs/MARKER_SPECIFICATION.md`.
+## Built (`reelmind_chip/`, 31 tests pass: `python3 -m pytest -q tests`)
+payload (48-bit, CRC-16) · spec/layout (key-derived) · DCT · embedder (SS, QIM) · **independent** detector (+crop alignment search) · video_io (ffprobe/ffmpeg pipes) · transforms (10 ffmpeg transforms) · metrics (PSNR/SSIM via ffmpeg) · **fec** (rate-1/2 K=7 soft Viterbi, vectorised + reference) · **pipeline** (multi-variant decode) · **signature** (visual DCT hash + audio fingerprint) · **cli** (`python -m reelmind_chip embed|detect|preflight`). Specification (incl. revision 2): `docs/MARKER_SPECIFICATION.md`.
 
 ## Experiments and results (all local H0-H2; H3-H5 NOT TESTED; each has config.json pre-registered, REPORT.md)
 - **EXP-001** SS vs QIM, 10 transforms: SS alpha=8 16/16 everywhere; QIM fails on rescale+recompress. (`docs/VALIDATION_REPORT.md`)
@@ -32,6 +32,10 @@ payload (48-bit, CRC-16) · spec/layout (key-derived) · DCT · embedder (SS, QI
 - **EXP-004** mask floor 0 vs 0.35: same robustness, better SSIM_Y (0.976 vs 0.960 at alpha 8); size overhead (+30-48%) is NOT due to flat blocks.
 - **EXP-005** content/canvas generalisation (alpha 8, FEC, floor 0): real footage variants incl. 9:16 1080x1920 with 2/3 downscale 12/12; testsrc2 8/12; **gradients 0/12 (floor 0 leaves smooth content unmarked)**; cellauto 4/12. H_G1 not supported (5/8).
 - **EXP-006** floor sweep: floor necessary not sufficient for smooth content (gradients 6/12 at 0.35, 0 below, size 3.9x); real_dark fine at 0.05-0.35. Floor must be content-adaptive.
+- **EXP-007** ABR 9:16 delivery profiles: 8/8 at 720x1280@1500k/800k and 540x960@800k; 0/8 at 360x640@400k (scale and bitrate confounded). Disclosed prereg arithmetic error (n=8, not 16) in its REPORT.
+- **EXP-008** content signature: visual and audio AUC 1.0 over 12 segments under 6/4 transforms (one video, coarse); a hashed id is NOT stable -> id is a registry key + nearest-neighbour match.
+- **EXP-009** null Monte-Carlo of FEC+CRC16+version rule: 9 false detections in 2e7 Gaussian-null trials (4.5e-7; nominal 2^-20 = 9.5e-7). Multiplicity matters for alignment search (K=576 -> ~2.6e-4).
+- **EXP-010** scale vs bitrate: bitrate-dominated (360w@1500k 8/8 at alpha 8; 720w@400k 1/8 at alpha 8, 8/8 at alpha 12; 540w and 360w at 400k fail). My Nyquist-aliasing prediction was wrong.
 Controls so far: 0 false detections in all unmarked/wrong-key decodes (largest n: 1408; Wilson upper bounds 0.3-7 %; CRC-16 theory 2^-16 per decode).
 
 ## Candidate operating point (one source video; NOT a platform claim)
@@ -46,11 +50,11 @@ SS, FEC rate-1/2 K=7 soft Viterbi, alpha=8, mask floor 0.05-0.35 (content depend
 Imperceptibility unverified | generic transforms != Instagram | video-channel only; audio untouched | one real source video | unknown offset/aspect/rotation/crop/screen-record not handled except crop of 16 px (EXP-001) | FEC cliff behaviour | smooth content unsafe | H4 needs very large samples (`docs/EXPERIMENT_PROTOCOL.md` s4) | platform tests need user's authorised account + official Insights.
 
 ## Next (ordered by value)
-1. Geometry: padding/crop/offset hypotheses for platform re-framing (EXP-007) and adaptive floor/embeddability pre-flight.
-2. Semantic signature (Architecture C): perceptual video/audio signature robustness + discrimination (needs no new deps).
+1. Geometry: padding/crop/offset hypotheses for platform re-framing and adaptive floor/embeddability pre-flight (CLI preflight exists; adaptive floor selection does not).
+2. Signature: more videos, temporal offset, crop; registry nearest-neighbour matcher.
 3. Real-platform H1 pilot (needs user: upload own test clip to own account, download own copy, decode) - not done, requires explicit permission.
 4. Later: forecaster (must output uncertainty; never promise views).
-Deferred, not created empty: `RESEARCH_EVIDENCE_REPORT.md`, `REELMIND_CHIP_ARCHITECTURE.md`, `RECOMMENDATION_EFFECT_REPORT.md`.
+Docs now present: `RESEARCH_EVIDENCE_REPORT.md`, `REELMIND_CHIP_ARCHITECTURE.md`, `RECOMMENDATION_EFFECT_REPORT.md` (H3-H5 status: no data).
 
 ## Resume commands
-`python3 -m pytest -q tests` (24 pass) · `cd experiments/EXP-001-marker-ss-vs-qim && python3 run.py dev|test --src <video> [--ops '{"ss":8,"qim":24}']` · `python3 analyze.py dev|test`. Tools verified: ffmpeg 6.1.1 (x264/x265, psnr/ssim), Python 3.13, numpy, pandas, pytest; 4 CPUs, no GPU.
+`python3 -m pytest -q tests` (31 pass) · `cd experiments/EXP-001-marker-ss-vs-qim && python3 run.py dev|test --src <video> [--ops '{"ss":8,"qim":24}']` · `python3 analyze.py dev|test`. Tools verified: ffmpeg 6.1.1 (x264/x265, psnr/ssim), Python 3.13, numpy, pandas, pytest; 4 CPUs, no GPU.
