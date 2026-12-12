@@ -1,0 +1,20 @@
+{
+  "id": "EXP-044",
+  "title": "Audio v2 sync with an unrestricted start-lag search: layouts whose first copy was trimmed off, and no-harm check on untrimmed files",
+  "status": "pre-registered; committed before the run. Motivation: in EXP-041b the independent clean-room decoder recovered two files (first 2.5 s of copy 1 cut off, two copies) that the reference audio_v2.symbol_stats missed, because the reference searches start lags only in [0, +-2 s]. A probe on those two files (before this registration) showed that max_lag_s = 12 finds copy 2 (lag 7.94 s) and decodes both; this experiment measures it properly and checks for harm.",
+  "evidence_scope": "local lab H0-H2; own v2 detector; generic ffmpeg codecs; audibility not assessed; H3-H5 NOT TESTED.",
+  "marker": {"fs": 48000, "beta": 0.0, "whitened": true, "sync": "noncoherent", "content_id": 4444, "key_prefix": "exp044", "start_s_part1": 0.7, "start_s_part2": 0.5, "repeats_part2": 2},
+  "variants": {"narrow": {"max_lag_s": 2.0, "note": "current default"}, "wide": {"max_lag_s": 12.0, "note": "every start at which a full layout fits in the file (bounded by 12 s)"}},
+  "part1_no_harm": {"hosts": ["user_a", "user_b", "speech_a", "speech_b", "flite", "tonal", "pink"], "levels_db": [-38, -44, -50], "codecs": ["aac64", "aac32", "mp3_64", "opus24"], "cells_per_variant": 84},
+  "part2_trimmed": {"hosts": ["user_long", "speech_long", "cat_tonal_flite", "cat_music_babble"], "levels_db": [-32, -38, -44], "codecs": ["aac64", "mp3_64"], "trim_s": [0.0, 1.0, 2.5, 5.0, 8.0], "cells_per_variant": 120, "note": "two copies written from 0.5 s; the first trim_s seconds are cut off BEFORE the codec; cat_* hosts are two 14-s hosts concatenated (28 s)"},
+  "part3_controls": {"unmarked_true_key": "the 7 part-1 hosts x 4 codecs (28 decodes per variant)", "marked_wrong_key": "the 7 part-1 hosts at -32 dB x 4 codecs decoded with a wrong key (28 decodes per variant)", "null_scale": "audio_v2.null_z (selection-matched null, 6 decoys) on the unmarked decodes at both widths: rms of the decoy z"},
+  "hypotheses": {
+    "H_W1": "Trimmed layouts: over the cells with trim >= 2.5 s at -32 and -38 dB (48 cells), the wide variant recovers >= 80% and the narrow variant <= 25%.",
+    "H_W2": "No harm: over part 1 (84 cells) wide recovers >= narrow - 2 cells.",
+    "H_W3": "Controls: 0 false detections (CRC + version gate) among the 56 control decodes of the wide variant; the true-key unmarked z rms relative to the decoy-key rms (selection-matched null) stays within 0.9-1.1 at both widths.",
+    "H_W4": "Cost: median decode time of the wide variant <= 2x the narrow variant.",
+    "H_W5": "Descriptive: recovery by trim length and level for both variants; the first trim at which each variant fails."
+  },
+  "decision_rule": "If H_W1, H_W2 and H_W3 hold, symbol_stats default max_lag_s becomes the wide search (every start at which a full layout fits; max 12 s); otherwise keep 2.0 as default and expose max_lag_s as an option.",
+  "limits": ["trim only removes the layout start; a layout whose END is cut is handled by copies/erasures and not tested here", "two-copy layouts only; a single copy cut at the start cannot be recovered (the preamble and first slots are gone)", "7 + 4 hosts, 2 real"]
+}
