@@ -95,6 +95,12 @@ h4 = []
 for nm, g, k in (("audio carries no marker (video marked)", c_au, "v_exact"), ("video carries no marker (audio marked)", c_vu, "a_exact")):
     sf, ss_ = sum(c["f_exact"] for c in g), sum(c[k] for c in g); wrong = sum(1 for c in g if c['f_acc'] and not c['f_closed']); ok = sf >= ss_ - 1 and wrong == 0; h4.append(ok)
     P(f"- **H_F4** {nm}: {len(g)} cells, single marked channel blind-exact {ss_}, fused {sf} (within 1 cell required) (wrong-id closed-set acceptances {wrong}) -> {'ok' if ok else 'VIOLATED'}; closed-set single {sum(c['v_closed' if k == 'v_exact' else 'a_closed'] for c in g)}, fused {sum(c['f_closed'] for c in g)}; false closed-set acceptance of the unmarked channel pair: {sum(1 for c in g if c['f_acc'] and not c['f_closed'])}")
+P("\n## Post-hoc (NOT pre-registered): reporting rule 'any of {video alone, audio alone, fused}' (each with its own CRC gate)\n")
+anyx = lambda c: c["v_exact"] or c["a_exact"] or c["f_exact"]
+anyc = lambda c: c["v_closed"] or c["a_closed"] or c["f_closed"]
+P(f"- primary 162 cells blind exact: best single {max(sum(c['v_exact'] for c in prim), sum(c['a_exact'] for c in prim))}, fused {sum(c['f_exact'] for c in prim)}, any-of-three {sum(1 for c in prim if anyx(c))}; closed-set: best single {max(sum(c['v_closed'] for c in prim), sum(c['a_closed'] for c in prim))}, fused {sum(c['f_closed'] for c in prim)}, any-of-three {sum(1 for c in prim if anyc(c))}")
+for nm, g, k, kc in (("audio carries no marker", c_au, "v_exact", "v_closed"), ("video carries no marker", c_vu, "a_exact", "a_closed")):
+    P(f"- control '{nm}' ({len(g)} cells): single marked channel blind {sum(c[k] for c in g)}, fused {sum(c['f_exact'] for c in g)}, any-of-three {sum(1 for c in g if anyx(c))}; closed-set single {sum(c[kc] for c in g)}, fused {sum(c['f_closed'] for c in g)}, any-of-three {sum(1 for c in g if anyc(c))}")
 P("\n## End-to-end muxed files (plumbing / no-loss check)\n")
 P("| clip | host | video exact | audio exact | fused exact | weights (v, a) |\n|---|---|---|---|---|---|")
 e_s = e_v = e_a = 0

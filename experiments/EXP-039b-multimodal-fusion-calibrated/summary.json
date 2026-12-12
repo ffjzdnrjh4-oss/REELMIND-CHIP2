@@ -1,0 +1,29 @@
+{
+ "primary": {
+  "rescue_blind": 5,
+  "loss_blind": 0,
+  "rescue_closed": 0,
+  "loss_closed": 1,
+  "n": 162
+ },
+ "null": [
+  2,
+  1296
+ ],
+ "h4": [
+  true,
+  false
+ ],
+ "e2e": [
+  1,
+  4,
+  4,
+  6
+ ],
+ "corner": [
+  [
+   4.5,
+   -50
+  ]
+ ]
+}
