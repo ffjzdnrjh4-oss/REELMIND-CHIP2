@@ -3,10 +3,10 @@
 Read this first when resuming. Do not reload all skills; load only the one needed for the step (`reelmind-master` routing table says which). Do not re-read papers already registered (UP-001..012, META-001..009) without a concrete question.
 
 ## Where work stopped
-- Branch `claude/reelmind-chip-research-*` (from `origin/main` `c265f4a`): prototype, EXP-001..010, CLI, signature module, docs. Not merged; no PR opened (not requested).
+- Branch `claude/reelmind-chip-research-*` (from `origin/main` `c265f4a`): prototype (video + audio markers, FEC, autotune, alignment search, registry, CLI), EXP-001..026, docs. Not merged; no PR opened (not requested).
 - Separate branch `claude/reelmind-live-*` = REELMIND LIVE monitoring panel, **PR #1 open** (CI: no workflow triggered; unrelated to research). No more monitoring work planned.
 - The literature-scan agent was stopped by the user; primary sources were read directly instead (META-010/011, WM-001/002 in the register).
-- Night-mode work 2026-12-12: EXP-002 analysed, FEC, EXP-003..010, CLI, signature, docs. Next step: see "Next".
+- Night-mode work 2026-12-12 (about 5 h): EXP-002 analysed; EXP-003..026; see `docs/FINAL_REPORT_2026-12-12.md` for the summary. Next step: see "Next".
 
 ## Evidence gates (honest status)
 H0 encoded VERIFIED · H1 survives PARTIAL (generic ffmpeg re-encodes only) · H2 independent decode PARTIAL (own decoder) · **H3 platform ingestion NOT TESTED · H4 effect NOT TESTED · H5 repeatability NOT TESTED**.
@@ -22,8 +22,8 @@ H0 encoded VERIFIED · H1 survives PARTIAL (generic ffmpeg re-encodes only) · H
   - **Net: no documented H3 path found.** The only documented marker-reading is C2PA/IPTC AI-provenance for images. H3 stays NOT TESTED and may not be observable from outside; it could only show up indirectly through H4.
   - Not done: later (2025-26) Meta announcements were not searched; Pixel Seal (arXiv 2512.16874) is an unopened lead; Video Seal repo licence/weights terms not read.
 
-## Built (`reelmind_chip/`, 31 tests pass: `python3 -m pytest -q tests`)
-payload (48-bit, CRC-16) · spec/layout (key-derived) · DCT · embedder (SS, QIM) · **independent** detector (+crop alignment search) · video_io (ffprobe/ffmpeg pipes) · transforms (10 ffmpeg transforms) · metrics (PSNR/SSIM via ffmpeg) · **fec** (rate-1/2 K=7 soft Viterbi, vectorised + reference) · **pipeline** (multi-variant decode) · **signature** (visual DCT hash + audio fingerprint) · **cli** (`python -m reelmind_chip embed|detect|preflight`). Specification (incl. revision 2): `docs/MARKER_SPECIFICATION.md`.
+## Built (`reelmind_chip/`, 57 tests pass: `python3 -m pytest -q tests`)
+payload (48-bit, CRC-16) · spec/layout (key-derived) · DCT · embedder (SS, QIM) · **independent** detector (+crop alignment search) · video_io (ffprobe/ffmpeg pipes) · transforms (10 ffmpeg transforms) · metrics (PSNR/SSIM via ffmpeg) · **fec** (rate-1/2 K=7 soft Viterbi, vectorised + reference) · **pipeline** (multi-variant decode) · **signature** (visual DCT hash + audio fingerprint) · **cli** (`embed [--audio-db] | detect [--align --canvas --audio] | preflight | autotune`; key via --key-file/REELMIND_KEY) · **tune** (preflight autotune, ladders) · **registry** (offset-tolerant nearest-neighbour id matcher) · **audio_marker** (DSSS audio channel) · `spec.BANDS`/`Params.band`. Specification (incl. revision 2): `docs/MARKER_SPECIFICATION.md`.
 
 ## Experiments and results (all local H0-H2; H3-H5 NOT TESTED; each has config.json pre-registered, REPORT.md)
 - **EXP-001** SS vs QIM, 10 transforms: SS alpha=8 16/16 everywhere; QIM fails on rescale+recompress. (`docs/VALIDATION_REPORT.md`)
@@ -49,8 +49,12 @@ payload (48-bit, CRC-16) · spec/layout (key-derived) · DCT · embedder (SS, QI
 - **EXP-026** multimodal (same id in video + audio, CLI `embed --audio-db`, `detect --audio`): audio rescues starved video (S2 360w@400k: video 3/6, audio 5/6), video survives audio replacement (S4 6/6, audio 0/6); both fail together when video starved AND audio replaced (S5 3/6). No id disagreement.
 Controls so far: 0 false detections in all unmarked/wrong-key decodes (largest n: 1408; Wilson upper bounds 0.3-7 %; CRC-16 theory 2^-16 per decode).
 
-## Candidate operating point (one source video; NOT a platform claim)
-SS, FEC rate-1/2 K=7 soft Viterbi, alpha=8, mask floor 0.05-0.35 (content dependent), equal-weight blind detector. On the user's video: exact 12/12 per content at CRF33/36 and 0.75x+CRF28 (landscape) and 2/3x+CRF28 (portrait); export PSNR_Y ~41-45 dB, SSIM_Y 0.96-0.98, +29-39% size. Imperceptibility unverified (no human test, no VMAF).
+## Candidate operating points (one source video; NOT platform claims; imperceptibility unverified: no human test, no VMAF)
+- Video SS + FEC (rate 1/2 K=7 soft Viterbi), equal-weight blind detector, floor 0.05 (0.35 for smooth content; gradients need 12-s clips + alpha 8 / 0.35 at ~3x size).
+- 3-s clips / short-delivery stress: alpha 8, n_pos 10 (EXP-001..005) or **mid band n_pos 2-3 at alpha 11-14 (equal proxy visibility; EXP-019/020)**.
+- 12-s clips: alpha 5-6, n_pos 10 survives 720w/540w@400k (EXP-013/014); alpha 4-6 chosen by `tune.autotune --long` with the harshest listed profile (EXP-015/016). Below about half the proxy visibility of alpha 8 nothing works (EXP-021).
+- Audio channel: DSSS -26 dB (host-to-watermark SNR 27.5 dB), >= 10.4 s of audio (EXP-025); same id in both channels (EXP-026).
+- Geometry: block-grid alignment search covers crop/pad up to ~21 px; any scale mismatch >= 0.3 % is fatal, so rescale to the exact marked canvas (EXP-012).
 
 ## Decisions and reasons
 - Primary local candidate: B1 SS+FEC (measured, paired). QIM needs delta>=32-40 for similar robustness at worse SSIM; dropped for now.
@@ -58,14 +62,16 @@ SS, FEC rate-1/2 K=7 soft Viterbi, alpha=8, mask floor 0.05-0.35 (content depend
 - No new dependencies installed. Docs in `docs/`, `research/`, `experiments/`. LIVE monitoring work is paused by user decision (branch claude/reelmind-live-179704315011904, saved).
 
 ## Known gaps / risks
-Imperceptibility unverified | generic transforms != Instagram | video-channel only; audio untouched | one real source video | unknown offset/aspect/rotation/crop/screen-record not handled except crop of 16 px (EXP-001) | FEC cliff behaviour | smooth content unsafe | H4 needs very large samples (`docs/EXPERIMENT_PROTOCOL.md` s4) | platform tests need user's authorised account + official Insights.
+Imperceptibility unverified (no human test, VMAF absent; analytic proxy only) | generic transforms != Instagram | one real source video (+ synthetics) | rotation/mirror/perspective/screen-record, translation combined with scaling not handled; scale mismatch >= 0.3 % fatal | FEC cliff behaviour | smooth/noisy content unsafe | audio marker lost when audio is replaced and needs >= 10.4 s; stereo/more channels only lightly tested | registry/signature calibrated on 12 segments of one video | autotune only protects up to the harshest listed profile | H4 needs very large samples (`docs/EXPERIMENT_PROTOCOL.md` s4) | platform tests need user's authorised account + official Insights.
 
 ## Next (ordered by value)
-1. Geometry remainder: scale+translation combined, tile-wise local alignment to absorb small scale error, rotation; wire `tune.autotune` and `decode_aligned` into the CLI.
-2. Signature: more videos, temporal offset, crop; registry nearest-neighbour matcher.
-3. Real-platform H1 pilot (needs user: upload own test clip to own account, download own copy, decode) - not done, requires explicit permission.
-4. Later: forecaster (must output uncertainty; never promise views).
-Docs now present: `RESEARCH_EVIDENCE_REPORT.md`, `REELMIND_CHIP_ARCHITECTURE.md`, `RECOMMENDATION_EFFECT_REPORT.md` (H3-H5 status: no data).
+1. **User decision needed:** run the platform pilot P1 (`docs/PLATFORM_PILOT_PROTOCOL.md`) on the user's own test account - only that tells whether the marker survives Instagram's real delivery. Requires explicit permission; nothing was published or sent.
+2. Imperceptibility: a blinded human test or at least VMAF (libvmaf not installed; needs user approval to add) before trusting any alpha/n_pos choice.
+3. Replicate the main design rules on more source videos (everything is one video) and validate the visibility proxy.
+4. Geometry remainder: scale+translation, tile-wise local alignment, rotation.
+5. Forecaster (`docs/FORECASTER_SPEC.md`) only after real analytics exist; must output calibrated intervals and never promise views.
+6. Optional literature comparison with Video Seal/Pixel Seal needs torch + weights (provenance/licence review and approval first).
+Docs: `RESEARCH_EVIDENCE_REPORT.md`, `REELMIND_CHIP_ARCHITECTURE.md`, `RECOMMENDATION_EFFECT_REPORT.md` (H3-H5: no data), `PLATFORM_PILOT_PROTOCOL.md`, `FORECASTER_SPEC.md`, `FINAL_REPORT_2026-12-12.md`.
 
 ## Resume commands
-`python3 -m pytest -q tests` (31 pass) · `cd experiments/EXP-001-marker-ss-vs-qim && python3 run.py dev|test --src <video> [--ops '{"ss":8,"qim":24}']` · `python3 analyze.py dev|test`. Tools verified: ffmpeg 6.1.1 (x264/x265, psnr/ssim), Python 3.13, numpy, pandas, pytest; 4 CPUs, no GPU.
+`python3 -m pytest -q tests` (57 pass) · `cd experiments/EXP-001-marker-ss-vs-qim && python3 run.py dev|test --src <video> [--ops '{"ss":8,"qim":24}']` · `python3 analyze.py dev|test`. Tools verified: ffmpeg 6.1.1 (x264/x265, psnr/ssim), Python 3.13, numpy, pandas, pytest; 4 CPUs, no GPU.
