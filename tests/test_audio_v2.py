@@ -78,3 +78,26 @@ def test_trimmed_first_copy_is_found_by_the_default_wide_lag_search():
     assert zn is None or not a2.decode_z(zn)[1]
     zw, _, _ = a2.symbol_stats(y, FS, "wrong-key", 0.0, True)
     assert zw is None or not a2.decode_z(zw)[1]
+
+
+def test_rate_scan_decodes_time_scaled_audio_that_the_single_lag_detector_misses():
+    """Plain-resampling retime by 0.07 % (end-of-layout drift ~ 7 ms): the fixed-lag detector fails, the rate scan recovers the id and the time scale."""
+    from reelmind_chip import audio_rate as ar
+    x = _host(); bits = payload.pack(777)
+    y = a2.embed(x, FS, bits, "rk", -34.0).astype(np.float64)
+    r = 1.0007
+    y_rec = np.interp(np.arange(int((len(y) - 1) / r)) * r, np.arange(len(y)), y)            # y_rec[m] = y[m r]
+    z0, _, _ = a2.symbol_stats(y_rec, FS, "rk", 0.0, True)
+    ok0 = z0 is not None and a2.decode_z(z0)[1] and a2.decode_z(z0)[2] == 777
+    assert not ok0
+    z, lag, eps, M = ar.symbol_stats_rate(y_rec, FS, "rk")
+    b, ok, cid = a2.decode_z(z)
+    assert ok and cid == 777 and abs(eps - (1 / r - 1)) < 4e-5
+
+
+def test_rate_scan_does_not_decode_unmarked_or_wrong_key():
+    from reelmind_chip import audio_rate as ar
+    x = _host(); bits = payload.pack(778)
+    for sig, key in ((x, "rk"), (a2.embed(x, FS, bits, "rk-other", -34.0), "rk")):
+        z, lag, eps, M = ar.symbol_stats_rate(sig.astype(np.float64), FS, key)
+        assert z is None or not a2.decode_z(z)[1]

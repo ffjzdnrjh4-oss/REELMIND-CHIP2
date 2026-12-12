@@ -1,0 +1,24 @@
+{
+  "id": "EXP-047",
+  "title": "Audio v2 time-scale (rate) tolerant synchronisation: joint (lag, time-scale) search for received audio that was retimed by plain resampling",
+  "status": "pre-registered; committed before the run. Motivation: exploration experiments/explorations/audio_tempo showed that the v2 detector decodes ONLY the unscaled audio (even a 0.01 % resampling error fails 0/3), because it uses one lag for the whole 10.44 s layout. reelmind_chip/audio_rate.py (new, lab prototype) searches (lag, eps) jointly with per-symbol normalised cross-correlation curves (stage 1, |eps| <= 1.5e-3, step 3e-5) and a resample-and-refine stage (stage 2). Before this registration the prototype was tried on ONE host (speech_a, -32 dB, no codec) at asetrate ratios 1.0, 0.9993, 1.001, 0.9988, 1.0013, 0.9995, 1.0004: all decoded after two fixes to the refinement stage (that development used those rows; they are not part of this experiment).",
+  "evidence_scope": "local lab H0-H2; own v2 detector family; generic ffmpeg codecs; retiming = ffmpeg asetrate+aresample (plain resampling, speed AND pitch change); pitch-preserving tempo editors (WSOLA) are NOT covered; audibility not assessed; whether any platform retimes audio is unknown (H3); H3-H5 NOT TESTED.",
+  "marker": {"fs": 48000, "beta": 0.0, "whitened": true, "content_id": 4747, "key_prefix": "exp047", "start_s": 0.7},
+  "variants": {"fixed": {"note": "audio_v2.symbol_stats defaults (noncoherent sync, max_lag_s = 12): one lag for the layout"}, "rate": {"note": "audio_rate.symbol_stats_rate defaults: max_lag_s = 2, eps_max = 1.5e-3, step 3e-5, fine step 1e-5 (+-3), ntop = 3"}},
+  "hosts": ["user_a", "user_b", "speech_a", "speech_b", "flite", "tonal", "pink"],
+  "levels_db": [-38, -44],
+  "codecs": ["aac64", "mp3_64", "opus24"],
+  "asetrate_hz": {"tier1": [47938, 47966, 47990, 48000, 48010, 48034, 48062], "tier2": [47712, 48144], "note": "ratio r = asetrate/48000: tier 1 = 0.998708, 0.999292, 0.999792, 1.0, 1.000208, 1.000708, 1.001292 (|eps| up to 1.3e-3); tier 2 = 0.994, 1.003 (outside the default eps range, expected to fail). The retiming is applied to the marked signal BEFORE the codec."},
+  "cells_per_variant": {"tier1": 294, "tier2": 84, "note": "7 hosts x 2 levels x 7 rates x 3 codecs; 7 x 2 x 2 x 3"},
+  "controls": {"unmarked_true_key": "7 hosts x 3 codecs x asetrate {48000, 48034} = 42 decodes", "marked_wrong_key": "7 hosts at -32 dB x 3 codecs x asetrate {48000, 48034} = 42 decodes", "null_scale": "unmarked host through the same retiming and codec; rate variant: rms of the true-key z (own search) versus the rms of 6 decoy keys, each with its own full search (selection-matched); 42 measurements"},
+  "hypotheses": {
+    "H_V1": "Retimed tier-1 cells (all rates except 48000; 252 cells per variant): the rate variant recovers >= 90 % of what it recovers at asetrate 48000 (relative recovery), and the fixed variant recovers <= 25 %.",
+    "H_V2": "No harm at asetrate 48000 (42 cells): rate recovers >= fixed - 2 cells.",
+    "H_V3": "Controls: 0 valid (CRC + version) detections among the 84 control decodes of the rate variant; the unmarked true-key z-rms relative to the matched decoy z-rms is within 0.9-1.15.",
+    "H_V4": "Cost: median rate decode time <= 3x the fixed decode time.",
+    "H_V5": "Accuracy: among rate-variant exact recoveries at retimed rates, the estimated eps is within 3e-5 of the true value (1/r - 1) in >= 90 %.",
+    "H_V6": "Descriptive: tier-2 rates (eps = +-0.6 % / -0.3 %): the rate variant at default eps_max is expected to fail; this documents the limit."
+  },
+  "decision_rule": "If H_V1, H_V2 and H_V3 hold, expose the rate search as the opt-in CLI mode `--audio-rate-scan` (documented cost and added blind-acceptance multiplicity); it stays OFF by default because the 6-decoy closed-set null multiplies the cost. If H_V1 fails, keep the module as a documented exploration and leave A6 as an open limit. If H_V2 fails, do not wire it into any default path.",
+  "limits": ["plain resampling only (pitch changes with speed); WSOLA/atempo is not covered", "|eps| <= 1.3e-3 only in the default range; larger offsets need an outer coarse loop (not built)", "single-copy layout starting at 0.7 s; lag window +-2 s", "7 hosts, 3 codecs, 2 levels; blind acceptance multiplicity (~100 time-scale hypotheses x lags) is not measured at the 1e-4 level by 84 controls and must be read from the CRC-16 + version theory (2^-20 per decode) times the hypothesis count"]
+}
