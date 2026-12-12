@@ -37,7 +37,9 @@ def layout_len(fs, sym_s, fec_on=True):
 
 
 def embed(x, fs, bits, key, strength_db=-16.0, sym_s=0.09, start=0):
-    """x: mono float array; returns marked float array (clipped to [-1,1])."""
+    """x: mono float array; returns the marked float32 array. NOT clipped: decoded lossy audio can exceed full scale (the user's AAC
+    source peaks at 1.45), and clipping here would distort the host independently of the marker (the flaw that biased EXP-023/024's SNR
+    column). The caller decides how to clip at export."""
     L, total = layout_len(fs, sym_s)
     if start + total > len(x):
         raise ValueError(f"signal too short: need {total / fs:.1f} s of audio after the start")
@@ -47,10 +49,11 @@ def embed(x, fs, bits, key, strength_db=-16.0, sym_s=0.09, start=0):
     env = np.maximum(_local_rms(x[start:start + total], int(0.05 * fs)), 0.1 * np.sqrt(np.mean(x ** 2)) + 1e-6)
     y = x.astype(np.float64).copy()
     y[start:start + total] += 10 ** (strength_db / 20.0) * env * seg
-    return np.clip(y, -1.0, 1.0).astype(np.float32)
+    return y.astype(np.float32)
 
 
 def snr_db(x, y):
+    """Host-to-watermark energy ratio in dB (y - x is the added watermark when embed() is used without clipping)."""
     d = y.astype(np.float64) - x.astype(np.float64)
     return float(10 * np.log10(np.sum(x.astype(np.float64) ** 2) / max(np.sum(d ** 2), 1e-30)))
 
