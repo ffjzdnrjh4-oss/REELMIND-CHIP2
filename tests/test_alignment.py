@@ -48,3 +48,19 @@ def test_unaligned_decode_fails_without_search_and_wrong_key_not_detected():
     pw = Params(method="ss", strength=10.0, key="other", width=W, height=H, n_pos=10, masking=True, temporal="static", fec=True, mask_floor=0.35)
     ph, sh = search_alignment(pw, cropped, max_shift=3, signed=True)
     assert not _decode(pw, cropped, ph, sh).detected
+
+
+def test_decode_aligned_on_cropped_file(tmp_path):
+    import subprocess
+    from reelmind_chip import cli, pipeline
+    src, marked, cropped = (str(tmp_path / n) for n in ("s.mp4", "m.mp4", "c.mp4"))
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-f", "lavfi", "-i", "testsrc2=size=320x192:rate=30", "-t", "1.5",
+                    "-c:v", "libx264", "-crf", "10", "-pix_fmt", "yuv420p", src], check=True)
+    cli.embed(src, marked, "da-key", 31337, 12.0, 0.05)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", marked, "-vf", "crop=300:176:5:3:exact=1", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", cropped], check=True)
+    p = cli._params({"width": 320, "height": 192}, "da-key", 12.0, 0.05)
+    r = pipeline.decode_aligned(cropped, p, search_frames=2, max_shift=2)
+    assert r["detected"]
+    assert r["phase"] != (0, 0) or r["shift"] != (0, 0)
+    pw = cli._params({"width": 320, "height": 192}, "wrong", 12.0, 0.05)
+    assert not pipeline.decode_aligned(cropped, pw, search_frames=2, max_shift=2)["detected"]
