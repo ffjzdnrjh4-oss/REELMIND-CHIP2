@@ -1,0 +1,31 @@
+{
+  "id": "EXP-043",
+  "title": "Held-out replication of the low-amplitude pilot configuration (EXP-037 K12_a0.6) and a lower-energy frontier, on the seven new sources of EXP-042 plus the two vertical derivatives",
+  "status": "pre-registered; committed before any pilot arm of this experiment is embedded. The candidate (K12_a0.6) was selected on the EXP-037 clips (user, cockatoo, bbb, bikes); none of the EXP-042 sources was used for that selection, so this is a held-out test. Sources, clips, keys and ids are those of EXP-042 (same clips, new key prefix).",
+  "evidence_scope": "local lab H0-H2 (own detector, generic ffmpeg edits); visibility only through unvalidated proxies; H3-H5 NOT TESTED.",
+  "clips": "the 16 clips of EXP-042 (config in ../EXP-042-new-source-replication/config.json): 14 landscape (7 sources x 2 starts) + 2 vertical derivatives",
+  "marker": {"alpha": 8.0, "n_pos": 10, "floor": 0.05, "fec": true, "temporal": "static", "export_crf": 18, "band": [0.075, 0.26], "sync_frames": 60},
+  "arms": [
+    {"name": "K12_a0.6",  "K": 12, "amp": 0.6,  "note": "candidate from EXP-037 (cheapest arm with core >= 90%)"},
+    {"name": "K12_a0.45", "K": 12, "amp": 0.45, "note": "25% lower amplitude"},
+    {"name": "K16_a0.45", "K": 16, "amp": 0.45, "note": "more pilots at the same amplitude (energy x1.33 vs K12_a0.45)"},
+    {"name": "K24_a0.35", "K": 24, "amp": 0.35, "note": "many weak pilots (energy ~ K12_a0.6 x0.68)"}
+  ],
+  "reference_arm": {"name": "base", "note": "no pilots, same payload and alpha: visibility reference only (no decodes), and the same file as EXP-042's a8 arm is NOT reused (new key) so that dD is a within-experiment ratio"},
+  "transforms": ["hflip", "rot180", "rot90", "rot_p2", "rot_m5", "scale0.8_pad", "zoom1.25", "crop916", "screen_record", "rot3_s0.9_crf30", "mirror_s0.75_crf33"],
+  "core_set": ["hflip", "rot180", "rot90", "rot_p2", "rot_m5", "scale0.8_pad", "zoom1.25", "crop916", "screen_record"],
+  "decoders": "pipeline.decode_geometric (pilot method, K per arm, band as above, sync_frames 60), closed-set N = 1000 with 6 per-file decoy keys; exact (CRC + 48 bits) reported next to it. Primary criterion: closed-set hit.",
+  "controls": "unmarked export of every clip through none, rot_p2, hflip, screen_record with the true key of each arm and 8 extra decoy keys: closed-set acceptances counted",
+  "visibility_proxies": "metrics.compare (PSNR_Y, SSIM_Y, size ratio) and perceptual.video_visibility (Watson D mean/p95) per arm and clip, relative to the base arm (unvalidated proxies)",
+  "seed": 43043, "key_prefix": "exp043",
+  "hypotheses": {
+    "H_Q1": "Held-out replication of the candidate: K12_a0.6 core-set closed-set recovery >= 90% pooled over all 16 clips (crop916 only where width >= 1000, as in EXP-037/042). Falsified if < 75%.",
+    "H_Q2": "Cost on new sources: K12_a0.6 mean Watson D <= +40% and size <= +15% relative to the base arm (the EXP-037 values were +25% / +11%).",
+    "H_Q3": "A cheaper arm exists: at least one of K12_a0.45, K16_a0.45, K24_a0.35 has core closed-set >= 90% with lower mean Watson D than K12_a0.6. (If several do, choose the lowest-D one.)",
+    "H_Q4": "Hard combined cases (descriptive): rot3_s0.9_crf30 and mirror_s0.75_crf33 recovery for each arm.",
+    "H_Q5": "Controls: 0 closed-set acceptances and 0 extra-decoy null acceptances on unmarked clips for every arm.",
+    "H_Q6": "Per-source failures (descriptive): list every (source, clip, transform) where K12_a0.6 fails, and whether the sync was found."
+  },
+  "decision_rule": "If H_Q1 and H_Q5 hold, the recommended geometry configuration is the lowest-D arm that has core closed-set >= 90% (H_Q3), otherwise K12_a0.6; if H_Q1 fails, report the failure sources and keep pilots at amp 1.0 as the documented-cost option.",
+  "limits": ["3-s clips; generic ffmpeg edits; proxy visibility only (no human result)", "clips shared with EXP-042 (different keys, different arms); clip content is surveillance/demo-style footage", "a held-out test of a configuration chosen on 6 clips of 4 sources: it can still fail on content classes absent from both sets"]
+}
