@@ -103,10 +103,10 @@ def _spectrum_snr(mhp, box=31):
     F = np.fft.fft2(mhp * win)
     P = np.abs(F) ** 2
     k = box                                                                   # local mean of |F|^2 by cumulative sums on the wrapped spectrum
-    Pw = np.pad(P, k // 2, mode="wrap")
-    cs = np.cumsum(np.cumsum(np.pad(Pw, ((1, 0), (1, 0))), 0), 1)
+    Pw = np.pad(P.astype(np.float64), k // 2, mode="wrap")                    # float64: a float32 running sum loses the small high-frequency bins next to the huge
+    cs = np.cumsum(np.cumsum(np.pad(Pw, ((1, 0), (1, 0))), 0), 1)             # low-frequency ones and the box mean came out negative on smooth frames
     loc = (cs[k:, k:] - cs[:-k, k:] - cs[k:, :-k] + cs[:-k, :-k]) / (k * k)
-    loc = loc[:h, :w]
+    loc = np.maximum(loc[:h, :w], 0.0)
     return F, P / (loc + 1e-12)
 
 
@@ -245,7 +245,7 @@ def hough_constellation(f, mhp, key, K, band, s_range=HOUGH_SCALE, margin=HOUGH_
     return B, float(sc), nmax
 
 
-N_LOCAL_MAXIMA = 24      # translation-score maxima refined per sign (EXP-046; was the 3 best raw maxima)
+N_LOCAL_MAXIMA = 128     # translation-score maxima refined per sign (EXP-046: 24, was the 3 best raw maxima; EXP-050: 128 — the true 1080p translation had raw rank 49 of ~316k)
 N_CANDIDATES = 6         # geometric hypotheses kept for the payload-statistic selection in pipeline.decode_geometric
 
 
