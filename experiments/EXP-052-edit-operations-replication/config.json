@@ -1,0 +1,111 @@
+{
+ "id": "EXP-052",
+ "title": "Replication of the Reels-style edit operations (EXP-035) on five independent sources, current pilot configuration",
+ "status": "pre-registered; committed before any clip of this experiment is embedded. EXP-035 measured 16 edit operations on four sources (the owner's video, cockatoo, bbb, bikes) with the old pilot arm (1.5, old estimator, 30 sync frames); the conclusions about edits therefore rest on four sources and a superseded pilot configuration. This replication uses five different CC-BY sources and the current candidate pilot configuration (K12, amplitude 0.6, constellation-search fallback as committed, sync frames 200 = CLI default).",
+ "evidence_scope": "local lab H0-H2 (own detector, generic ffmpeg filters, not any platform's editor). H3-H5 NOT TESTED. Visibility proxies unvalidated.",
+ "clips": {
+  "seconds": 5.0,
+  "export_crf": 18,
+  "sources": {
+   "pbc": {
+    "start": 40,
+    "other": "store"
+   },
+   "store": {
+    "start": 20,
+    "other": "fruit"
+   },
+   "fruit": {
+    "start": 15,
+    "other": "faces"
+   },
+   "faces": {
+    "start": 20,
+    "other": "bolt"
+   },
+   "bolt": {
+    "start": 21,
+    "other": "pbc"
+   }
+  },
+  "note": "same excerpts as EXP-048 (not used in EXP-035), cut to 5 s; 'other' = unmarked other-content for the intro/outro, insert and PiP edits"
+ },
+ "marker": {
+  "alpha": 8,
+  "n_pos": 10,
+  "floor": 0.05,
+  "temporal": "static",
+  "fec": true,
+  "export_crf": 18,
+  "K_pilots": 12,
+  "pilot_amp": 0.6,
+  "band": [
+   0.075,
+   0.26
+  ],
+  "sync_frames": 200
+ },
+ "arms": [
+  {
+   "name": "base",
+   "pilot_amp": 0.0
+  },
+  {
+   "name": "K12_a0.6",
+   "pilot_amp": 0.6
+  }
+ ],
+ "transforms": {
+  "caption": "drawbox bottom 22% black@0.55 + drawtext bold white + yellow sticker box (14% x 14%)",
+  "grade": "eq contrast 1.25 saturation 1.4 gamma 0.85 + vignette PI/5",
+  "blur": "gblur sigma 1.2",
+  "sharpen": "unsharp 5:5:1.5",
+  "denoise": "hqdn3d 4:3:6:6",
+  "grain": "noise alls=8 allf=t+u",
+  "speed125": "setpts=PTS/1.25 then fps back to source fps (frame dropping)",
+  "slow05": "setpts=PTS*2 then fps back to source fps (frame duplication)",
+  "cut_mid": "remove 1.5 s..3.0 s",
+  "intro_outro": "3 s unmarked other-content + marked clip + 3 s unmarked other-content (marked share 5/11)",
+  "mid_insert": "marked 0-2 s + 2 s unmarked other-content + marked 2-5 s",
+  "crop_zoom105": "crop to 1/1.05 and scale back (stabiliser-like zoom)",
+  "kenburns": "zoompan 1.00 -> 1.20 over the clip (TIME-VARYING geometry; expected to fail; descriptive limit)",
+  "bg_blur_916": "scale to 1080 wide, centre over a blurred full-frame copy in 1080x1920 (common Reels layout)",
+  "double_gen": "x264 crf28, then scale 0.9 + crf32 (two generations)",
+  "pip_75": "marked clip scaled to 810 px wide (0.63 of a 1280 px source) centred over other content in a 1080x1920 frame (duet/PiP-like layout; a 540 px PiP would scale by 0.42, below the pilot method's validated range, and is not tested)"
+ },
+ "geometric_transforms": [
+  "crop_zoom105",
+  "kenburns",
+  "bg_blur_916",
+  "pip_75"
+ ],
+ "decoders": "base: blind CRC decoder + closed-set (N = 1000, 6 decoy keys) on the file rescaled to the canvas; K12_a0.6: pipeline.decode_geometric (pilot, 200 sync frames, current estimator defaults) with closed-set",
+ "controls": {
+  "unmarked_through": [
+   "caption",
+   "grade",
+   "intro_outro",
+   "bg_blur_916",
+   "pip_75"
+  ],
+  "arm": "K12_a0.6",
+  "extra_decoy_keys": 8
+ },
+ "hypotheses": {
+  "H_Y1": "Non-geometric edits (12 edits x 5 sources = 60 cells), base arm: closed-set recovery >= 54/60 (90 %).",
+  "H_Y2": "The pilot arm loses at most 10 percentage points relative to the base arm on the same 60 non-geometric cells.",
+  "H_Y3": "Geometric edits crop_zoom105, bg_blur_916, pip_75 (15 cells per arm): the pilot arm recovers >= 9/15 (60 %) and the base arm <= 3/15 (20 %).",
+  "H_Y4": "Ken-Burns (time-varying zoom) and PiP at 0.63 are reported descriptively (EXP-035: Ken-Burns design caveat, PiP 2/4).",
+  "H_Y5": "Controls: 0 closed-set acceptances in the unmarked-through decodes and 0 extra-decoy null acceptances.",
+  "H_Y6": "intro_outro and mid_insert (marked share 45-70 %): base blind exact >= 8/10."
+ },
+ "decision_rule": "Reporting only: no default changes. Failed hypotheses become measured limits in MARKER_SPECIFICATION.md.",
+ "seed": 52052,
+ "key_prefix": "exp052",
+ "limits": [
+  "five sources, one 5-s excerpt each, so 5 cells per edit and arm; thresholds are on pooled cells",
+  "the 'editor' is ffmpeg, not a platform editor",
+  "low-frame-rate sources (pbc 12 fps) interact with the speed and fps edits",
+  "clips are CC-BY sample footage, local only"
+ ]
+}
