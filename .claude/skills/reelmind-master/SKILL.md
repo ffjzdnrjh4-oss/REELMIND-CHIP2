@@ -51,7 +51,11 @@ Read only the references required by the task, but always read the applicable so
 | Agent delegation | `.claude/skills/reelmind-agent-coordination/SKILL.md` + `references/agent-orchestration.md` |
 | Code, testing, debugging, dependencies | `.claude/skills/reelmind-engineering-quality/SKILL.md` + `references/engineering-quality-and-security.md` + relevant ECC skills listed in `references/ecc-engineering-pack.md` |
 | Python implementation / pytest | `.claude/skills/python-patterns/SKILL.md` + `.claude/skills/python-testing/SKILL.md` |
-| New features / bug fixes / refactors | `.claude/skills/tdd-workflow/SKILL.md` |
+| New features / bug fixes / refactors | `.claude/skills/tdd-workflow/SKILL.md` + `.claude/skills/brainstorming/SKILL.md` + `.claude/skills/writing-plans/SKILL.md` |
+| Complex engineering execution / parallel agents | `.claude/skills/subagent-driven-development/SKILL.md` + `.claude/skills/dispatching-parallel-agents/SKILL.md` |
+| Difficult bugs / root-cause analysis | `.claude/skills/systematic-debugging/SKILL.md` |
+| Code review and independent verification | `.claude/skills/requesting-code-review/SKILL.md` + `.claude/skills/receiving-code-review/SKILL.md` + `.claude/skills/verification-before-completion/SKILL.md` |
+| Skill authoring / improving agent instructions | `.claude/skills/writing-skills/SKILL.md` + `.claude/skills/using-superpowers/SKILL.md` |
 | Git branches, commits, PRs | `.claude/skills/git-workflow/SKILL.md` |
 | Security review / API / credentials | `.claude/skills/security-review/SKILL.md` |
 | ML engineering / model lifecycle | `.claude/skills/mle-workflow/SKILL.md` + `.claude/skills/ml-adoption-playbook/SKILL.md` |
