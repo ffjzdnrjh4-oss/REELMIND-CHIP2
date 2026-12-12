@@ -39,9 +39,10 @@ h1 = sb / nbn >= 0.75
 P(f"- **H_E1** base closed-set on the {len(NONGEO)} non-geometric edits: {sb}/{nbn} = {100 * sb / nbn:.0f}% (>= 75% required) -> **{'supported' if h1 else 'NOT supported'}**")
 d = 100 * (sb / nbn - sp / npn); h2 = d <= 10
 P(f"- **H_E2** pilot1.5 on the same set: {sp}/{npn} = {100 * sp / npn:.0f}% (loss {d:+.1f} pp vs base; <= 10 pp required) -> **{'supported' if h2 else 'NOT supported'}**")
-gp, gb = sel("pilot1.5", GEO), sel("base", GEO); g1, gn = cnt(gp, "closed_hit"); b1, bn = cnt(gb, "closed_hit")
+GEO3 = ["crop_zoom105", "bg_blur_916", "pip_75"]          # H_E3 is defined for these three (kenburns is H_E4)
+gp, gb = sel("pilot1.5", GEO3), sel("base", GEO3); g1, gn = cnt(gp, "closed_hit"); b1, bn = cnt(gb, "closed_hit")
 h3 = g1 / gn >= 0.5 and b1 / bn <= 0.2
-P(f"- **H_E3** geometric edits ({', '.join(GEO)}): pilot1.5 closed {g1}/{gn} ({100 * g1 / gn:.0f}%; >= 50% required), base {b1}/{bn} ({100 * b1 / bn:.0f}%; <= 20% required) -> **{'supported' if h3 else 'NOT supported'}**")
+P(f"- **H_E3** geometric edits ({', '.join(GEO3)}): pilot1.5 closed {g1}/{gn} ({100 * g1 / gn:.0f}%; >= 50% required), base {b1}/{bn} ({100 * b1 / bn:.0f}%; <= 20% required) -> **{'supported' if h3 else 'NOT supported'}**")
 kb, kp = sel("base", ["kenburns"]), sel("pilot1.5", ["kenburns"]); k1, kn = cnt(kb, "closed_hit"); k2, kn2 = cnt(kp, "closed_hit")
 h4 = k1 / kn <= 0.25 and k2 / kn2 <= 0.25
 P(f"- **H_E4** kenburns (time-varying zoom): base closed {k1}/{kn}, pilot1.5 {k2}/{kn2} (<= 25% each) -> **{'supported (fails as expected)' if h4 else 'NOT supported (works better than expected)'}**")

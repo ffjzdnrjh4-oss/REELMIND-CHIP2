@@ -1,0 +1,41 @@
+{
+ "H_E1": [
+  48,
+  48
+ ],
+ "H_E2": [
+  48,
+  48
+ ],
+ "H_E3": {
+  "pilot": [
+   10,
+   12
+  ],
+  "base": [
+   0,
+   12
+  ]
+ },
+ "H_E4": {
+  "base": [
+   4,
+   4
+  ],
+  "pilot": [
+   1,
+   4
+  ]
+ },
+ "controls": {
+  "acc": 0,
+  "null_acc": 0
+ },
+ "verdicts": {
+  "H_E1": true,
+  "H_E2": true,
+  "H_E3": true,
+  "H_E4": false,
+  "H_E5": true
+ }
+}
