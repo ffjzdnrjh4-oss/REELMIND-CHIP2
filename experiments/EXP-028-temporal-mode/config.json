@@ -1,0 +1,80 @@
+{
+ "id": "EXP-028",
+ "title": "Temporal mode: static pattern vs per-frame pseudo-random sign ('pn') at equal alpha",
+ "preregistered_before_any_run": true,
+ "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+ "motivation": "'pn' alternates the mark's sign frame by frame (key-derived), which can lower visibility to the eye (flicker at high temporal frequency) at the cost of inter-frame coding efficiency and frame-index synchronisation. The code option has never been measured. Compare with the static pattern (the default so far).",
+ "source": {
+  "sha256_prefix": "cc81f9d97e96230f",
+  "stored_in_repo": false
+ },
+ "contents": {
+  "real_portrait": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "user video from 24 s, crop=405:720 centre, scale=1080:1920 bicubic, first D seconds"
+  },
+  "real_portrait_inv": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "same, then negate"
+  }
+ },
+ "durations_s": [
+  3
+ ],
+ "export": {
+  "codec": "libx264",
+  "crf": 18,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "ss_base": {
+  "n_pos": 10,
+  "masking": true,
+  "temporal": "static",
+  "fec": true
+ },
+ "conditions": [
+  {
+   "temporal": "static",
+   "n_pos": 10,
+   "alpha": 8.0,
+   "floor": 0.05
+  },
+  {
+   "temporal": "pn",
+   "n_pos": 10,
+   "alpha": 8.0,
+   "floor": 0.05
+  }
+ ],
+ "transforms": [
+  "abr_720w_400k",
+  "abr_540w_400k",
+  "x264_crf36",
+  "fps24_crf28"
+ ],
+ "trials_per_content": 4,
+ "seed": 28028,
+ "key_prefix": "d28",
+ "hypotheses": {
+  "H_T1": "pn is NOT more robust than static: pooled over the three non-fps transforms (24 files per arm), pn recovers no more than static + 2.",
+  "H_T2": "pn loses synchronisation under frame-rate conversion: fps24_crf28 recovery of pn <= 2/8 while static >= 7/8.",
+  "H_T3": "Descriptive: file-size ratio, PSNR_Y, SSIM_Y of pn vs static, and a temporal-flicker statistic (mean absolute frame-to-frame change of the marker, computed analytically as 2*alpha*gain for pn and 0 for static)."
+ },
+ "controls": "wrong-key decode on every marked file; unmarked export of each content x duration through each transform decoded with 2 keys.",
+ "stop_rules": "Single run; no re-tuning.",
+ "known_limitations": [
+  "3-s clips",
+  "no human viewing test: the visibility motivation for pn is untested",
+  "one source video",
+  "generic x264",
+  "n=8 per cell",
+  "local only"
+ ]
+}
