@@ -10,6 +10,16 @@ SPEC_VERSION = 1
 BLOCK = 8
 # mid/low-frequency orthonormal-DCT positions (u=vertical freq, v=horizontal freq). Unexplored design choice, see docs.
 POSITIONS = ((1, 3), (3, 1), (2, 2), (1, 4), (4, 1), (2, 3), (3, 2), (2, 4), (4, 2), (3, 3))
+# Alternative position bands (all length 10; the first n_pos are used). "mid" is the default and the v1 specification.
+BANDS = {
+    "mid": POSITIONS,
+    "low": ((1, 2), (2, 1), (1, 1), (0, 2), (2, 0), (0, 3), (3, 0), (1, 3), (3, 1), (2, 2)),
+    "vlow": ((0, 1), (1, 0), (1, 1), (0, 2), (2, 0), (1, 2), (2, 1), (0, 3), (3, 0), (2, 2)),
+}
+
+
+def positions(p):
+    return BANDS[p.band][: p.n_pos]
 
 
 @dataclass(frozen=True)
@@ -24,6 +34,7 @@ class Params:
     mask_ref: float = 6.0
     mask_floor: float = 0.35    # ss masking: minimum gain (0 = leave perfectly flat blocks unmarked)
     temporal: str = "static"    # "static" pattern or "pn" (pseudo-random per-frame sign)
+    band: str = "mid"           # DCT position band, see BANDS (EXP-017/018)
     fec: bool = False           # True: payload is convolutionally coded (rate 1/2, K=7) -> 108 transmitted symbols
 
     @property
@@ -31,7 +42,7 @@ class Params:
         return fec_mod.coded_len(NBITS) if self.fec else NBITS
 
     def tag(self):
-        return f"{self.method}-s{self.strength:g}-p{self.n_pos}-{'m' if self.masking else 'n'}-{self.temporal}{'-fec' if self.fec else ''}"
+        return f"{self.method}-s{self.strength:g}-p{self.n_pos}-{'m' if self.masking else 'n'}-{self.temporal}{'-fec' if self.fec else ''}{'' if self.band == 'mid' else '-' + self.band}"
 
 
 class Layout:

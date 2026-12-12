@@ -2,7 +2,7 @@
 Methods: "ss" (additive spread spectrum, optional activity masking) and "qim" (dithered quantisation index modulation)."""
 import numpy as np
 from . import dct, fec
-from .spec import Params, Layout, POSITIONS, BLOCK
+from .spec import Params, Layout, POSITIONS, BLOCK, positions
 
 _LAYOUT_CACHE = {}
 
@@ -32,11 +32,11 @@ def embed_frame(y, bits, p: Params, frame_idx=0):
             gain = gain[..., None]
         sgn = (2 * b - 1).astype(np.float32)[..., None] * lay.tsign(frame_idx)
         delta = p.strength * gain * sgn * lay.signs[..., : p.n_pos]
-        for j, (u, v) in enumerate(POSITIONS[: p.n_pos]):
+        for j, (u, v) in enumerate(positions(p)):
             coefs[:, :, u, v] += delta[:, :, j]
     elif p.method == "qim":
         step = p.strength
-        for j, (u, v) in enumerate(POSITIONS[: p.n_pos]):
+        for j, (u, v) in enumerate(positions(p)):
             off = lay.dither[:, :, j] + b * (step / 2.0)
             coefs[:, :, u, v] = step * np.round((coefs[:, :, u, v] - off) / step) + off
     else:

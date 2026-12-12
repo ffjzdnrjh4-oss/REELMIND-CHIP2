@@ -113,3 +113,26 @@ def test_vectorised_viterbi_matches_reference_on_noisy_inputs():
     batch = fec.decode_soft_batch(pure_noise)
     for k in range(5):
         assert np.array_equal(batch[k], fec._decode_soft_reference(pure_noise[k]))
+
+
+def test_band_option_roundtrip_and_isolation():
+    import numpy as np
+    from reelmind_chip import payload
+    from reelmind_chip.spec import Params, BANDS
+    from reelmind_chip.embedder import embed_frame
+    from reelmind_chip.detector import Detector
+    assert all(len(v) == 10 for v in BANDS.values())
+    rng = np.random.default_rng(5)
+    y = np.clip(128 + 30 * np.sin(np.add.outer(np.arange(128), np.arange(192)) / 9.0) + rng.normal(0, 10, (128, 192)), 0, 255).astype(np.uint8)
+    bits = payload.pack(99)
+    for band in ("mid", "low", "vlow"):
+        p = Params(method="ss", strength=12.0, key="bk", width=192, height=128, n_pos=3, masking=True, temporal="static", fec=True, mask_floor=0.35, band=band)
+        d = Detector(p)
+        for i in range(2):
+            d.update(embed_frame(y, bits, p, i), i)
+        r = d.result()
+        assert r.detected and r.content_id == 99, band
+        other = Params(**{**p.__dict__, "band": "mid" if band != "mid" else "low"})
+        d2 = Detector(other)
+        d2.update(embed_frame(y, bits, p, 0), 0)
+        assert not d2.result().detected

@@ -3,7 +3,7 @@ embedder; it never imports the encoder. It is BLIND: it needs the key and canvas
 from dataclasses import dataclass
 import numpy as np
 from . import dct, payload, fec
-from .spec import Params, Layout, POSITIONS, BLOCK
+from .spec import Params, Layout, POSITIONS, BLOCK, positions
 
 
 @dataclass
@@ -55,7 +55,7 @@ class Detector:
         stat = np.zeros((nby, nbx), dtype=np.float64)
         if p.method == "ss":
             e = np.zeros((nby, nbx), dtype=np.float64)
-            for j, (u, v) in enumerate(POSITIONS[: p.n_pos]):
+            for j, (u, v) in enumerate(positions(p)):
                 stat += sg[:, :, j] * coefs[:, :, u, v]
                 e += coefs[:, :, u, v].astype(np.float64) ** 2
             stat *= lay.tsign(frame_idx)
@@ -63,7 +63,7 @@ class Detector:
                 stat = stat / (e + e.mean() + 1e-9)
         else:
             step = p.strength
-            for j, (u, v) in enumerate(POSITIONS[: p.n_pos]):
+            for j, (u, v) in enumerate(positions(p)):
                 c = coefs[:, :, u, v]
                 d = dither[:, :, j]
                 q0 = step * np.round((c - d) / step) + d

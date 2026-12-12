@@ -1,0 +1,106 @@
+{
+ "id": "EXP-018",
+ "title": "Band (mid / low / very low) and position count at equal, reduced embedding energy",
+ "preregistered_before_any_run": true,
+ "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+ "motivation": "EXP-017: at equal energy (alpha*sqrt(n_pos)=25.3) fewer positions gave higher z and survival (n_pos 3: 8/8 at 540w@400k vs 2/8 for n_pos 10) with equal PSNR/SSIM. Re-test at a lower energy (18) so that arms do not saturate, add lower-frequency bands, and add an analytic perceptual-cost proxy because PSNR/SSIM are blind to frequency.",
+ "source": {
+  "sha256_prefix": "cc81f9d97e96230f",
+  "stored_in_repo": false
+ },
+ "contents": {
+  "real_portrait": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "user video from 24 s, crop=405:720 centre, scale=1080:1920 bicubic, first D seconds"
+  },
+  "real_portrait_inv": {
+   "canvas": [
+    1080,
+    1920
+   ],
+   "build": "same, then negate"
+  }
+ },
+ "durations_s": [
+  3
+ ],
+ "export": {
+  "codec": "libx264",
+  "crf": 18,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "ss_base": {
+  "n_pos": 10,
+  "masking": true,
+  "temporal": "static",
+  "fec": true
+ },
+ "conditions": [
+  {
+   "band": "mid",
+   "n_pos": 10,
+   "alpha": 5.69,
+   "floor": 0.05
+  },
+  {
+   "band": "mid",
+   "n_pos": 3,
+   "alpha": 10.39,
+   "floor": 0.05
+  },
+  {
+   "band": "mid",
+   "n_pos": 2,
+   "alpha": 12.73,
+   "floor": 0.05
+  },
+  {
+   "band": "low",
+   "n_pos": 3,
+   "alpha": 10.39,
+   "floor": 0.05
+  },
+  {
+   "band": "low",
+   "n_pos": 2,
+   "alpha": 12.73,
+   "floor": 0.05
+  },
+  {
+   "band": "vlow",
+   "n_pos": 3,
+   "alpha": 10.39,
+   "floor": 0.05
+  }
+ ],
+ "transforms": [
+  "abr_720w_400k",
+  "abr_540w_400k",
+  "abr_360w_400k",
+  "x264_crf38"
+ ],
+ "trials_per_content": 4,
+ "seed": 18018,
+ "key_prefix": "d18",
+ "hypotheses": {
+  "H_B1": "mid n_pos=3 recovers at least 8 more files than mid n_pos=10 pooled over the 4 transforms (32 files per arm).",
+  "H_B2": "low n_pos=3 recovers at least 3 more files than mid n_pos=3 pooled over the 4 transforms.",
+  "H_B3": "Descriptive: per arm pooled recovery, mean |z|, PSNR_Y, SSIM_Y, size and the analytic proxy V; identify arms with highest recovery at V not above the reference."
+ },
+ "controls": "wrong-key decode on every marked file; unmarked export of each content x duration through each transform decoded with 2 keys.",
+ "stop_rules": "Single run; no re-tuning.",
+ "known_limitations": [
+  "3-s clips, one source video",
+  "V is a crude proxy",
+  "equal energy not equal visibility",
+  "generic x264",
+  "n=8 per cell",
+  "local only"
+ ],
+ "energy": "alpha*sqrt(n_pos)=18 for all arms",
+ "visibility_proxy": "V = sqrt(sum_j (alpha/Q_j)^2) with Q the JPEG luminance quantisation table entry at each used DCT position (u,v), normalised to V of the EXP-017 reference arm (mid, n_pos 10, alpha 8) = 1. An analytic ASSUMPTION-LEVEL proxy for contrast sensitivity; not validated against human viewers. Masking gain not included."
+}

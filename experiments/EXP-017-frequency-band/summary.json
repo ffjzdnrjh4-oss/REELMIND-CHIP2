@@ -1,0 +1,134 @@
+{
+ "cells": {
+  "10": {
+   "abr_720w_400k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 4.49
+   },
+   "abr_540w_400k": {
+    "exact": "2/8",
+    "ber": 0.12,
+    "mean_abs_z": 3.91
+   },
+   "x264_crf36": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 4.71
+   },
+   "scale_0.667_crf28": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 6.66
+   }
+  },
+  "6": {
+   "abr_720w_400k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 4.94
+   },
+   "abr_540w_400k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 4.81
+   },
+   "x264_crf36": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 5.69
+   },
+   "scale_0.667_crf28": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 7.69
+   }
+  },
+  "4": {
+   "abr_720w_400k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 5.47
+   },
+   "abr_540w_400k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 6.07
+   },
+   "x264_crf36": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 7.05
+   },
+   "scale_0.667_crf28": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 8.33
+   }
+  },
+  "3": {
+   "abr_720w_400k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 6.07
+   },
+   "abr_540w_400k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 7.42
+   },
+   "x264_crf36": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 8.07
+   },
+   "scale_0.667_crf28": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 9.27
+   }
+  }
+ },
+ "tests": {
+  "H_Q1": {
+   "n10_pooled": 10,
+   "n4_pooled": 16,
+   "supported": true
+  },
+  "H_Q2": {
+   "ssim_n10": 0.983,
+   "ssim_n4": 0.9823,
+   "supported": true
+  },
+  "control_unmarked": {
+   "decodes": 16,
+   "false_detections": 0
+  },
+  "sham_wrong_key": {
+   "decodes": 128,
+   "false_detections": 0
+  }
+ },
+ "quality": {
+  "10": {
+   "psnr_y": 44.3,
+   "ssim_y": 0.983,
+   "size": 1.408
+  },
+  "6": {
+   "psnr_y": 44.25,
+   "ssim_y": 0.9827,
+   "size": 1.421
+  },
+  "4": {
+   "psnr_y": 44.18,
+   "ssim_y": 0.9823,
+   "size": 1.405
+  },
+  "3": {
+   "psnr_y": 44.26,
+   "ssim_y": 0.9827,
+   "size": 1.428
+  }
+ }
+}
