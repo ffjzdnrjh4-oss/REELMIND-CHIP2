@@ -1,0 +1,17 @@
+{
+  "id": "EXP-030", "title": "Closed-set (codebook) detection vs blind FEC+CRC decoding, evaluated offline on the stored per-symbol statistics of EXP-029",
+  "status": "pre-registered before analysis; no new media processed (pure re-analysis of EXP-029 z vectors, so the comparison is paired and exactly matched)",
+  "input": "experiments/EXP-029-corpus-replication/results.jsonl (kind=marked and sham_wrong_key rows carry z). Content ids are regenerated from EXP-029's seed in the same order as its runner.",
+  "candidate_set_sizes": [10, 100, 1000, 10000, 100000],
+  "decoys": "random distinct 28-bit ids (seeded), the true id is always in the list",
+  "family_wise_alpha": 0.001,
+  "threshold_rule": "Bonferroni extreme-value threshold with the null z-variance estimated from the wrong-key rows (sigma_z); score = sum_k s_k z_k",
+  "accept_rule": "top-1 candidate is the true id AND its score exceeds the threshold (so a hit also controls family-wise false alarm)",
+  "hypotheses": {
+    "H_CS1": "On cells where blind FEC+CRC decoding FAILED (exact=false, all conditions pooled, n expected ~ 40), closed-set identification with N=1000 recovers the true id in >= 30% of them. Rationale: the false-alarm threshold falls from ~7.2 sigma (2^32 words) to ~4.8 sigma (N=1000), i.e. ~6 dB less correlation needed. Falsified if < 15%.",
+    "H_CS2": "On the cells where blind decoding SUCCEEDED, closed-set identification (N=1000) also succeeds in >= 99% of them (no sensitivity loss).",
+    "H_CS3": "False alarms: among the sham wrong-key rows (n=252), the fraction accepted (any candidate above threshold) is <= alpha_family-wise (0.001) within sampling error; report the count and the Wilson upper bound. Falsified if the empirical false-alarm rate has a lower CI bound above 0.001.",
+    "H_CS4": "Success is non-increasing in N (monotone), the size of the gain at N=100000 being smaller than at N=100."
+  },
+  "limits": "z comes from the same detector, so the claim concerns the decision rule only. The gain exists only when the creator's id list is known at detection time; it does not help open-set questions ('is ANY marker present?'). All local lab data, H0-H2."
+}

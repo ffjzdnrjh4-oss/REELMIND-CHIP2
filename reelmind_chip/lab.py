@@ -133,3 +133,24 @@ def wilson(k, n, z=1.96):
     c = (p + z * z / (2 * n)) / d
     h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
     return (max(0.0, c - h), min(1.0, c + h))
+
+
+def load_rows(path):
+    return [json.loads(l) for l in open(path) if l.strip() and json.loads(l).get("kind") != "env"]
+
+
+def mcnemar_exact(b, c):
+    """Exact two-sided McNemar p from discordant counts (b: A only succeeds, c: B only succeeds)."""
+    from math import comb
+    n = b + c
+    if n == 0:
+        return 1.0
+    k = min(b, c)
+    return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+
+def rate(rows, pred=lambda r: True, key="exact"):
+    sel = [r for r in rows if pred(r)]
+    k = sum(1 for r in sel if r.get(key))
+    lo, hi = wilson(k, len(sel))
+    return k, len(sel), lo, hi
