@@ -1,0 +1,28 @@
+{
+  "id": "EXP-012",
+  "title": "Geometry: crop/pad translation recovered by alignment search; sensitivity to a scale mismatch",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+  "motivation": "Known gap since EXP-001: block-grid alignment. A platform that re-frames a video (letterbox pad, small crop) shifts the 8x8 grid. EXP-001 searched only crops up to 16 px in raw mode and not with FEC. Here: signed shifts (pad and crop) with FEC, with ONE CRC decision after selecting the alignment by max mean|z|; plus how accurately the canvas scale must be known.",
+  "source": {"sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false},
+  "contents": ["real_dark", "real_inverted", "testsrc2"], "canvas": [1280, 720], "clip_s": 3,
+  "marker": {"alpha": 8, "floor": 0.05, "n_pos": 10, "masking": true, "temporal": "static", "fec": true},
+  "trials_per_content": 4, "seed": 12012, "key_prefix": "d12",
+  "translation_transforms": {
+    "crop_3x5": {"left": 3, "top": 5, "kind": "crop"}, "crop_8x8": {"left": 8, "top": 8, "kind": "crop"},
+    "crop_13x2": {"left": 13, "top": 2, "kind": "crop"}, "crop_21x17": {"left": 21, "top": 17, "kind": "crop"},
+    "pad_5x3": {"left": 5, "top": 3, "kind": "pad"}, "pad_16x16": {"left": 16, "top": 16, "kind": "pad"},
+    "pad_20x11": {"left": 20, "top": 11, "kind": "pad"}
+  },
+  "after_geometry": "H.264 CRF 28, preset medium, yuv420p (even output size)",
+  "search": {"search_frames": 2, "max_shift_blocks": 3, "signed": true, "phase": "0..7 in x and y"},
+  "scale_mismatch": {"epsilons": [-0.02, -0.01, -0.005, -0.0025, 0.0, 0.0025, 0.005, 0.01, 0.02], "method": "marked file re-encoded at CRF 28, decoded after bicubic rescale to round(W(1+e)) x round(H(1+e)) (even), no alignment search, phase (0,0), shift (0,0)"},
+  "hypotheses": {
+    "H_A1": "With the signed alignment search, exact recovery pooled over all 7 translation transforms and 12 files (84 decodes) is >= 90 %.",
+    "H_A2": "Without search (phase 0, shift 0, no rescale), recovery on the 6 transforms whose offset is not (0,0) mod 8 is <= 10 % (the search is necessary). crop_8x8 and pad_16x16 are excluded because they are block-aligned.",
+    "H_A3": "False detections: wrong-key decodes through the search (84) and unmarked clips (3 contents x 3 transforms x 2 keys = 18): 0 detections.",
+    "H_S1": "Descriptive: the largest |epsilon| at which exact recovery over 12 files is >= 90 %. No pass threshold; reported as the required scale accuracy of any future scale search."
+  },
+  "stop_rules": "Single run; no re-tuning.",
+  "known_limitations": ["top/left offsets only (bottom/right crop only shortens the frame)", "no rotation, mirror or perspective", "scale and translation together not tested", "generic x264", "one real source video plus a synthetic pattern", "alignment is chosen from 2 frames; a longer video may allow a weaker marker, not tested"]
+}

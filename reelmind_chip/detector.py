@@ -42,11 +42,15 @@ class Detector:
     def _stat_from_coefs(self, coefs, frame_idx, shift):
         p, lay = self.p, self.lay
         sx, sy = shift
-        nby, nbx = min(coefs.shape[0], lay.nby - sy), min(coefs.shape[1], lay.nbx - sx)
+        # shift > 0: the received frame is cropped (its first block sits `shift` canonical blocks into the layout);
+        # shift < 0: the received frame is padded (its first |shift| blocks lie outside the canonical canvas and are dropped).
+        cx0, cy0, lx, ly = max(0, -sx), max(0, -sy), max(0, sx), max(0, sy)
+        coefs = coefs[cy0:, cx0:]
+        nby, nbx = min(coefs.shape[0], lay.nby - ly), min(coefs.shape[1], lay.nbx - lx)
         if nby <= 0 or nbx <= 0:
             return None
         coefs = coefs[:nby, :nbx]
-        sl = (slice(sy, sy + nby), slice(sx, sx + nbx))
+        sl = (slice(ly, ly + nby), slice(lx, lx + nbx))
         idx, sg, dither = lay.bit_idx[sl], lay.signs[sl], lay.dither[sl]
         stat = np.zeros((nby, nbx), dtype=np.float64)
         if p.method == "ss":
@@ -88,7 +92,7 @@ class Detector:
         return Result(bits, z, u["crc_ok"], u["version"], u["content_id"], self.n, float(np.mean(np.abs(z))))
 
 
-def search_alignment(p: Params, frames, max_shift=2):
+def search_alignment(p: Params, frames, max_shift=2, signed=False):
     """Find (phase, shift) for cropped video: phase = block-grid offset inside the received frame (0..7 each),
     shift = integer block offset into the canonical grid. Score = mean |z| over bits on the given frames.
     The DCT is computed once per (frame, phase); shifts only re-index the key-derived layout."""
@@ -97,8 +101,9 @@ def search_alignment(p: Params, frames, max_shift=2):
     for py in range(BLOCK):
         for px in range(BLOCK):
             cache = [base.coefs_for(fr, (px, py)) for fr in frames]
-            for sy in range(max_shift + 1):
-                for sx in range(max_shift + 1):
+            rng = range(-max_shift, max_shift + 1) if signed else range(max_shift + 1)
+            for sy in rng:
+                for sx in rng:
                     d = Detector(p)
                     d.lay = base.lay
                     for i, c in enumerate(cache):

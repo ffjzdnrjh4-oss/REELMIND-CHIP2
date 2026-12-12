@@ -25,3 +25,27 @@ def decode_file(path, specs, canvas, true_bits=None):
             row["exact"] = bool(r.detected and np.array_equal(r.bits, true_bits))
         out[lab] = row
     return out
+
+
+def decode_aligned(path, p, canvas=None, search_frames=3, max_shift=3, true_bits=None):
+    """Decode a file whose block grid may be shifted (crop or pad of up to ~(8*max_shift+7) px at the top/left).
+    Alignment (grid phase 0..7 in x,y and signed block shift) is chosen on the first `search_frames` frames by the largest mean|z|,
+    then ONE detector decode with a single CRC test is made on all frames. The CRC is NOT tested per alignment candidate.
+    Returns {detected, mean_abs_z, phase, shift[, ber, exact]}."""
+    from .detector import search_alignment
+    info = video_io.probe(path)
+    W, H = canvas or (info["width"], info["height"])
+    scale = None if (info["width"], info["height"]) == (W, H) else (W, H)
+    frames = [y for y, _, _ in video_io.read_frames(path, scale_to=scale)]
+    if not frames:
+        raise RuntimeError("no frames decoded")
+    phase, shift = search_alignment(p, frames[:search_frames], max_shift=max_shift, signed=True)
+    d = Detector(p)
+    for i, y in enumerate(frames):
+        d.update(y, i, phase, shift)
+    r = d.result()
+    row = {"detected": r.detected, "mean_abs_z": round(r.mean_abs_z, 3), "phase": phase, "shift": shift}
+    if true_bits is not None:
+        row["ber"] = metrics.ber(r.bits, true_bits)
+        row["exact"] = bool(r.detected and np.array_equal(r.bits, true_bits))
+    return row
