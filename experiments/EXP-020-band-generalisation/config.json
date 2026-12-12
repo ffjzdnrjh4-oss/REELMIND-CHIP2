@@ -1,0 +1,109 @@
+{
+ "id": "EXP-020",
+ "title": "Does the 2-3 position mid-band choice generalise to other content classes (1280x720)?",
+ "preregistered_before_any_run": true,
+ "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+ "motivation": "EXP-019 chose mid n_pos 2-3 on derived portrait footage of one video. Confirm on landscape real footage (dark, inverted) and synthetic classes (mandelbrot, testsrc2, cellauto) before relying on it. Equal analytic visibility proxy V_rel = 1 as in EXP-019.",
+ "source": {
+  "sha256_prefix": "cc81f9d97e96230f",
+  "stored_in_repo": false
+ },
+ "contents": {
+  "real_dark": {
+   "canvas": [
+    1280,
+    720
+   ],
+   "build": "as EXP-005 (real_dark), first 3 s"
+  },
+  "real_inverted": {
+   "canvas": [
+    1280,
+    720
+   ],
+   "build": "as EXP-005 (real_inverted), first 3 s"
+  },
+  "mandelbrot": {
+   "canvas": [
+    1280,
+    720
+   ],
+   "build": "as EXP-005 (mandelbrot), first 3 s"
+  },
+  "testsrc2": {
+   "canvas": [
+    1280,
+    720
+   ],
+   "build": "as EXP-005 (testsrc2), first 3 s"
+  },
+  "cellauto": {
+   "canvas": [
+    1280,
+    720
+   ],
+   "build": "as EXP-005 (cellauto), first 3 s"
+  }
+ },
+ "durations_s": [
+  3
+ ],
+ "export": {
+  "codec": "libx264",
+  "crf": 18,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "ss_base": {
+  "n_pos": 10,
+  "masking": true,
+  "temporal": "static",
+  "fec": true
+ },
+ "conditions": [
+  {
+   "band": "mid",
+   "n_pos": 10,
+   "alpha": 8.0,
+   "floor": 0.05
+  },
+  {
+   "band": "mid",
+   "n_pos": 3,
+   "alpha": 11.25,
+   "floor": 0.05
+  },
+  {
+   "band": "mid",
+   "n_pos": 2,
+   "alpha": 14.35,
+   "floor": 0.05
+  }
+ ],
+ "transforms": [
+  "x264_crf33",
+  "x264_crf36",
+  "x264_crf38",
+  "scale_0.5_crf23"
+ ],
+ "trials_per_content": 3,
+ "seed": 20020,
+ "key_prefix": "d20",
+ "hypotheses": {
+  "H_C1": "Pooled over 5 contents x 3 trials x 4 transforms (60 per arm), mid n_pos 2 recovers at least as many files as mid n_pos 10 minus 3 (non-inferiority) AND strictly more on at least 2 of the 5 contents.",
+  "H_C2": "Descriptive: per content and arm recovery, PSNR_Y, SSIM_Y and size; identify contents on which n_pos 2 is worse than n_pos 10."
+ },
+ "controls": "wrong-key decode on every marked file; unmarked export of each content x duration through each transform decoded with 2 keys.",
+ "stop_rules": "Single run; no re-tuning.",
+ "known_limitations": [
+  "3-s clips",
+  "synthetic classes are not video",
+  "real landscape footage comes from one video",
+  "generic x264",
+  "n=9 per cell",
+  "floor fixed 0.05 (smooth content excluded on purpose, see EXP-006)",
+  "local only"
+ ],
+ "energy": "alpha chosen so that V_rel = 1.0 for every arm (V as defined in EXP-018)",
+ "visibility_proxy": "V = sqrt(sum_j (alpha/Q_j)^2) with Q the JPEG luminance quantisation table entry at each used DCT position (u,v), normalised to V of the EXP-017 reference arm (mid, n_pos 10, alpha 8) = 1. An analytic ASSUMPTION-LEVEL proxy for contrast sensitivity; not validated against human viewers. Masking gain not included."
+}
