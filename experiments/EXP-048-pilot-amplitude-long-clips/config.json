@@ -1,0 +1,28 @@
+{
+  "id": "EXP-048",
+  "title": "Pilot amplitude on 8-second clips and the number of frames averaged for pilot synchronisation",
+  "status": "pre-registered; committed before any clip of this experiment is embedded. Motivation: EXP-043 (3-s clips) found no pilot arm cheaper than K12_a0.6 that reaches 90 % core recovery, and its sync failures sit on the smallest, shortest clips. Pilot sync averages 60 frames regardless of clip length, so a longer clip has not been used to lower the pilot SNR requirement; this experiment tests (a) lower amplitudes on 8-s clips and (b) averaging 200 instead of 60 frames. Estimator: the current default (geometry.N_LOCAL_MAXIMA = 24).",
+  "evidence_scope": "local lab H0-H2 (own detector, generic ffmpeg edits); visibility only through unvalidated proxies; H3-H5 NOT TESTED.",
+  "clips": {"seconds": 8, "export_crf": 18, "sources": {"pbc": {"start": 40}, "store": {"start": 20}, "fruit": {"start": 15}, "faces": {"start": 20}, "bolt": {"start": 21}}, "note": "new excerpts of five EXP-042 landscape sources (offsets chosen so that they do not overlap the 3-s EXP-042/043/046 excerpts); classroom (1080p, slow) and car (smallest frame) are not used; no source is wide enough for the 9:16 crop"},
+  "marker": {"alpha": 8.0, "n_pos": 10, "floor": 0.05, "fec": true, "temporal": "static", "export_crf": 18, "band": [0.075, 0.26]},
+  "reference_arm": {"name": "base", "K": 0, "amp": 0.0, "note": "visibility/size reference only"},
+  "arms": [{"name": "K12_a0.6", "K": 12, "amp": 0.6, "note": "current candidate (EXP-043)"}, {"name": "K12_a0.45", "K": 12, "amp": 0.45}, {"name": "K12_a0.3", "K": 12, "amp": 0.3}],
+  "sync_frames": [60, 200],
+  "transforms_core": ["hflip", "rot180", "rot90", "rot_p2", "rot_m5", "scale0.8_pad", "zoom1.25", "screen_record"],
+  "transforms_hard": ["rot3_s0.9_crf30", "mirror_s0.75_crf33"],
+  "decoders": "pipeline.decode_geometric (pilot method, K12, band as above), closed-set N = 1000 with 6 per-file decoy keys; closed-set hit is the primary criterion; every transformed file is decoded with sync_frames 60 AND 200 (clips have 240 frames, so 200 averages most of the clip)",
+  "controls": "unmarked export of every clip through none / rot_p2 / hflip / screen_record with the true key of each arm, sync_frames 200 and 8 extra decoy keys",
+  "cells": {"core_per_arm_per_sync": 40, "hard_per_arm_per_sync": 10},
+  "seed": 48048,
+  "key_prefix": "exp048",
+  "hypotheses": {
+    "H_L1": "Replication on longer clips: K12_a0.6 with sync_frames 200 has core closed-set recovery >= 36/40 (90 %).",
+    "H_L2": "More sync frames help: pooled over the three arms and the 50 core+hard cells per arm, sync_frames 200 recovers at least 6 more cells than sync_frames 60 (paired, summed over arms).",
+    "H_L3": "A lower-amplitude arm suffices on 8-s clips: at least one of K12_a0.45, K12_a0.3 has core closed-set recovery >= 36/40 with sync_frames 200.",
+    "H_L4": "Cost (descriptive): mean Watson D, SSIM_Y p5 and size ratio of each arm relative to the base arm on the same clips.",
+    "H_L5": "Controls: 0 closed-set acceptances in the unmarked decodes and 0 extra-decoy null accepts.",
+    "H_L6": "Hard combined cases (descriptive): rot3_s0.9_crf30 and mirror_s0.75_crf33 per arm and sync setting."
+  },
+  "decision_rule": "If H_L3 holds, the recommended pilot configuration for clips of 8 s or more is the lowest-amplitude arm with core >= 90 % (with sync_frames 200); K12_a0.6 remains the recommendation for 3-s clips (EXP-043) and the CLI default amplitude. If H_L3 fails, K12_a0.6 stays for all lengths. If H_L2 holds, the CLI default --sync-frames becomes 200 (clips with fewer frames use all of them); otherwise it stays 60. H_L5 failing blocks any adoption.",
+  "limits": ["five sources, one 8-s excerpt each (5 clips per cell; a 90 % threshold means <= 4 misses of 40); the sources are public CC-BY demo footage, not typical Reels", "generic ffmpeg edits, not any platform's pipeline", "8 s is longer than the 3-s clips but shorter than a typical Reel (15-60 s)", "visibility is a proxy only (no human result)", "the clips are different excerpts from those of EXP-043, so a difference could be due to content as well as length"]
+}
