@@ -1,0 +1,91 @@
+{
+ "cells": {
+  "4": {
+   "abr_720w_800k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 6.73
+   },
+   "abr_720w_400k": {
+    "exact": "7/8",
+    "ber": 0.018,
+    "mean_abs_z": 4.48
+   },
+   "abr_540w_400k": {
+    "exact": "0/8",
+    "ber": 0.396,
+    "mean_abs_z": 3.66
+   }
+  },
+  "5": {
+   "abr_720w_800k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 9.27
+   },
+   "abr_720w_400k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 5.55
+   },
+   "abr_540w_400k": {
+    "exact": "6/8",
+    "ber": 0.076,
+    "mean_abs_z": 4.26
+   }
+  },
+  "6": {
+   "abr_720w_800k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 12.42
+   },
+   "abr_720w_400k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 6.83
+   },
+   "abr_540w_400k": {
+    "exact": "8/8",
+    "ber": 0.0,
+    "mean_abs_z": 4.94
+   }
+  }
+ },
+ "tests": {
+  "H_E1": {
+   "a6_720w_800k": 8,
+   "a6_720w_400k": 8,
+   "supported": true
+  },
+  "H_E2": {
+   "a4_720w_400k": 7,
+   "supported": false
+  },
+  "control_unmarked": {
+   "decodes": 12,
+   "false_detections": 0
+  },
+  "sham_wrong_key": {
+   "decodes": 72,
+   "false_detections": 0
+  }
+ },
+ "quality": {
+  "4": {
+   "psnr_y": 49.01,
+   "ssim_y": 0.9929,
+   "size": 1.075
+  },
+  "5": {
+   "psnr_y": 48.0,
+   "ssim_y": 0.9916,
+   "size": 1.12
+  },
+  "6": {
+   "psnr_y": 47.06,
+   "ssim_y": 0.9901,
+   "size": 1.169
+  }
+ }
+}
