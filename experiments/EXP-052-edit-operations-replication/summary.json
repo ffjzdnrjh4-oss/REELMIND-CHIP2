@@ -1,0 +1,169 @@
+{
+ "base|caption": [
+  5,
+  5,
+  5
+ ],
+ "K12_a0.6|caption": [
+  5,
+  5,
+  5
+ ],
+ "base|grade": [
+  5,
+  5,
+  5
+ ],
+ "K12_a0.6|grade": [
+  5,
+  5,
+  5
+ ],
+ "base|blur": [
+  5,
+  5,
+  5
+ ],
+ "K12_a0.6|blur": [
+  5,
+  5,
+  5
+ ],
+ "base|sharpen": [
+  5,
+  5,
+  5
+ ],
+ "K12_a0.6|sharpen": [
+  5,
+  5,
+  5
+ ],
+ "base|denoise": [
+  5,
+  5,
+  5
+ ],
+ "K12_a0.6|denoise": [
+  5,
+  5,
+  5
+ ],
+ "base|grain": [
+  5,
+  5,
+  5
+ ],
+ "K12_a0.6|grain": [
+  5,
+  5,
+  5
+ ],
+ "base|speed125": [
+  5,
+  5,
+  5
+ ],
+ "K12_a0.6|speed125": [
+  5,
+  5,
+  5
+ ],
+ "base|slow05": [
+  5,
+  5,
+  5
+ ],
+ "K12_a0.6|slow05": [
+  5,
+  5,
+  5
+ ],
+ "base|cut_mid": [
+  5,
+  5,
+  5
+ ],
+ "K12_a0.6|cut_mid": [
+  5,
+  5,
+  5
+ ],
+ "base|intro_outro": [
+  5,
+  5,
+  4
+ ],
+ "K12_a0.6|intro_outro": [
+  4,
+  5,
+  4
+ ],
+ "base|mid_insert": [
+  5,
+  5,
+  5
+ ],
+ "K12_a0.6|mid_insert": [
+  4,
+  5,
+  4
+ ],
+ "base|crop_zoom105": [
+  0,
+  5,
+  0
+ ],
+ "K12_a0.6|crop_zoom105": [
+  5,
+  5,
+  5
+ ],
+ "base|kenburns": [
+  3,
+  5,
+  0
+ ],
+ "K12_a0.6|kenburns": [
+  4,
+  5,
+  4
+ ],
+ "base|bg_blur_916": [
+  0,
+  5,
+  0
+ ],
+ "K12_a0.6|bg_blur_916": [
+  5,
+  5,
+  5
+ ],
+ "base|double_gen": [
+  5,
+  5,
+  5
+ ],
+ "K12_a0.6|double_gen": [
+  4,
+  5,
+  4
+ ],
+ "base|pip_75": [
+  0,
+  5,
+  0
+ ],
+ "K12_a0.6|pip_75": [
+  5,
+  5,
+  5
+ ],
+ "verdicts": {
+  "H_Y1": true,
+  "H_Y2": true,
+  "H_Y3": true,
+  "H_Y5": true,
+  "H_Y6": true
+ }
+}
