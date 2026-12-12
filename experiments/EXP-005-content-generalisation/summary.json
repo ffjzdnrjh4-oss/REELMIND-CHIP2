@@ -1,0 +1,319 @@
+{
+ "contents": {
+  "a6|real_dark": {
+   "exact": "11/12",
+   "wilson": [
+    0.65,
+    0.99
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "3/4"
+   },
+   "mean_ber": 0.0191,
+   "psnr_y": 43.8,
+   "ssim_y": 0.9837,
+   "size": 1.22
+  },
+  "a6|real_bright": {
+   "exact": "9/12",
+   "wilson": [
+    0.47,
+    0.91
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "1/4"
+   },
+   "mean_ber": 0.0226,
+   "psnr_y": 45.02,
+   "ssim_y": 0.9866,
+   "size": 1.232
+  },
+  "a6|real_inverted": {
+   "exact": "10/12",
+   "wilson": [
+    0.55,
+    0.95
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "2/4"
+   },
+   "mean_ber": 0.0399,
+   "psnr_y": 43.86,
+   "ssim_y": 0.9841,
+   "size": 1.222
+  },
+  "a6|mandelbrot": {
+   "exact": "12/12",
+   "wilson": [
+    0.76,
+    1
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "4/4"
+   },
+   "mean_ber": 0.0,
+   "psnr_y": 40.75,
+   "ssim_y": 0.9868,
+   "size": 1.178
+  },
+  "a6|testsrc2": {
+   "exact": "8/12",
+   "wilson": [
+    0.39,
+    0.86
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "0/4"
+   },
+   "mean_ber": 0.1354,
+   "psnr_y": 43.34,
+   "ssim_y": 0.9902,
+   "size": 1.091
+  },
+  "a6|gradients": {
+   "exact": "0/12",
+   "wilson": [
+    0,
+    0.24
+   ],
+   "per_transform": {
+    "x264_crf33": "0/4",
+    "scale75_crf28": "0/4",
+    "x264_crf36": "0/4"
+   },
+   "mean_ber": 0.4983,
+   "psnr_y": 57.95,
+   "ssim_y": 0.9987,
+   "size": 1.162
+  },
+  "a6|cellauto": {
+   "exact": "4/12",
+   "wilson": [
+    0.14,
+    0.61
+   ],
+   "per_transform": {
+    "x264_crf33": "0/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "0/4"
+   },
+   "mean_ber": 0.3576,
+   "psnr_y": 36.56,
+   "ssim_y": 0.9995,
+   "size": 4.156
+  },
+  "a6|real_portrait": {
+   "exact": "10/12",
+   "wilson": [
+    0.55,
+    0.95
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale_0.667_crf28": "4/4",
+    "x264_crf36": "2/4"
+   },
+   "mean_ber": 0.0608,
+   "psnr_y": 46.53,
+   "ssim_y": 0.9892,
+   "size": 1.206
+  },
+  "a8|real_dark": {
+   "exact": "12/12",
+   "wilson": [
+    0.76,
+    1
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "4/4"
+   },
+   "mean_ber": 0.0,
+   "psnr_y": 41.89,
+   "ssim_y": 0.9768,
+   "size": 1.294
+  },
+  "a8|real_bright": {
+   "exact": "12/12",
+   "wilson": [
+    0.76,
+    1
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "4/4"
+   },
+   "mean_ber": 0.0,
+   "psnr_y": 43.07,
+   "ssim_y": 0.9807,
+   "size": 1.307
+  },
+  "a8|real_inverted": {
+   "exact": "12/12",
+   "wilson": [
+    0.76,
+    1
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "4/4"
+   },
+   "mean_ber": 0.0,
+   "psnr_y": 41.94,
+   "ssim_y": 0.9771,
+   "size": 1.296
+  },
+  "a8|mandelbrot": {
+   "exact": "12/12",
+   "wilson": [
+    0.76,
+    1
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "4/4"
+   },
+   "mean_ber": 0.0,
+   "psnr_y": 39.25,
+   "ssim_y": 0.981,
+   "size": 1.263
+  },
+  "a8|testsrc2": {
+   "exact": "8/12",
+   "wilson": [
+    0.39,
+    0.86
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "0/4"
+   },
+   "mean_ber": 0.1059,
+   "psnr_y": 41.59,
+   "ssim_y": 0.9854,
+   "size": 1.118
+  },
+  "a8|gradients": {
+   "exact": "0/12",
+   "wilson": [
+    0,
+    0.24
+   ],
+   "per_transform": {
+    "x264_crf33": "0/4",
+    "scale75_crf28": "0/4",
+    "x264_crf36": "0/4"
+   },
+   "mean_ber": 0.5382,
+   "psnr_y": 57.43,
+   "ssim_y": 0.9985,
+   "size": 1.262
+  },
+  "a8|cellauto": {
+   "exact": "4/12",
+   "wilson": [
+    0.14,
+    0.61
+   ],
+   "per_transform": {
+    "x264_crf33": "0/4",
+    "scale75_crf28": "4/4",
+    "x264_crf36": "0/4"
+   },
+   "mean_ber": 0.349,
+   "psnr_y": 34.66,
+   "ssim_y": 0.9993,
+   "size": 5.961
+  },
+  "a8|real_portrait": {
+   "exact": "12/12",
+   "wilson": [
+    0.76,
+    1
+   ],
+   "per_transform": {
+    "x264_crf33": "4/4",
+    "scale_0.667_crf28": "4/4",
+    "x264_crf36": "4/4"
+   },
+   "mean_ber": 0.0,
+   "psnr_y": 44.62,
+   "ssim_y": 0.9844,
+   "size": 1.309
+  }
+ },
+ "tests": {
+  "H_G1": {
+   "contents_meeting_ge_11_of_12": [
+    "real_dark",
+    "real_bright",
+    "real_inverted",
+    "mandelbrot",
+    "real_portrait"
+   ],
+   "n": 5,
+   "supported": false
+  },
+  "H_G2": {
+   "real_dark": {
+    "ssim_y": 0.9768,
+    "ge_0.95": true
+   },
+   "real_bright": {
+    "ssim_y": 0.9807,
+    "ge_0.95": true
+   },
+   "real_inverted": {
+    "ssim_y": 0.9771,
+    "ge_0.95": true
+   },
+   "mandelbrot": {
+    "ssim_y": 0.981,
+    "ge_0.95": true
+   },
+   "testsrc2": {
+    "ssim_y": 0.9854,
+    "ge_0.95": true
+   },
+   "gradients": {
+    "ssim_y": 0.9985,
+    "ge_0.95": true
+   },
+   "cellauto": {
+    "ssim_y": 0.9993,
+    "ge_0.95": true
+   },
+   "real_portrait": {
+    "ssim_y": 0.9844,
+    "ge_0.95": true
+   }
+  }
+ },
+ "controls": {
+  "control_unmarked": {
+   "decodes": 48,
+   "false_detections": 0,
+   "wilson_upper": 0.0741
+  },
+  "sham_wrong_key": {
+   "decodes": 192,
+   "false_detections": 0,
+   "wilson_upper": 0.0196
+  }
+ }
+}
