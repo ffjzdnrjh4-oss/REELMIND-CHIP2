@@ -8,7 +8,7 @@ _LAYOUT_CACHE = {}
 
 
 def get_layout(p: Params) -> Layout:
-    key = (p.key, p.width, p.height, p.strength if p.method == "qim" else 0.0, p.nbits)
+    key = (p.key, p.width, p.height, p.strength if p.method == "qim" else 0.0, p.nbits, p.tile)
     lay = _LAYOUT_CACHE.get(key)
     if lay is None:
         lay = _LAYOUT_CACHE[key] = Layout(p)

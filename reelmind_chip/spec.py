@@ -37,6 +37,7 @@ class Params:
     band: str = "mid"           # DCT position band, see BANDS (EXP-017/018)
     perc: str = "std"           # ss gain rule: "std" (block-activity gain, v1) | "watson" (amplitude = strength x Watson JND mask per coefficient; strength is then in JND units)
     amp_cap: float = 24.0       # watson mode: maximum per-coefficient amplitude (DCT units)
+    tile: tuple = None          # (tbx, tby) blocks: layout repeats with this period (self-synchronising lattice, see geometry_tile.py); None = global random layout
     fec: bool = False           # True: payload is convolutionally coded (rate 1/2, K=7) -> 108 transmitted symbols
 
     @property
@@ -44,7 +45,7 @@ class Params:
         return fec_mod.coded_len(NBITS) if self.fec else NBITS
 
     def tag(self):
-        return f"{self.method}-s{self.strength:g}-p{self.n_pos}-{'m' if self.masking else 'n'}{'W' if self.perc == 'watson' else ''}-{self.temporal}{'-fec' if self.fec else ''}{'' if self.band == 'mid' else '-' + self.band}"
+        return f"{self.method}-s{self.strength:g}-p{self.n_pos}-{'m' if self.masking else 'n'}{'W' if self.perc == 'watson' else ''}-{self.temporal}{'-fec' if self.fec else ''}{'' if self.band == 'mid' else '-' + self.band}{'' if not self.tile else '-t%dx%d' % self.tile}"
 
 
 class Layout:
@@ -54,11 +55,22 @@ class Layout:
         self.nby, self.nbx = p.height // BLOCK, p.width // BLOCK
         seed = int.from_bytes(hashlib.sha256(f"{p.key}|{SPEC_VERSION}|layout".encode()).digest()[:8], "little")
         rng = np.random.default_rng(seed)
-        n = self.nby * self.nbx
-        flat = np.empty(n, dtype=np.int16)
-        flat[rng.permutation(n)] = np.arange(n) % p.nbits         # balanced random assignment of blocks to bits
-        self.bit_idx = flat.reshape(self.nby, self.nbx)
-        self.signs = rng.choice(np.array([-1, 1], dtype=np.int8), size=(self.nby, self.nbx, len(POSITIONS)))
+        if p.tile:
+            tbx, tby = p.tile
+            n = tbx * tby
+            flat = np.empty(n, dtype=np.int16)
+            flat[rng.permutation(n)] = np.arange(n) % p.nbits
+            reps = (-(-self.nby // tby), -(-self.nbx // tbx))
+            self.tile_bit_idx = flat.reshape(tby, tbx)
+            self.tile_signs = rng.choice(np.array([-1, 1], dtype=np.int8), size=(tby, tbx, len(POSITIONS)))
+            self.bit_idx = np.tile(self.tile_bit_idx, reps)[: self.nby, : self.nbx]
+            self.signs = np.tile(self.tile_signs, reps + (1,))[: self.nby, : self.nbx]
+        else:
+            n = self.nby * self.nbx
+            flat = np.empty(n, dtype=np.int16)
+            flat[rng.permutation(n)] = np.arange(n) % p.nbits         # balanced random assignment of blocks to bits
+            self.bit_idx = flat.reshape(self.nby, self.nbx)
+            self.signs = rng.choice(np.array([-1, 1], dtype=np.int8), size=(self.nby, self.nbx, len(POSITIONS)))
         self.dither = rng.random((self.nby, self.nbx, len(POSITIONS))).astype(np.float32) * max(p.strength, 1e-6)
         self._tseed = int.from_bytes(hashlib.sha256(f"{p.key}|{SPEC_VERSION}|time".encode()).digest()[:8], "little")
 
