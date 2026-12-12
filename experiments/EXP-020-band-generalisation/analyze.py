@@ -25,7 +25,7 @@ for cd in CO:
         out["cells"][n][tn] = {"exact": f"{sum(r['exact'] for r in m)}/{len(m)}", "mean_abs_z": round(float(np.mean([r['mean_abs_z'] for r in m])), 2)}
     s = [r for r in rows if r["kind"] == "quality" and r["band"] == cd["band"] and r["n_pos"] == cd["n_pos"]]
     pooled = sum(int(out["cells"][n][t]["exact"].split("/")[0]) for t in T)
-    out["quality"][n] = {"psnr_y": round(float(np.mean([r["psnr_y_export"] for r in s])), 2), "ssim_y": round(float(np.mean([r["ssim_y_export"] for r in s])), 4), "size": round(float(np.mean([r["size_ratio"] for r in s])), 3), "V_rel": round(vis(cd) / V0, 3), "pooled_exact": f"{pooled}/{9 * len(T)}"}
+    out["quality"][n] = {"psnr_y": round(float(np.mean([r["psnr_y_export"] for r in s])), 2), "ssim_y": round(float(np.mean([r["ssim_y_export"] for r in s])), 4), "size": round(float(np.mean([r["size_ratio"] for r in s])), 3), "V_rel": round(vis(cd) / V0, 3), "pooled_exact": f"{pooled}/{15 * len(T)}"}
     out["pooled"][n] = pooled
 out["pooled"] = {lab(cd): sum(int(out["cells"][lab(cd)][t]["exact"].split("/")[0]) for t in T) for cd in CO}
 bc = {}

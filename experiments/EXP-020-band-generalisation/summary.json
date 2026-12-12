@@ -1,0 +1,136 @@
+{
+ "cells": {
+  "mid-n10": {
+   "x264_crf33": {
+    "exact": "12/15",
+    "mean_abs_z": 7.24
+   },
+   "x264_crf36": {
+    "exact": "10/15",
+    "mean_abs_z": 4.14
+   },
+   "x264_crf38": {
+    "exact": "7/15",
+    "mean_abs_z": 3.44
+   },
+   "scale_0.5_crf23": {
+    "exact": "15/15",
+    "mean_abs_z": 8.83
+   }
+  },
+  "mid-n3": {
+   "x264_crf33": {
+    "exact": "12/15",
+    "mean_abs_z": 6.73
+   },
+   "x264_crf36": {
+    "exact": "9/15",
+    "mean_abs_z": 4.09
+   },
+   "x264_crf38": {
+    "exact": "3/15",
+    "mean_abs_z": 3.3
+   },
+   "scale_0.5_crf23": {
+    "exact": "15/15",
+    "mean_abs_z": 10.82
+   }
+  },
+  "mid-n2": {
+   "x264_crf33": {
+    "exact": "12/15",
+    "mean_abs_z": 8.61
+   },
+   "x264_crf36": {
+    "exact": "10/15",
+    "mean_abs_z": 4.85
+   },
+   "x264_crf38": {
+    "exact": "9/15",
+    "mean_abs_z": 3.61
+   },
+   "scale_0.5_crf23": {
+    "exact": "15/15",
+    "mean_abs_z": 11.51
+   }
+  }
+ },
+ "tests": {
+  "H_C1": {
+   "mid-n2": 46,
+   "mid-n10": 44,
+   "better_on": [
+    "real_dark",
+    "real_inverted",
+    "testsrc2"
+   ],
+   "worse_on": [
+    "mandelbrot"
+   ],
+   "supported": true
+  },
+  "control_unmarked": {
+   "decodes": 40,
+   "false_detections": 0
+  },
+  "sham_wrong_key": {
+   "decodes": 180,
+   "false_detections": 0
+  }
+ },
+ "quality": {
+  "mid-n10": {
+   "psnr_y": 39.88,
+   "ssim_y": 0.9839,
+   "size": 2.154,
+   "V_rel": 1.0,
+   "pooled_exact": "44/60"
+  },
+  "mid-n3": {
+   "psnr_y": 41.29,
+   "ssim_y": 0.9882,
+   "size": 1.793,
+   "V_rel": 1.0,
+   "pooled_exact": "39/60"
+  },
+  "mid-n2": {
+   "psnr_y": 41.02,
+   "ssim_y": 0.9876,
+   "size": 1.807,
+   "V_rel": 1.0,
+   "pooled_exact": "46/60"
+  }
+ },
+ "pooled": {
+  "mid-n10": 44,
+  "mid-n3": 39,
+  "mid-n2": 46
+ },
+ "by_content": {
+  "real_dark": {
+   "mid-n10": "11/12",
+   "mid-n3": "11/12",
+   "mid-n2": "12/12"
+  },
+  "real_inverted": {
+   "mid-n10": "11/12",
+   "mid-n3": "9/12",
+   "mid-n2": "12/12"
+  },
+  "mandelbrot": {
+   "mid-n10": "12/12",
+   "mid-n3": "10/12",
+   "mid-n2": "11/12"
+  },
+  "testsrc2": {
+   "mid-n10": "7/12",
+   "mid-n3": "6/12",
+   "mid-n2": "8/12"
+  },
+  "cellauto": {
+   "mid-n10": "3/12",
+   "mid-n3": "3/12",
+   "mid-n2": "3/12"
+  }
+ }
+}
