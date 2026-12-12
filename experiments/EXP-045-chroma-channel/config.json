@@ -1,0 +1,44 @@
+{
+  "id": "EXP-045",
+  "title": "Chroma-plane spread spectrum (U and V) and luma+chroma diversity vs the luma marker: robustness per proxy visibility",
+  "status": "pre-registered; this file is committed before any chroma marker is embedded or decoded.",
+  "evidence_scope": "local lab H0-H2 (own detectors, generic ffmpeg transforms, not Instagram's pipeline). H3-H5 NOT TESTED. Visibility is reported only through unvalidated proxies; the proxies are NOT comparable across luma and chroma directions in the sense of human sensitivity, so a robustness win here is a reason to put chroma levels into the human test (experiments/human_test), not a visibility claim.",
+  "question": "Does moving the spread-spectrum marker (same payload, FEC, layout derivation, block-DCT positions, closed-set decoder) from luma to the 4:2:0 chroma planes, or splitting it over luma and chroma with maximal-ratio combining, give more recoverability per unit of measured colour difference than luma alone? Motivation: chroma planes are half resolution (the 8x8 block covers 16x16 luma pixels, i.e. lower spatial frequencies survive downscaling and quantisation better), the H.264 chroma QP is lower than the luma QP at high QP, and human contrast sensitivity to chromatic modulation falls off at higher spatial frequencies. Counter-expectations: colour grading (desaturation) scales the chroma marker, greyscale conversion deletes it, low-spatial-frequency chromatic modulation is more visible than the same-energy luma modulation per unit of Watson D.",
+  "clips": ["car_2", "pbc_5", "faces_5", "fruit_5", "store_5", "bolt_3"],
+  "clip_source": "/tmp/exp042/clip_<name>.mp4 (near-lossless 3-s cuts at the native canvas, built by EXP-042) and unmarked_<name>.mp4 (CRF-18 export, the visibility reference); same sources as EXP-042 (CC-BY sample footage, local only)",
+  "marker": {"n_pos": 10, "fec": true, "payload": "48 bit (4 ver | 28 id | CRC-16), rate-1/2 K=7", "export_crf": 18, "luma_floor": 0.05, "chroma_floor": 0.25,
+             "chroma_gain": "per chroma 8x8 block: mean of the four luma 8x8-block activity gains clip(std/6, chroma_floor, 2.0) of the co-located 16x16 luma area, computed on the host before embedding (the decoder does not need it)",
+             "chroma_keys": "U plane key = <key>|chroma-u, V plane key = <key>|chroma-v (independent layouts); both carry the same payload; the detector sums S and Q over planes: z = (S_u + S_v) / sqrt(Q_u + Q_v) (diversity MRC with equal weights)",
+             "chroma_region": "the chroma plane cropped to a multiple of 8 in both directions (embedding and decoding use the same crop); the rest of the plane is untouched"},
+  "arms": [
+    {"name": "L8", "luma_alpha": 8.0, "chroma_amp": 0.0, "note": "plain luma marker, blind-decoder default (EXP-042 a8)"},
+    {"name": "L4.5", "luma_alpha": 4.5, "chroma_amp": 0.0, "note": "plain luma marker at the closed-set operating point (EXP-032)"},
+    {"name": "C8", "luma_alpha": 0.0, "chroma_amp": 8.0},
+    {"name": "C16", "luma_alpha": 0.0, "chroma_amp": 16.0},
+    {"name": "C24", "luma_alpha": 0.0, "chroma_amp": 24.0},
+    {"name": "C32", "luma_alpha": 0.0, "chroma_amp": 32.0},
+    {"name": "L4.5+C16", "luma_alpha": 4.5, "chroma_amp": 16.0, "note": "plane diversity: z = (S_y + S_u + S_v) / sqrt(Q_y + Q_u + Q_v)"}
+  ],
+  "transforms": {
+    "delivery": ["crf28", "crf36", "scale75_crf28", "abr_x0.5_400k"],
+    "colour_edit": ["sat0.6_crf28"],
+    "channel_control": ["gray_crf28"],
+    "definitions": "delivery: lab.PANEL entries; sat0.6_crf28 = ffmpeg eq=saturation=0.6 then CRF 28; gray_crf28 = ffmpeg hue=s=0 then CRF 28 (deletes chroma by construction)"
+  },
+  "decoders": "closed-set (N = 1000 candidate ids, alpha 0.001, per-file null sigma from 8 decoy-key decodes, as in EXP-031/042) and blind exact; luma arms decode the Y plane exactly as pipeline.decode_closed_set; chroma arms decode the cropped U and V planes; the combined arm adds Y. Received files of other size are rescaled to the canvas with bicubic scaling first (the lab read path).",
+  "controls": "per clip and arm family: the unmarked export decoded with the true key (luma, chroma and combined decoders), through crf28 and sat0.6_crf28; and each marked arm decoded with one wrong key after crf28; any acceptance = false positive.",
+  "visibility_proxies": ["PSNR_Y, PSNR_U, PSNR_V of the marked CRF-18 export vs the unmarked CRF-18 export", "delta-E76 in CIELAB (BT.601 limited-range YUV -> RGB -> D65 Lab), mean and p95 over 8 frames", "delta-E76 after Gaussian smoothing of L* (sigma 0.7 px) and a*, b* (sigma 1.4 px) at the clip's native resolution: a crude spatial-CIELAB-like proxy, parameters chosen by me, UNVALIDATED", "export size ratio vs the unmarked export", "Watson D (perceptual.video_visibility, luma only; meaningless for chroma arms and reported only for luma arms)"],
+  "hypotheses": {
+    "H_C1": "Feasibility: the best chroma-only arm among C8..C24 recovers (closed-set) >= 90% of the 24 delivery cells (6 clips x 4 transforms). Falsified if < 70%.",
+    "H_C2": "Efficiency (decision hypothesis): some chroma-only or combined arm DOMINATES L4.5 on the proxies, i.e. its mean smoothed delta-E is <= that of L4.5 and its delivery closed-set hit count is >= L4.5's. (L4.5 is the closed-set luma operating point of EXP-032.)",
+    "H_C3": "Colour edit risk: under sat0.6_crf28 the chroma-only arms C8..C24 recover fewer cells than L8 (prediction: C16 <= 60%, L8 >= 90%). Reported as a weakness whatever the outcome.",
+    "H_C4": "Channel control: under gray_crf28 chroma-only arms recover 0 of 6 cells each (the chroma is deleted) while L8 recovers >= 5/6.",
+    "H_C5": "Controls: 0 accepted decodes on unmarked exports and wrong-key decodes. Falsified by any acceptance.",
+    "H_C6": "Diversity (descriptive): L4.5+C16 recovers at least as many delivery cells as the better of L4.5 and C16 alone."
+  },
+  "decision_rule": "Adopt chroma (or plane diversity) as an OPTIONAL second marker layer only if H_C1 and H_C2 hold; the human test must then include chroma levels before any claim of lower visibility, and the desaturation weakness (H_C3) is disclosed in the specification. If H_C2 fails, chroma is recorded as 'not adopted' with the measured numbers.",
+  "analysis": "analyze.py writes results-table.md and summary.json; per-arm delivery hit counts with Wilson 95% CIs; dominance table; per-transform rows; proxies per arm (mean over clips).",
+  "seed": 45045,
+  "key_prefix": "exp045",
+  "limits": ["6 clips of 3 s from low/medium-resolution (432p-576p) sample footage; chroma plane is 216p-288p", "generic ffmpeg transforms", "visibility proxies are unvalidated and chroma-vs-luma comparisons by proxy are not valid evidence of human invisibility", "one chroma gain rule and one chroma floor; no tuning after seeing results"]
+}
