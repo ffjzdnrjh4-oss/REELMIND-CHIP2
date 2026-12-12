@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audio ABX test</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:12px;background:#111;color:#eee}button{font-size:1.05em;padding:.6em 1.1em;margin:.3em}.small{color:#aaa}</style></head>
+<body><div id="intro"><h2>Audio test (headphones required)</h2><p>Each trial has three sounds: A, B and X. X is an exact copy of either A or B. Listen as often as you like and say whether X is the same as A or the same as B. If A and B sound identical to you, guess.</p>
+<label>Name or code: <input id="pid"></label> <label>Headphones/device: <input id="dev"></label><br><button onclick="start()">Start</button></div>
+<div id="trial" style="display:none"><div id="prog" class="small"></div><button onclick="play('A')">Play A</button><button onclick="play('B')">Play B</button><button onclick="play('X')">Play X</button><br>
+<div>X is the same as:</div><button onclick="answer('A')">A</button><button onclick="answer('B')">B</button> <label><input type="checkbox" id="guess"> guessing</label></div>
+<div id="done" style="display:none"><h2>Done - thank you</h2><button onclick="dl()">Download result file</button></div>
+<audio id="au"></audio>
+<script>
+let T=[],i=0,res={answers:[]},t0=0;
+async function start(){res.participant=document.getElementById('pid').value||'anon';res.device=document.getElementById('dev').value;const j=await (await fetch('trials.json')).json();T=j.audio;
+ document.getElementById('intro').style.display='none';document.getElementById('trial').style.display='block';show();}
+function show(){if(i>=T.length){document.getElementById('trial').style.display='none';document.getElementById('done').style.display='block';return;}
+ document.getElementById('prog').textContent='Trial '+(i+1)+' of '+T.length;document.getElementById('guess').checked=false;t0=Date.now();}
+function play(w){const a=document.getElementById('au');a.src=T[i][w];a.currentTime=0;a.play();}
+function answer(c){res.answers.push({trial:T[i].id,choice:c,guess:document.getElementById('guess').checked,rt_ms:Date.now()-t0});i++;show();}
+function dl(){const b=new Blob([JSON.stringify(res)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='audio_result_'+res.participant+'.json';a.click();}
+</script></body></html>

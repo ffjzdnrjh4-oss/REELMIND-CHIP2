@@ -93,6 +93,21 @@ def _a_weight_db(f):
     return 20 * np.log10(ra + 1e-12) + 2.0
 
 
+def masking_threshold_bins(Xh_power, f, n_fft=None, play_level_db=96.0):
+    """Per-FFT-bin masking threshold (mean-square power units of |X_k|^2 * 2/sum(win)^2) of one host frame, Johnston-style (see audio_audibility).
+    Xh_power: |X_k|^2 of the windowed host frame (rfft bins), f: bin frequencies. Returns (thr_bins, norm-free)."""
+    z = _bark(f); nb = int(np.ceil(z.max())) + 1; band = np.minimum(z.astype(int), nb - 1); zc = np.arange(nb) + 0.5
+    dz = zc[None, :] - zc[:, None]
+    spread = 10 ** ((15.81 + 7.5 * (dz + 0.474) - 17.5 * np.sqrt(1 + (dz + 0.474) ** 2)) / 10)
+    eh = np.bincount(band, weights=Xh_power, minlength=nb)
+    sfm_db = 10 * np.log10(np.exp(np.mean(np.log(Xh_power + 1e-20))) / (np.mean(Xh_power) + 1e-20) + 1e-20)
+    alpha = min(sfm_db / -60.0, 1.0)
+    off = alpha * (14.5 + zc) + (1 - alpha) * 5.5
+    thr_b = (spread @ eh) * 10 ** (-off / 10)
+    cnt = np.maximum(np.bincount(band, minlength=nb), 1)
+    return (thr_b / cnt)[band]
+
+
 def audio_audibility(host, marked, fs, n_fft=2048, play_level_db=96.0):
     """Noise-to-mask analysis of the added watermark w = marked - host (mono float arrays in [-1,1]-ish). The masking threshold of the host
     per frame/bark band follows Johnston (1988): Schroeder spreading, tonality from spectral flatness, offset -(14.5+z) dB tonal / -5.5 dB

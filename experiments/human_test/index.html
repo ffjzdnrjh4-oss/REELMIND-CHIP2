@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video comparison test</title>
+<style>body{font-family:system-ui,sans-serif;max-width:980px;margin:0 auto;padding:12px;background:#111;color:#eee}video{width:100%;background:#000}.row{display:flex;gap:8px}.row>div{flex:1}button{font-size:1.1em;padding:.6em 1.2em;margin:.3em}#q{font-size:1.15em;margin:.6em 0}.small{color:#aaa;font-size:.9em}</style></head>
+<body>
+<div id="intro"><h2>Video comparison</h2>
+<p>You will see 25 short pairs of clips, side by side. In most pairs, <b>one clip has had a faint hidden pattern added</b>; in a few pairs the clips are identical. Pick the clip you think has the pattern - if you cannot tell, take your best guess and tick "guessing".</p>
+<p class="small">Please use full screen, normal viewing distance, normal brightness. Replay as often as you like. Your answers stay in this browser until you download the result file at the end and send it to the person who gave you this page.</p>
+<label>Name or code: <input id="pid"></label> <label>Device (phone/laptop/monitor): <input id="dev"></label> <label>Distance (cm): <input id="dist" type="number" value="40"></label><br>
+<button onclick="start()">Start</button></div>
+<div id="trial" style="display:none"><div id="prog" class="small"></div>
+<div class="row"><div><video id="L" muted loop playsinline preload="auto"></video><div>Left</div></div><div><video id="R" muted loop playsinline preload="auto"></video><div>Right</div></div></div>
+<button onclick="playBoth()">&#9654; Play / replay both</button>
+<div id="q">Which clip has the faint hidden pattern?</div>
+<button onclick="answer('left')">Left</button><button onclick="answer('right')">Right</button> <label><input type="checkbox" id="guess"> I am guessing</label></div>
+<div id="done" style="display:none"><h2>Done - thank you</h2><p>Download your result file and send it back.</p><button onclick="dl()">Download result file</button></div>
+<script>
+let T=[],i=0,res={answers:[]},t0=0;
+async function start(){res.participant=document.getElementById('pid').value||'anon';res.device=document.getElementById('dev').value;res.distance_cm=+document.getElementById('dist').value;
+ const j=await (await fetch('trials.json')).json();T=j.video;document.getElementById('intro').style.display='none';document.getElementById('trial').style.display='block';show();}
+function show(){if(i>=T.length){document.getElementById('trial').style.display='none';document.getElementById('done').style.display='block';localStorage.setItem('res',JSON.stringify(res));return;}
+ const t=T[i];document.getElementById('prog').textContent='Pair '+(i+1)+' of '+T.length;document.getElementById('L').src=t.left;document.getElementById('R').src=t.right;document.getElementById('guess').checked=false;t0=Date.now();}
+function playBoth(){const L=document.getElementById('L'),R=document.getElementById('R');L.currentTime=0;R.currentTime=0;L.play();R.play();}
+function answer(c){res.answers.push({trial:T[i].id,choice:c,guess:document.getElementById('guess').checked,rt_ms:Date.now()-t0});i++;show();}
+function dl(){const b=new Blob([JSON.stringify(res)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='result_'+res.participant+'.json';a.click();}
+</script></body></html>
