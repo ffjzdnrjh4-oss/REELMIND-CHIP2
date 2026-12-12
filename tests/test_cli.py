@@ -119,6 +119,12 @@ def test_closed_set_ids_and_geometry_pilots(tmp_path):
     assert g["sync"] and g["detected"] and g["content_id"] == 4242 and g["closed_set"]["accepted"]
     # an unmarked file must not be accepted
     assert not cli.detect(src, "cs-key", 8.0, 0.05, ids=cli._read_ids(str(ids)))["closed_set"]["accepted"]
+    # the pilot route fails on a file embedded WITHOUT pilots; the ordinary route is the fallback (route field), and an unmarked file is still rejected on both routes
+    nop = str(tmp_path / "nop.mp4"); cli.embed(src, nop, "cs-key", 4242, 8.0, 0.05, pilots=0.0)
+    f = cli.detect(nop, "cs-key", 8.0, 0.05, geometry=True, ids=cli._read_ids(str(ids)))
+    assert f["detected"] and f["content_id"] == 4242 and f["route"] == "plain-fallback"
+    u = cli.detect(src, "cs-key", 8.0, 0.05, geometry=True, ids=cli._read_ids(str(ids)))
+    assert not u["detected"] and not u.get("closed_set", {}).get("accepted")
 
 
 def test_audio_v2_embed_detect_through_cli_with_aac(tmp_path):

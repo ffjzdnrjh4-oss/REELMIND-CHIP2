@@ -156,6 +156,15 @@ def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=
             res["A"], res["t"] = r["A"], r["t"]
         if ids is not None and r["sync"]:
             res["closed_set"] = {"id": r["cs_id"], "accepted": bool(r["cs_accepted"]), "score": round(r["cs_score"], 1), "threshold": round(r["cs_threshold"], 1)}
+        res["route"] = "pilot"
+        if not (res["detected"] or res.get("closed_set", {}).get("accepted")):
+            # Fallback (exploration scale_boundary): pilots can fail to sync on a file that the ordinary rescale-to-canvas decode still reads (e.g. a pure
+            # 0.4x downscale puts the upper pilots beyond Nyquist, plain decode 2/2). Try the ordinary route; an acceptance by EITHER route is a
+            # decision from two tests (blind CRC acceptance roughly doubles; the closed-set alpha is applied per route).
+            plain = detect(path, key, strength, floor, canvas, n_pos, band, False, False, ids, pilot_k, sync_frames)
+            if plain.get("detected") or plain.get("closed_set", {}).get("accepted"):
+                plain["route"] = "plain-fallback"; plain["sync"] = res["sync"]
+                return plain
         return res
     if ids is not None:
         r = decode_closed_set(path, p, canvas, ids, 8, 1e-3, 0)
@@ -262,7 +271,7 @@ def main(argv=None):
             s.add_argument("--joint", action="store_true", help="joint audio+video soft-decision decoding (EXP-039); reports single-channel and joint results; with --ids also a joint closed-set decision")
             s.add_argument("--align", action="store_true", help="search crop/pad offsets before decoding (about 20 s per 720p file)")
             s.add_argument("--canvas", help="WxH of the originally marked canvas (default: the file's own size)")
-            s.add_argument("--geometry", action="store_true", help="blind pilot-constellation geometry sync (file must have been embedded with --pilots); needs --canvas of the originally marked size when the file was rescaled")
+            s.add_argument("--geometry", action="store_true", help="blind pilot-constellation geometry sync (file must have been embedded with --pilots); needs --canvas of the originally marked size when the file was rescaled. If the pilot route does not decode, the ordinary rescale-to-canvas route is tried too (result field `route`)")
             s.add_argument("--ids", help="text file with one candidate content id per line: closed-set identification with a per-file calibrated false-alarm control (EXP-030/031)")
             s.add_argument("--pilot-k", type=int, default=12, help="number of pilots used at embedding")
             s.add_argument("--sync-frames", type=int, default=60, help="frames averaged for the pilot sync (EXP-037/043/046 used 60; EXP-033/042 used 30; clips with fewer frames use all)")
