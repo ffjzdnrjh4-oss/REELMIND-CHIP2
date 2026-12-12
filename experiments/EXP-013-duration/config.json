@@ -1,0 +1,24 @@
+{
+  "id": "EXP-013",
+  "title": "Clip duration vs survival at starved bitrates (does more video rescue the marker?)",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+  "motivation": "All low-bitrate tests (EXP-007/010) used 3-s clips, but real Reels last 10-90 s. The marker is static, so per-symbol evidence is summed over frames; if frame-wise noise were independent, z would grow with sqrt(frames) and a 12-s clip would carry about 2x the z of a 3-s clip. Compression noise is temporally correlated (inter prediction), so the realised gain is an empirical question.",
+  "source": {"sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false},
+  "contents": {"real_portrait": {"canvas": [1080, 1920], "build": "user video from 24 s, crop=405:720 centre, scale=1080:1920 bicubic, first D seconds"},
+               "real_portrait_inv": {"canvas": [1080, 1920], "build": "same, then negate"}},
+  "durations_s": [3, 6, 12],
+  "export": {"codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p"},
+  "ss_base": {"n_pos": 10, "masking": true, "temporal": "static", "fec": true},
+  "conditions": [{"alpha": 8, "floor": 0.05}],
+  "transforms": ["abr_720w_800k", "abr_720w_400k", "abr_540w_400k", "abr_360w_400k"],
+  "trials_per_content": 4, "seed": 13013, "key_prefix": "d13",
+  "hypotheses": {
+    "H_D1": "At abr_720w_400k, exact recovery rises with duration: pooled over 8 files, 12 s recovers >= 6/8 AND 12 s exceeds 3 s by >= 4 files.",
+    "H_D2": "Mean |z| at the same profile grows with duration (descriptive; the ratio 12 s / 3 s is compared with the independent-noise expectation 2.0).",
+    "H_D3": "Descriptive: whether 540w/360w at 400k recover at 12 s."
+  },
+  "controls": "wrong-key decode on every marked file; unmarked export of each content x duration through each transform decoded with 2 keys.",
+  "stop_rules": "Single run; no re-tuning.",
+  "known_limitations": ["one source video, nested segments of the same footage", "generic x264 ABR", "n=8 per cell", "local only"]
+}
