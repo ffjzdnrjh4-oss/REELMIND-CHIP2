@@ -1,0 +1,36 @@
+{
+  "id": "EXP-051",
+  "title": "Cross-codec and multi-generation robustness of the default marker (HEVC, AV1, H.264 chains, downscale chains)",
+  "status": "pre-registered; committed before the first clip of this experiment is embedded. Motivation: every earlier robustness test re-encoded with H.264 (plus one HEVC CRF-28 entry in the transform catalogue, never analysed in a report). Meta has publicly described using AV1 for parts of its video delivery and users repost downloaded files (several generations), so codec family and generation count are realistic transformations that were not measured. No code change is under test: this is a measurement of the default marker (alpha 8, no pilots).",
+  "evidence_scope": "local lab H0-H2 (own detector, generic ffmpeg encoders: x264, x265, SVT-AV1, libaom). These are NOT any platform's encoder settings. H3-H5 NOT TESTED.",
+  "question": "Does the default marker survive HEVC and AV1 re-encodes and repeated re-encoding chains as well as it survives H.264?",
+  "clips": "the 16 clips of EXP-042 in /tmp/exp042 (14 landscape from 7 sources + 2 vertical derivatives), 3 s each, marked once (CRF-18 export), then transformed",
+  "marker": {"alpha": 8.0, "n_pos": 10, "floor": 0.05, "fec": true, "temporal": "static", "export_crf": 18},
+  "transforms": {
+    "x265_crf28": [["-c:v", "libx265", "-preset", "medium", "-crf", "28", "-x265-params", "log-level=error", "-pix_fmt", "yuv420p", "-an"]],
+    "x265_crf34": [["-c:v", "libx265", "-preset", "medium", "-crf", "34", "-x265-params", "log-level=error", "-pix_fmt", "yuv420p", "-an"]],
+    "svtav1_crf35": [["-c:v", "libsvtav1", "-preset", "8", "-crf", "35", "-pix_fmt", "yuv420p", "-an"]],
+    "svtav1_crf45": [["-c:v", "libsvtav1", "-preset", "8", "-crf", "45", "-pix_fmt", "yuv420p", "-an"]],
+    "aom_crf35": [["-c:v", "libaom-av1", "-crf", "35", "-b:v", "0", "-cpu-used", "6", "-row-mt", "1", "-pix_fmt", "yuv420p", "-an"]],
+    "aom_crf45": [["-c:v", "libaom-av1", "-crf", "45", "-b:v", "0", "-cpu-used", "6", "-row-mt", "1", "-pix_fmt", "yuv420p", "-an"]],
+    "x264_crf28": [["-c:v", "libx264", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p", "-an"]],
+    "x264_crf28_x2": [["-c:v", "libx264", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p", "-an"], ["-c:v", "libx264", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p", "-an"]],
+    "x264_crf28_x4": [["-c:v", "libx264", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p", "-an"], ["-c:v", "libx264", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p", "-an"], ["-c:v", "libx264", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p", "-an"], ["-c:v", "libx264", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p", "-an"]],
+    "chain_av1_x264": [["-c:v", "libsvtav1", "-preset", "8", "-crf", "40", "-pix_fmt", "yuv420p", "-an"], ["-c:v", "libx264", "-preset", "medium", "-crf", "30", "-pix_fmt", "yuv420p", "-an"]],
+    "chain_scale_x2": [["-vf", "scale=trunc(iw*0.75/2)*2:trunc(ih*0.75/2)*2:flags=bicubic", "-c:v", "libx264", "-preset", "medium", "-crf", "28", "-pix_fmt", "yuv420p", "-an"], ["-vf", "scale=trunc(iw*0.75/2)*2:trunc(ih*0.75/2)*2:flags=bicubic", "-c:v", "libx264", "-preset", "medium", "-crf", "30", "-pix_fmt", "yuv420p", "-an"]]
+  },
+  "reference_transform": "x264_crf28",
+  "controls": {"transforms": ["x265_crf28", "svtav1_crf35", "aom_crf35", "x264_crf28_x2"], "design": "unmarked export of each clip through the transform, true key, closed-set decode with 8 extra decoy keys"},
+  "decoder": "closed-set (N = 1000, 6 per-file decoy keys, alpha 1e-3) on the file rescaled to the canonical canvas, plus the blind CRC decoder (exact payload)",
+  "hypotheses": {
+    "H_X1": "HEVC: x265_crf28 closed-set recovery >= 14/16 (87.5 %).",
+    "H_X2": "AV1: svtav1_crf35 and aom_crf35 each >= 12/16 (75 %).",
+    "H_X3": "H.264 chains: x264_crf28_x2 >= 14/16; chain_av1_x264 >= 10/16; chain_scale_x2 >= 10/16.",
+    "H_X4": "Controls: 0 closed-set acceptances and 0 extra-decoy null acceptances.",
+    "H_X5": "Descriptive: x265_crf34, svtav1_crf45, aom_crf45, x264_crf28_x4 results, and the output bitrate of every transform relative to x264_crf28 (CRF values of different encoders are not equal-quality)."
+  },
+  "decision_rule": "No default changes. Each failed hypothesis is recorded as a measured limit in MARKER_SPECIFICATION.md (codec family / generation count) together with the cells that failed; a failure of H_X2 leads to a follow-up experiment on alpha for AV1-delivered clips rather than to a change of the default in this experiment. H_X4 failing blocks any claim of robustness for the affected transform.",
+  "seed": 51051,
+  "key_prefix": "exp051",
+  "limits": ["generic encoder settings: the CRF/preset choices are not those of any platform and AV1 CRF values are not quality-matched to x264/x265 CRF values (bitrates are reported)", "16 clips, 3 s each; one marked file per clip, so the transform cells of a clip share its marked file and are not independent", "no pilots, no audio", "clips are CC-BY sample footage, local only"]
+}
