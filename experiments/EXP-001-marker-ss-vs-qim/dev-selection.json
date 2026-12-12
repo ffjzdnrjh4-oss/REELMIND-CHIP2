@@ -1,0 +1,126 @@
+{
+ "grid": [
+  {
+   "method": "ss",
+   "strength": 1,
+   "embed_psnr_y": 59.08,
+   "x264_crf28": {
+    "exact": "0/3",
+    "mean_ber": 0.2778
+   },
+   "x264_crf33": {
+    "exact": "0/3",
+    "mean_ber": 0.3403
+   }
+  },
+  {
+   "method": "ss",
+   "strength": 2,
+   "embed_psnr_y": 52.68,
+   "x264_crf28": {
+    "exact": "0/3",
+    "mean_ber": 0.1181
+   },
+   "x264_crf33": {
+    "exact": "0/3",
+    "mean_ber": 0.2222
+   }
+  },
+  {
+   "method": "ss",
+   "strength": 4,
+   "embed_psnr_y": 46.51,
+   "x264_crf28": {
+    "exact": "3/3",
+    "mean_ber": 0.0
+   },
+   "x264_crf33": {
+    "exact": "0/3",
+    "mean_ber": 0.0833
+   }
+  },
+  {
+   "method": "ss",
+   "strength": 8,
+   "embed_psnr_y": 40.69,
+   "x264_crf28": {
+    "exact": "3/3",
+    "mean_ber": 0.0
+   },
+   "x264_crf33": {
+    "exact": "3/3",
+    "mean_ber": 0.0
+   }
+  },
+  {
+   "method": "qim",
+   "strength": 8,
+   "embed_psnr_y": 51.97,
+   "x264_crf28": {
+    "exact": "0/3",
+    "mean_ber": 0.3125
+   },
+   "x264_crf33": {
+    "exact": "0/3",
+    "mean_ber": 0.5347
+   }
+  },
+  {
+   "method": "qim",
+   "strength": 16,
+   "embed_psnr_y": 46.62,
+   "x264_crf28": {
+    "exact": "3/3",
+    "mean_ber": 0.0
+   },
+   "x264_crf33": {
+    "exact": "0/3",
+    "mean_ber": 0.5069
+   }
+  },
+  {
+   "method": "qim",
+   "strength": 24,
+   "embed_psnr_y": 43.24,
+   "x264_crf28": {
+    "exact": "3/3",
+    "mean_ber": 0.0
+   },
+   "x264_crf33": {
+    "exact": "3/3",
+    "mean_ber": 0.0
+   }
+  },
+  {
+   "method": "qim",
+   "strength": 32,
+   "embed_psnr_y": 40.79,
+   "x264_crf28": {
+    "exact": "3/3",
+    "mean_ber": 0.0
+   },
+   "x264_crf33": {
+    "exact": "3/3",
+    "mean_ber": 0.0
+   }
+  },
+  {
+   "method": "qim",
+   "strength": 40,
+   "embed_psnr_y": 38.87,
+   "x264_crf28": {
+    "exact": "3/3",
+    "mean_ber": 0.0
+   },
+   "x264_crf33": {
+    "exact": "3/3",
+    "mean_ber": 0.0
+   }
+  }
+ ],
+ "selected": {
+  "ss": 8,
+  "qim": 24
+ },
+ "rule": "Per method, among dev grid points whose mean pre-codec embedding PSNR (Y) >= 40 dB, choose the one with the highest exact-recovery rate under x264_crf33; ties -> highest PSNR. If no grid point satisfies PSNR >= 40 dB the method is reported FAILED at that constraint. Test segments are never used for selection."
+}
