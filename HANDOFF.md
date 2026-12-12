@@ -25,24 +25,32 @@ H0 encoded VERIFIED · H1 survives PARTIAL (generic ffmpeg re-encodes only) · H
 ## Built (`reelmind_chip/`, 15 tests pass: `python3 -m pytest -q tests`)
 payload (48-bit, CRC-16) · spec/layout (key-derived) · DCT · embedder (SS, QIM) · **independent** detector (+crop alignment search) · video_io (ffprobe/ffmpeg pipes) · transforms (10 ffmpeg transforms) · metrics (PSNR/SSIM via ffmpeg). Specification: `docs/MARKER_SPECIFICATION.md`.
 
-## Experiments and results
-EXP-001 (pre-registered, `experiments/EXP-001-marker-ss-vs-qim/`, report `docs/VALIDATION_REPORT.md`): held-out clips, n=16/cell. SS α=8: exact recovery 16/16 on all 10 transforms. QIM Δ=24: 16/16 on 8, 8/16 at CRF33, 0/16 on scale+24fps+CRF28. Controls: 0/80 unmarked, 0/160 wrong-key false detections. Cost: SS +34% file size, SSIM_Y 0.954. H_B2 as stated was **falsified** (QIM equals SS at scale 0.75).
+## Experiments and results (all local H0-H2; H3-H5 NOT TESTED; each has config.json pre-registered, REPORT.md)
+- **EXP-001** SS vs QIM, 10 transforms: SS alpha=8 16/16 everywhere; QIM fails on rescale+recompress. (`docs/VALIDATION_REPORT.md`)
+- **EXP-002** operating point: dev selection (alpha=5) did NOT generalise (4/16 at CRF33) - segments differ a lot; no ECC was the main weakness; QIM failure caused by rescale+recompress (H_O3 supported).
+- **EXP-003** soft-decision rate-1/2 K=7 convolutional FEC: **supported** (paired McNemar p=1e-5 at alpha 5); inverse-energy weighted detection **not supported** (not adopted).
+- **EXP-004** mask floor 0 vs 0.35: same robustness, better SSIM_Y (0.976 vs 0.960 at alpha 8); size overhead (+30-48%) is NOT due to flat blocks.
+- **EXP-005** content/canvas generalisation (alpha 8, FEC, floor 0): real footage variants incl. 9:16 1080x1920 with 2/3 downscale 12/12; testsrc2 8/12; **gradients 0/12 (floor 0 leaves smooth content unmarked)**; cellauto 4/12. H_G1 not supported (5/8).
+- **EXP-006** floor sweep: floor necessary not sufficient for smooth content (gradients 6/12 at 0.35, 0 below, size 3.9x); real_dark fine at 0.05-0.35. Floor must be content-adaptive.
+Controls so far: 0 false detections in all unmarked/wrong-key decodes (largest n: 1408; Wilson upper bounds 0.3-7 %; CRC-16 theory 2^-16 per decode).
+
+## Candidate operating point (one source video; NOT a platform claim)
+SS, FEC rate-1/2 K=7 soft Viterbi, alpha=8, mask floor 0.05-0.35 (content dependent), equal-weight blind detector. On the user's video: exact 12/12 per content at CRF33/36 and 0.75x+CRF28 (landscape) and 2/3x+CRF28 (portrait); export PSNR_Y ~41-45 dB, SSIM_Y 0.96-0.98, +29-39% size. Imperceptibility unverified (no human test, no VMAF).
 
 ## Decisions and reasons
-- Primary candidate for local work: B1 SS (best robustness). Reason: EXP-001 only; not a platform claim.
-- Selection rule rewarded max strength → α=8 likely over-strong; revise in EXP-002 (minimise distortion subject to a robustness target).
-- No new dependencies installed (scipy/cv2/torch/OCR/ASR absent) — needs user approval + licence review.
-- Docs placed in `docs/` (+ `research/`, `experiments/`) to match repo layout.
+- Primary local candidate: B1 SS+FEC (measured, paired). QIM needs delta>=32-40 for similar robustness at worse SSIM; dropped for now.
+- Do not use inverse-energy weighting (EXP-003). Floor must be adaptive (EXP-005/006).
+- No new dependencies installed. Docs in `docs/`, `research/`, `experiments/`. LIVE monitoring work is paused by user decision (branch claude/reelmind-live-179704315011904, saved).
 
 ## Known gaps / risks
-Imperceptibility unverified (proxy only, dark content, no human test, no VMAF) · generic transforms ≠ Instagram · video-channel only · single source video · aspect/rotation/screen-record untested · QIM combo failure cause unexplained · H4 needs very large samples (`docs/EXPERIMENT_PROTOCOL.md` §4) · platform tests need the user's authorised account and official Insights (none used).
+Imperceptibility unverified | generic transforms != Instagram | video-channel only; audio untouched | one real source video | unknown offset/aspect/rotation/crop/screen-record not handled except crop of 16 px (EXP-001) | FEC cliff behaviour | smooth content unsafe | H4 needs very large samples (`docs/EXPERIMENT_PROTOCOL.md` s4) | platform tests need user's authorised account + official Insights.
 
 ## Next (ordered by value)
-1. ~~Literature/doc check~~ DONE for three primary sources (see above). Optional later: search for newer Meta statements on video provenance (2025-26).
-2. EXP-002: operating-point sweep (min strength meeting robustness target), visual-diff + flicker proxies, QIM combo diagnostic.
-3. EXP-003: aspect change 16:9→9:16 and other geometry failures; consider geometry-invariant design.
-4. Only then: pilot design for platform experiment (needs user's account/analytics decision).
-Deferred, not created empty: `RESEARCH_EVIDENCE_REPORT.md`, `REELMIND_CHIP_ARCHITECTURE.md`, `RECOMMENDATION_EFFECT_REPORT.md`, semantic engine (A), target-views forecaster.
+1. Geometry: padding/crop/offset hypotheses for platform re-framing (EXP-007) and adaptive floor/embeddability pre-flight.
+2. Semantic signature (Architecture C): perceptual video/audio signature robustness + discrimination (needs no new deps).
+3. Real-platform H1 pilot (needs user: upload own test clip to own account, download own copy, decode) - not done, requires explicit permission.
+4. Later: forecaster (must output uncertainty; never promise views).
+Deferred, not created empty: `RESEARCH_EVIDENCE_REPORT.md`, `REELMIND_CHIP_ARCHITECTURE.md`, `RECOMMENDATION_EFFECT_REPORT.md`.
 
 ## Resume commands
-`python3 -m pytest -q tests` · `cd experiments/EXP-001-marker-ss-vs-qim && python3 run.py dev|test --src <video> [--ops '{"ss":8,"qim":24}']` · `python3 analyze.py dev|test`. Tools verified: ffmpeg 6.1.1 (x264/x265, psnr/ssim), Python 3.13, numpy, pandas, pytest; 4 CPUs, no GPU.
+`python3 -m pytest -q tests` (24 pass) · `cd experiments/EXP-001-marker-ss-vs-qim && python3 run.py dev|test --src <video> [--ops '{"ss":8,"qim":24}']` · `python3 analyze.py dev|test`. Tools verified: ffmpeg 6.1.1 (x264/x265, psnr/ssim), Python 3.13, numpy, pandas, pytest; 4 CPUs, no GPU.
