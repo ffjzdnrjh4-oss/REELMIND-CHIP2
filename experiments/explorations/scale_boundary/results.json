@@ -1,0 +1,610 @@
+[
+ {
+  "clip": "classroom_4",
+  "transform": "scale0.9",
+  "geo_sync": true,
+  "geo_exact": false,
+  "geo_closed_hit": false,
+  "geo_A": [
+   [
+    -0.8999609343173687,
+    -3.514291101933256e-05
+   ],
+   [
+    -6.205022204904554e-06,
+    -0.9000072862883227
+   ]
+  ],
+  "geo_t": [
+   911.6607540798711,
+   389.6849551463373
+  ],
+  "geo_inliers": 12.0,
+  "geo_mean_abs_z": 7.964,
+  "geo_sigma_null": 9.4396377356075,
+  "geo_cs_score": 354.2440185546875,
+  "geo_cs_threshold": 466.3089899500134,
+  "true_inv_scale_x": 1.1111111111111112,
+  "true_inv_scale_y": 1.1111111111111112,
+  "plain_closed_hit": true,
+  "plain_score": 7921.67578125,
+  "plain_threshold": 452.2577668652694
+ },
+ {
+  "clip": "classroom_4",
+  "transform": "scale0.75",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.749971252198848,
+    7.995064139066282e-05
+   ],
+   [
+    -6.380350408439395e-07,
+    0.7500275446152157
+   ]
+  ],
+  "geo_t": [
+   -0.13993965326744728,
+   -0.13890393883968954
+  ],
+  "geo_inliers": 12.0,
+  "geo_mean_abs_z": 70.719,
+  "geo_sigma_null": 9.203278057355385,
+  "geo_cs_score": 7637.669921875,
+  "geo_cs_threshold": 454.633050055106,
+  "true_inv_scale_x": 1.3333333333333333,
+  "true_inv_scale_y": 1.3333333333333333,
+  "plain_closed_hit": true,
+  "plain_score": 7662.8359375,
+  "plain_threshold": 452.76756604964936
+ },
+ {
+  "clip": "classroom_4",
+  "transform": "scale0.6",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.5999770017590784,
+    6.396051311246952e-05
+   ],
+   [
+    -5.104280327679404e-07,
+    0.6000220356921729
+   ]
+  ],
+  "geo_t": [
+   -0.20570172261386688,
+   -0.20799815107193353
+  ],
+  "geo_inliers": 12.0,
+  "geo_mean_abs_z": 63.415,
+  "geo_sigma_null": 8.843758609201615,
+  "geo_cs_score": 6848.8271484375,
+  "geo_cs_threshold": 436.8731364406687,
+  "true_inv_scale_x": 1.6666666666666667,
+  "true_inv_scale_y": 1.6666666666666667,
+  "plain_closed_hit": true,
+  "plain_score": 6899.765625,
+  "plain_threshold": 435.6815450598191
+ },
+ {
+  "clip": "classroom_4",
+  "transform": "scale0.52",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.5198017614715342,
+    1.4153195654598862e-05
+   ],
+   [
+    -9.085009646721283e-06,
+    0.5185317623615362
+   ]
+  ],
+  "geo_t": [
+   -0.25702436780397875,
+   -0.24263104504984767
+  ],
+  "geo_inliers": 10.0,
+  "geo_mean_abs_z": 57.075,
+  "geo_sigma_null": 8.82614067931558,
+  "geo_cs_score": 6164.0927734375,
+  "geo_cs_threshold": 436.00282771481824,
+  "true_inv_scale_x": 1.9238476953907815,
+  "true_inv_scale_y": 1.9285714285714286,
+  "plain_closed_hit": true,
+  "plain_score": 6226.31689453125,
+  "plain_threshold": 433.0741149789938
+ },
+ {
+  "clip": "classroom_4",
+  "transform": "scale0.5",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.4999919391890663,
+    1.4215549335877375e-05
+   ],
+   [
+    9.817759771381918e-07,
+    0.5000110203816259
+   ]
+  ],
+  "geo_t": [
+   -0.2515005606126124,
+   -0.2577724411540885
+  ],
+  "geo_inliers": 10.0,
+  "geo_mean_abs_z": 54.258,
+  "geo_sigma_null": 8.951141166349972,
+  "geo_cs_score": 5859.8544921875,
+  "geo_cs_threshold": 442.17773108345006,
+  "true_inv_scale_x": 2.0,
+  "true_inv_scale_y": 2.0,
+  "plain_closed_hit": true,
+  "plain_score": 5905.0576171875,
+  "plain_threshold": 440.757607616144
+ },
+ {
+  "clip": "classroom_4",
+  "transform": "scale0.4",
+  "geo_sync": false,
+  "geo_exact": null,
+  "geo_closed_hit": false,
+  "geo_A": null,
+  "geo_t": null,
+  "geo_inliers": null,
+  "geo_mean_abs_z": null,
+  "geo_sigma_null": null,
+  "geo_cs_score": null,
+  "geo_cs_threshold": null,
+  "true_inv_scale_x": 2.5,
+  "true_inv_scale_y": 2.5,
+  "plain_closed_hit": true,
+  "plain_score": 4171.43603515625,
+  "plain_threshold": 428.49698710010983
+ },
+ {
+  "clip": "classroom_4",
+  "transform": "screen_record_nooverlay",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.520834552831079,
+    1.2805422961013063e-05
+   ],
+   [
+    3.438126071204479e-06,
+    0.5203691801669333
+   ]
+  ],
+  "geo_t": [
+   39.75202328780938,
+   677.7598643217274
+  ],
+  "geo_inliers": 10.0,
+  "geo_mean_abs_z": 57.18,
+  "geo_sigma_null": 9.05810871550548,
+  "geo_cs_score": 6175.4931640625,
+  "geo_cs_threshold": 447.4618247320845
+ },
+ {
+  "clip": "classroom_4",
+  "transform": "screen_record_pad_fps",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.5208358206854253,
+    2.1463336779115142e-05
+   ],
+   [
+    6.854562703539582e-06,
+    0.5203761652896567
+   ]
+  ],
+  "geo_t": [
+   39.741772065469604,
+   677.750360746393
+  ],
+  "geo_inliers": 10.0,
+  "geo_mean_abs_z": 75.769,
+  "geo_sigma_null": 12.510249736726594,
+  "geo_cs_score": 8183.0517578125,
+  "geo_cs_threshold": 617.9942580582483
+ },
+ {
+  "clip": "classroom_4",
+  "transform": "screen_record",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.5208327709838163,
+    1.5688510658512024e-05
+   ],
+   [
+    2.545198164343541e-06,
+    0.5203712159125733
+   ]
+  ],
+  "geo_t": [
+   39.7520420340843,
+   677.7595463150183
+  ],
+  "geo_inliers": 10.0,
+  "geo_mean_abs_z": 75.378,
+  "geo_sigma_null": 12.675026394645126,
+  "geo_cs_score": 8140.77734375,
+  "geo_cs_threshold": 626.1340658637419
+ },
+ {
+  "clip": "classroom_4",
+  "transform": "persp1",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.9888729648466658,
+    -0.002262634633960332
+   ],
+   [
+    -0.0001303654153362609,
+    0.9998227710739703
+   ]
+  ],
+  "geo_t": [
+   11.872876167732784,
+   -4.850237927237458
+  ],
+  "geo_inliers": 12.0,
+  "geo_mean_abs_z": 30.82,
+  "geo_sigma_null": 8.981089055977764,
+  "geo_cs_score": 3328.558837890625,
+  "geo_cs_threshold": 443.6571279156815
+ },
+ {
+  "clip": "classroom_4",
+  "transform": "persp3",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.9628625979385501,
+    -0.0036152346120390958
+   ],
+   [
+    0.00016335424761213156,
+    0.9896237097006747
+   ]
+  ],
+  "geo_t": [
+   37.397255537104684,
+   -11.309640140540296
+  ],
+  "geo_inliers": 12.0,
+  "geo_mean_abs_z": 17.153,
+  "geo_sigma_null": 8.8341279368657,
+  "geo_cs_score": 1837.9443359375,
+  "geo_cs_threshold": 436.39739052591193
+ },
+ {
+  "clip": "classroom_20",
+  "transform": "scale0.9",
+  "geo_sync": true,
+  "geo_exact": false,
+  "geo_closed_hit": false,
+  "geo_A": [
+   [
+    -0.9000071396209481,
+    -6.726810953165249e-06
+   ],
+   [
+    1.4809833905663284e-05,
+    -0.9000021849921608
+   ]
+  ],
+  "geo_t": [
+   686.4805630634585,
+   1798.493568014274
+  ],
+  "geo_inliers": 12.0,
+  "geo_mean_abs_z": 9.152,
+  "geo_sigma_null": 9.345871665870968,
+  "geo_cs_score": 317.07122802734375,
+  "geo_cs_threshold": 461.6770366383421,
+  "true_inv_scale_x": 1.1111111111111112,
+  "true_inv_scale_y": 1.1111111111111112,
+  "plain_closed_hit": true,
+  "plain_score": 8098.4072265625,
+  "plain_threshold": 445.59655525998954
+ },
+ {
+  "clip": "classroom_20",
+  "transform": "scale0.75",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.7500057824011237,
+    5.77295387035662e-06
+   ],
+   [
+    -1.4601806940178253e-05,
+    0.7500040810389571
+   ]
+  ],
+  "geo_t": [
+   -0.1232514553657893,
+   -0.1161155011725441
+  ],
+  "geo_inliers": 12.0,
+  "geo_mean_abs_z": 72.603,
+  "geo_sigma_null": 8.922547879524739,
+  "geo_cs_score": 7841.10546875,
+  "geo_cs_threshold": 440.76525032176465,
+  "true_inv_scale_x": 1.3333333333333333,
+  "true_inv_scale_y": 1.3333333333333333,
+  "plain_closed_hit": true,
+  "plain_score": 7852.486328125,
+  "plain_threshold": 440.3660763092671
+ },
+ {
+  "clip": "classroom_20",
+  "transform": "scale0.6",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.6000081530364884,
+    8.044727803706675e-06
+   ],
+   [
+    -5.974589977509626e-06,
+    0.5999927549669164
+   ]
+  ],
+  "geo_t": [
+   -0.2064004839746758,
+   -0.1874967472181197
+  ],
+  "geo_inliers": 12.0,
+  "geo_mean_abs_z": 65.33,
+  "geo_sigma_null": 8.924309213969169,
+  "geo_cs_score": 7055.599609375,
+  "geo_cs_threshold": 440.8522585427102,
+  "true_inv_scale_x": 1.6666666666666667,
+  "true_inv_scale_y": 1.6666666666666667,
+  "plain_closed_hit": true,
+  "plain_score": 7079.66552734375,
+  "plain_threshold": 441.15897781454646
+ },
+ {
+  "clip": "classroom_20",
+  "transform": "scale0.52",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.519795876515054,
+    -2.1848936439860478e-05
+   ],
+   [
+    6.6481941618989125e-06,
+    0.5185191428747186
+   ]
+  ],
+  "geo_t": [
+   -0.23778396104626154,
+   -0.24542213064637508
+  ],
+  "geo_inliers": 10.0,
+  "geo_mean_abs_z": 59.316,
+  "geo_sigma_null": 8.66495997552666,
+  "geo_cs_score": 6406.11767578125,
+  "geo_cs_threshold": 428.04065657135044,
+  "true_inv_scale_x": 1.9238476953907815,
+  "true_inv_scale_y": 1.9285714285714286,
+  "plain_closed_hit": true,
+  "plain_score": 6468.611328125,
+  "plain_threshold": 429.4078128784144
+ },
+ {
+  "clip": "classroom_20",
+  "transform": "scale0.5",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.5000176522028994,
+    -1.4978603567798806e-05
+   ],
+   [
+    1.725189841031919e-06,
+    0.5000089825601391
+   ]
+  ],
+  "geo_t": [
+   -0.25729583118618393,
+   -0.24879229353280152
+  ],
+  "geo_inliers": 9.0,
+  "geo_mean_abs_z": 56.638,
+  "geo_sigma_null": 8.881895745057587,
+  "geo_cs_score": 6116.91015625,
+  "geo_cs_threshold": 438.7570741296653,
+  "true_inv_scale_x": 2.0,
+  "true_inv_scale_y": 2.0,
+  "plain_closed_hit": true,
+  "plain_score": 6165.99560546875,
+  "plain_threshold": 437.40142248077905
+ },
+ {
+  "clip": "classroom_20",
+  "transform": "scale0.4",
+  "geo_sync": false,
+  "geo_exact": null,
+  "geo_closed_hit": false,
+  "geo_A": null,
+  "geo_t": null,
+  "geo_inliers": null,
+  "geo_mean_abs_z": null,
+  "geo_sigma_null": null,
+  "geo_cs_score": null,
+  "geo_cs_threshold": null,
+  "true_inv_scale_x": 2.5,
+  "true_inv_scale_y": 2.5,
+  "plain_closed_hit": true,
+  "plain_score": 4438.65869140625,
+  "plain_threshold": 426.68729772819233
+ },
+ {
+  "clip": "classroom_20",
+  "transform": "screen_record_nooverlay",
+  "geo_sync": true,
+  "geo_exact": false,
+  "geo_closed_hit": false,
+  "geo_A": [
+   [
+    -0.5208290869772568,
+    1.1226146113227002e-05
+   ],
+   [
+    2.317360254085697e-06,
+    -0.5203634090909601
+   ]
+  ],
+  "geo_t": [
+   1022.1934034666217,
+   1692.7442508549125
+  ],
+  "geo_inliers": 10.0,
+  "geo_mean_abs_z": 7.223,
+  "geo_sigma_null": 9.36969529934868,
+  "geo_cs_score": 229.66195678710938,
+  "geo_cs_threshold": 462.8539011298708
+ },
+ {
+  "clip": "classroom_20",
+  "transform": "screen_record_pad_fps",
+  "geo_sync": true,
+  "geo_exact": false,
+  "geo_closed_hit": false,
+  "geo_A": [
+   [
+    -0.5208216925464222,
+    5.768303517389705e-06
+   ],
+   [
+    5.616721861515847e-06,
+    -0.5203811793371229
+   ]
+  ],
+  "geo_t": [
+   1022.1993928414331,
+   1692.7788445344909
+  ],
+  "geo_inliers": 10.0,
+  "geo_mean_abs_z": 9.431,
+  "geo_sigma_null": 13.11738328617425,
+  "geo_cs_score": 316.67193603515625,
+  "geo_cs_threshold": 647.9860691994502
+ },
+ {
+  "clip": "classroom_20",
+  "transform": "screen_record",
+  "geo_sync": true,
+  "geo_exact": false,
+  "geo_closed_hit": false,
+  "geo_A": [
+   [
+    -0.5208269188147077,
+    8.49261963268194e-06
+   ],
+   [
+    5.297954963777404e-06,
+    -0.5203773649083357
+   ]
+  ],
+  "geo_t": [
+   1022.2021955300304,
+   1692.7766725976494
+  ],
+  "geo_inliers": 10.0,
+  "geo_mean_abs_z": 9.726,
+  "geo_sigma_null": 12.705739300942001,
+  "geo_cs_score": 353.87042236328125,
+  "geo_cs_threshold": 627.6512537807846
+ },
+ {
+  "clip": "classroom_20",
+  "transform": "persp1",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.9896695841309796,
+    0.0024010471487582287
+   ],
+   [
+    0.0005547984702905796,
+    1.001235896076114
+   ]
+  ],
+  "geo_t": [
+   8.94098651665172,
+   -6.3322919947995615
+  ],
+  "geo_inliers": 12.0,
+  "geo_mean_abs_z": 27.203,
+  "geo_sigma_null": 9.075797034311075,
+  "geo_cs_score": 2937.88427734375,
+  "geo_cs_threshold": 448.33561060259916
+ },
+ {
+  "clip": "classroom_20",
+  "transform": "persp3",
+  "geo_sync": true,
+  "geo_exact": true,
+  "geo_closed_hit": true,
+  "geo_A": [
+   [
+    0.963496582359889,
+    -0.004422037967917217
+   ],
+   [
+    0.001956984545454958,
+    0.990724962909681
+   ]
+  ],
+  "geo_t": [
+   37.13518893624405,
+   -13.220274666642126
+  ],
+  "geo_inliers": 12.0,
+  "geo_mean_abs_z": 15.256,
+  "geo_sigma_null": 9.132403772588061,
+  "geo_cs_score": 1642.926513671875,
+  "geo_cs_threshold": 451.13192881836466
+ }
+]
