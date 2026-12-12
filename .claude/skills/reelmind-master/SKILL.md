@@ -45,6 +45,7 @@ Read only the references required by the task, but always read the applicable so
 | User-uploaded papers | `.claude/skills/reelmind-intelligence/references/uploaded-paper-review.md` and `uploaded-paper-review-batch-2.md` |
 | Recommendation model / retrieval / ranking | `.claude/skills/reelmind-recommender-engineering/SKILL.md` + `references/recommender-systems-playbook.md` |
 | Video, OCR, ASR, scenes, metadata | `.claude/skills/reelmind-media-lab/SKILL.md` + `references/multimodal-and-marker-lab.md` |
+| Interactive isometric explanatory figure / SVG / WebGL / 3D | `.claude/skills/anatomy/SKILL.md` and its `references/`; use `/anatomy` in Claude Code when available |
 | Marker encoding, watermark, hidden-payload hypothesis | `.claude/skills/reelmind-marker-lab/SKILL.md` + `reelmind-intelligence/references/marker-signal-evidence.md` |
 | Causal testing, statistics, metrics | `.claude/skills/reelmind-experiment-statistics/SKILL.md` + `references/causal-experiments-and-statistics.md` |
 | Agent delegation | `.claude/skills/reelmind-agent-coordination/SKILL.md` + `references/agent-orchestration.md` |
