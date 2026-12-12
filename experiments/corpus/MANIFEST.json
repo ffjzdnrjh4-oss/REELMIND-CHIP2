@@ -1,0 +1,9 @@
+{
+  "note": "Media files are NOT in the repository. Sources are used locally for lab tests only and are never redistributed. Licences are recorded as far as they could be verified; where unverified the item is local-test-only.",
+  "sources": {
+    "user":     {"file": "user.mp4",     "origin": "user-supplied upload (session-ephemeral)", "sha256_prefix": "cc81f9d97e96230f", "native": [1280, 720], "fps": 30, "duration_s": 38.8, "content": "dark monochrome kinetic typography, contains a person", "licence": "owner-supplied, local use only"},
+    "cockatoo": {"file": "cockatoo.mp4", "origin": "https://raw.githubusercontent.com/imageio/imageio-binaries/master/images/cockatoo.mp4", "sha256_prefix": "5fde35f5a288ca86", "native": [1280, 720], "fps": 20, "duration_s": 14.0, "content": "handheld natural footage, bird, indoor daylight, with audio", "licence": "UNVERIFIED (distributed with the imageio test-image set); local test only"},
+    "bbb":      {"file": "bbb.mp4",      "origin": "scikit-video 1.1.11 wheel skvideo/datasets/data/bigbuckbunny.mp4 (https://files.pythonhosted.org/ ... scikit_video-1.1.11-py2.py3-none-any.whl)", "sha256_prefix": "f25b31f155970c46", "native": [1280, 720], "fps": 25, "duration_s": 5.3, "content": "3D animation (Big Buck Bunny, Blender Foundation, CC-BY 3.0 as published by the project)", "licence": "CC-BY 3.0 (Blender Foundation) for the film; the packaged excerpt was not independently verified"},
+    "bikes":    {"file": "bikes.mp4",    "origin": "scikit-video 1.1.11 wheel skvideo/datasets/data/bikes.mp4", "sha256_prefix": "91028f9d6c72cc81", "native": [640, 272], "fps": 25, "duration_s": 10.0, "content": "aerial street footage, wide aspect, no audio", "licence": "UNVERIFIED; local test only"}
+  }
+}

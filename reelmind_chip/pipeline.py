@@ -4,7 +4,7 @@ from . import video_io, metrics
 from .detector import Detector
 
 
-def decode_file(path, specs, canvas, true_bits=None):
+def decode_file(path, specs, canvas, true_bits=None, keep_z=False):
     """specs: list of (label, Params, weighting). The file is rescaled to `canvas` (w,h) if its size differs. DCT is computed
     once per frame and shared by all detectors. Returns {label: {detected, mean_abs_z[, ber, exact]}}."""
     W, H = canvas
@@ -20,6 +20,8 @@ def decode_file(path, specs, canvas, true_bits=None):
     for lab, d in dets.items():
         r = d.result()
         row = {"detected": r.detected, "mean_abs_z": round(r.mean_abs_z, 3)}
+        if keep_z:                                    # per-symbol statistics, so alternative decoders can be evaluated offline on identical data
+            row["z"] = [round(float(v), 2) for v in r.z]
         if true_bits is not None:
             row["ber"] = metrics.ber(r.bits, true_bits)
             row["exact"] = bool(r.detected and np.array_equal(r.bits, true_bits))

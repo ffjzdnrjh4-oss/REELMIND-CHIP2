@@ -1,0 +1,26 @@
+{
+  "id": "EXP-029", "title": "Replication of the current video marker on independent sources",
+  "status": "pre-registered before running; commit precedes results",
+  "question": "Do the operating points validated on ONE video (EXP-001..021) hold on independent real sources of different content type, resolution and frame rate?",
+  "sources": {"user": {"starts": [2, 12, 22, 32]}, "cockatoo": {"starts": [0.5, 5, 10]}, "bbb": {"starts": [0.2, 2.1]}, "bikes": {"starts": [0.2, 3.5, 6.5]}},
+  "clip_s": 3.0,
+  "export_crf": 18,
+  "conditions": [
+    {"name": "a8_n10", "alpha": 8, "n_pos": 10, "floor": 0.05},
+    {"name": "a12_n2", "alpha": 12, "n_pos": 2, "floor": 0.05},
+    {"name": "a6_n10", "alpha": 6, "n_pos": 10, "floor": 0.05}
+  ],
+  "transforms": ["crf28", "crf33", "crf36", "scale75_crf28", "fps24_crf28", "abr_x0.667_800k", "abr_x0.5_400k"],
+  "mild": ["crf28", "scale75_crf28", "fps24_crf28"],
+  "harsh": ["crf36", "abr_x0.5_400k"],
+  "controls": {"wrong_key_per_marked_file": 1, "unmarked_clips_x_transforms_x_2_keys": true},
+  "marker_base": {"method": "ss", "fec": true, "masking": true, "temporal": "static", "band": "mid"},
+  "seed": 20291, "key_prefix": "exp029",
+  "hypotheses": {
+    "H_R1": "Condition a8_n10 recovers the payload exactly (CRC ok and all 48 bits equal) in >= 90% of (clip x mild transform) cells in EACH source. Falsified for any source whose Wilson 95% lower bound is below 0.7 or whose rate is < 0.9 with n>=9 cells.",
+    "H_R2": "The pooled exact rate of a8_n10 on the harsh set (crf36, abr_x0.5_400k) is at least 0.5; this is a descriptive replication of EXP-010/013 and carries no pre-registered threshold beyond reporting per-source rates.",
+    "H_R3": "a12_n2 (EXP-019 'equal-visibility' point) is NOT better than a8_n10 in paired comparison over all (clip x transform) cells (exact McNemar, two-sided alpha 0.05); EXP-021 already contradicted a general advantage.",
+    "H_C": "Controls: 0 detections in wrong-key and unmarked decodes (report the Wilson upper bound)."
+  },
+  "analysis": "exact rate per (source, condition, transform); Wilson 95% CI; paired exact McNemar between conditions; PSNR_Y/SSIM_Y/size ratio of the export; per-symbol z saved for offline alternative decoders."
+}
