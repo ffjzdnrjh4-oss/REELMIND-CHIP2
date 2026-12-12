@@ -1,0 +1,885 @@
+{
+ "selected_from_dev": {
+  "ss": 5,
+  "qim": 40
+ },
+ "curves": [
+  {
+   "method": "ss",
+   "strength": 2,
+   "cells": {
+    "x264_crf28": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.2708
+    },
+    "x264_crf33": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.3268
+    },
+    "x264_crf36": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.375
+    },
+    "scale_0.75": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.1979
+    },
+    "scale75_crf28": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.2865
+    },
+    "fps24_crf28": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.2617
+    },
+    "combo_scale_fps_crf28": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.2904
+    },
+    "scale_0.5_crf23": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.3138
+    }
+   },
+   "quality": {
+    "embed_psnr_y": 53.82,
+    "export_psnr_y": 48.06,
+    "export_ssim_y": 0.9916,
+    "size_ratio": 1.056
+   }
+  },
+  {
+   "method": "ss",
+   "strength": 3,
+   "cells": {
+    "x264_crf28": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.125
+    },
+    "x264_crf33": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.2201
+    },
+    "x264_crf36": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.2956
+    },
+    "scale_0.75": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.056
+    },
+    "scale75_crf28": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.1823
+    },
+    "fps24_crf28": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.1237
+    },
+    "combo_scale_fps_crf28": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.1758
+    },
+    "scale_0.5_crf23": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.2057
+    }
+   },
+   "quality": {
+    "embed_psnr_y": 50.01,
+    "export_psnr_y": 46.66,
+    "export_ssim_y": 0.9888,
+    "size_ratio": 1.123
+   }
+  },
+  {
+   "method": "ss",
+   "strength": 4,
+   "cells": {
+    "x264_crf28": {
+     "exact": "5/16",
+     "wilson": [
+      0.14,
+      0.56
+     ],
+     "mean_ber": 0.0247
+    },
+    "x264_crf33": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.1354
+    },
+    "x264_crf36": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.2227
+    },
+    "scale_0.75": {
+     "exact": "12/16",
+     "wilson": [
+      0.51,
+      0.9
+     ],
+     "mean_ber": 0.0052
+    },
+    "scale75_crf28": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.0964
+    },
+    "fps24_crf28": {
+     "exact": "8/16",
+     "wilson": [
+      0.28,
+      0.72
+     ],
+     "mean_ber": 0.0156
+    },
+    "combo_scale_fps_crf28": {
+     "exact": "1/16",
+     "wilson": [
+      0.01,
+      0.28
+     ],
+     "mean_ber": 0.082
+    },
+    "scale_0.5_crf23": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.1237
+    }
+   },
+   "quality": {
+    "embed_psnr_y": 47.56,
+    "export_psnr_y": 45.3,
+    "export_ssim_y": 0.9851,
+    "size_ratio": 1.172
+   }
+  },
+  {
+   "method": "ss",
+   "strength": 5,
+   "cells": {
+    "x264_crf28": {
+     "exact": "15/16",
+     "wilson": [
+      0.72,
+      0.99
+     ],
+     "mean_ber": 0.0013
+    },
+    "x264_crf33": {
+     "exact": "4/16",
+     "wilson": [
+      0.1,
+      0.49
+     ],
+     "mean_ber": 0.0625
+    },
+    "x264_crf36": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.1536
+    },
+    "scale_0.75": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale75_crf28": {
+     "exact": "5/16",
+     "wilson": [
+      0.14,
+      0.56
+     ],
+     "mean_ber": 0.0339
+    },
+    "fps24_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "combo_scale_fps_crf28": {
+     "exact": "6/16",
+     "wilson": [
+      0.18,
+      0.61
+     ],
+     "mean_ber": 0.026
+    },
+    "scale_0.5_crf23": {
+     "exact": "1/16",
+     "wilson": [
+      0.01,
+      0.28
+     ],
+     "mean_ber": 0.0599
+    }
+   },
+   "quality": {
+    "embed_psnr_y": 45.73,
+    "export_psnr_y": 44.01,
+    "export_ssim_y": 0.9806,
+    "size_ratio": 1.215
+   }
+  },
+  {
+   "method": "ss",
+   "strength": 6,
+   "cells": {
+    "x264_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf33": {
+     "exact": "7/16",
+     "wilson": [
+      0.23,
+      0.67
+     ],
+     "mean_ber": 0.0195
+    },
+    "x264_crf36": {
+     "exact": "3/16",
+     "wilson": [
+      0.07,
+      0.43
+     ],
+     "mean_ber": 0.0859
+    },
+    "scale_0.75": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale75_crf28": {
+     "exact": "10/16",
+     "wilson": [
+      0.39,
+      0.82
+     ],
+     "mean_ber": 0.0195
+    },
+    "fps24_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "combo_scale_fps_crf28": {
+     "exact": "11/16",
+     "wilson": [
+      0.44,
+      0.86
+     ],
+     "mean_ber": 0.0078
+    },
+    "scale_0.5_crf23": {
+     "exact": "10/16",
+     "wilson": [
+      0.39,
+      0.82
+     ],
+     "mean_ber": 0.0143
+    }
+   },
+   "quality": {
+    "embed_psnr_y": 44.23,
+    "export_psnr_y": 42.85,
+    "export_ssim_y": 0.9753,
+    "size_ratio": 1.239
+   }
+  },
+  {
+   "method": "ss",
+   "strength": 8,
+   "cells": {
+    "x264_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf33": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf36": {
+     "exact": "9/16",
+     "wilson": [
+      0.33,
+      0.77
+     ],
+     "mean_ber": 0.0156
+    },
+    "scale_0.75": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale75_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "fps24_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "combo_scale_fps_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale_0.5_crf23": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    }
+   },
+   "quality": {
+    "embed_psnr_y": 41.8,
+    "export_psnr_y": 40.85,
+    "export_ssim_y": 0.9629,
+    "size_ratio": 1.253
+   }
+  },
+  {
+   "method": "qim",
+   "strength": 16,
+   "cells": {
+    "x264_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf33": {
+     "exact": "8/16",
+     "wilson": [
+      0.28,
+      0.72
+     ],
+     "mean_ber": 0.1549
+    },
+    "x264_crf36": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.4688
+    },
+    "scale_0.75": {
+     "exact": "11/16",
+     "wilson": [
+      0.44,
+      0.86
+     ],
+     "mean_ber": 0.0169
+    },
+    "scale75_crf28": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.3151
+    },
+    "fps24_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "combo_scale_fps_crf28": {
+     "exact": "0/16",
+     "wilson": [
+      0.0,
+      0.19
+     ],
+     "mean_ber": 0.2969
+    },
+    "scale_0.5_crf23": {
+     "exact": "8/16",
+     "wilson": [
+      0.28,
+      0.72
+     ],
+     "mean_ber": 0.2122
+    }
+   },
+   "quality": {
+    "embed_psnr_y": 46.63,
+    "export_psnr_y": 44.9,
+    "export_ssim_y": 0.9743,
+    "size_ratio": 1.236
+   }
+  },
+  {
+   "method": "qim",
+   "strength": 24,
+   "cells": {
+    "x264_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf33": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf36": {
+     "exact": "8/16",
+     "wilson": [
+      0.28,
+      0.72
+     ],
+     "mean_ber": 0.1016
+    },
+    "scale_0.75": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale75_crf28": {
+     "exact": "8/16",
+     "wilson": [
+      0.28,
+      0.72
+     ],
+     "mean_ber": 0.1771
+    },
+    "fps24_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "combo_scale_fps_crf28": {
+     "exact": "8/16",
+     "wilson": [
+      0.28,
+      0.72
+     ],
+     "mean_ber": 0.151
+    },
+    "scale_0.5_crf23": {
+     "exact": "8/16",
+     "wilson": [
+      0.28,
+      0.72
+     ],
+     "mean_ber": 0.1003
+    }
+   },
+   "quality": {
+    "embed_psnr_y": 43.24,
+    "export_psnr_y": 42.43,
+    "export_ssim_y": 0.952,
+    "size_ratio": 1.233
+   }
+  },
+  {
+   "method": "qim",
+   "strength": 32,
+   "cells": {
+    "x264_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf33": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf36": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale_0.75": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale75_crf28": {
+     "exact": "15/16",
+     "wilson": [
+      0.72,
+      0.99
+     ],
+     "mean_ber": 0.0026
+    },
+    "fps24_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "combo_scale_fps_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale_0.5_crf23": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    }
+   },
+   "quality": {
+    "embed_psnr_y": 40.8,
+    "export_psnr_y": 40.31,
+    "export_ssim_y": 0.9214,
+    "size_ratio": 1.208
+   }
+  },
+  {
+   "method": "qim",
+   "strength": 40,
+   "cells": {
+    "x264_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf33": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf36": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale_0.75": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale75_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "fps24_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "combo_scale_fps_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale_0.5_crf23": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    }
+   },
+   "quality": {
+    "embed_psnr_y": 38.88,
+    "export_psnr_y": 38.54,
+    "export_ssim_y": 0.885,
+    "size_ratio": 1.185
+   }
+  },
+  {
+   "method": "qim",
+   "strength": 48,
+   "cells": {
+    "x264_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf33": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "x264_crf36": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale_0.75": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale75_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "fps24_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "combo_scale_fps_crf28": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    },
+    "scale_0.5_crf23": {
+     "exact": "16/16",
+     "wilson": [
+      0.81,
+      1.0
+     ],
+     "mean_ber": 0.0
+    }
+   },
+   "quality": {
+    "embed_psnr_y": 37.31,
+    "export_psnr_y": 37.05,
+    "export_ssim_y": 0.8449,
+    "size_ratio": 1.161
+   }
+  }
+ ],
+ "quality_export": [],
+ "controls": {
+  "control_unmarked": {
+   "decodes": 176,
+   "false_detections": 0,
+   "wilson_upper": 0.0214
+  },
+  "sham_wrong_key": {
+   "decodes": 1408,
+   "false_detections": 0,
+   "wilson_upper": 0.0027
+  }
+ },
+ "hypotheses": {
+  "H_O1": {
+   "alpha_sel": 5,
+   "exact_target_set": {
+    "x264_crf33": "4/16",
+    "scale75_crf28": "5/16"
+   },
+   "supported": false
+  },
+  "H_O2": {
+   "export_psnr_y": 44.01,
+   "size_ratio": 1.215,
+   "supported": false
+  },
+  "H_O3": {
+   "mean_ber_scale75_crf28": 0.1771,
+   "ci": [
+    0.0872,
+    0.2657
+   ],
+   "mean_ber_fps24_crf28": 0.0,
+   "ci_fps": [
+    0.0,
+    0.0
+   ],
+   "supported": true
+  }
+ }
+}
