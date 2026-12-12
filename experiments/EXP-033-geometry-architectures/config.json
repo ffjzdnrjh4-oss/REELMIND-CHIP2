@@ -1,0 +1,27 @@
+{
+  "id": "EXP-033", "title": "Geometric robustness: blind pilot-constellation sync vs self-synchronising tile layout vs no sync",
+  "status": "pre-registered before running. Prototype probing on ONE clip (cockatoo, 60 frames, crf26) preceded this registration: pilots K=8..12 recovered A,t for rotation +-3/7 deg, hflip, vflip, transpose, scale 0.8+pad, zoom 1.3+crop, screen-style pad (amp >= 1.5 at crf >= 28; fail at crf36); the tile arm recovered only dihedral cases (hflip/vflip/rot90 at scale 1) and failed on rotation/scale. Hypotheses below encode those observations plus untested extensions.",
+  "clips": [["user", 12], ["user", 22], ["cockatoo", 0.5], ["cockatoo", 5], ["bbb", 0.2], ["bikes", 3.5]],
+  "clip_s": 3.0,
+  "arms": [
+    {"name": "base", "desc": "current marker alpha 8, n_pos 10, global random layout, no pilots; decoded with the best of: rescale-to-canvas decode and signed alignment search (no sync)", "pilot_amp": 0.0, "tile": null},
+    {"name": "pilot1.0", "desc": "same payload + 12 pilots, amplitude 1.0 (gate floor 0.15, cap 2.0)", "pilot_amp": 1.0, "tile": null},
+    {"name": "pilot1.5", "desc": "same payload + 12 pilots, amplitude 1.5", "pilot_amp": 1.5, "tile": null},
+    {"name": "tile", "desc": "payload layout periodic with tile 17x13 blocks (136x104 px), no pilots, tile lattice sync", "pilot_amp": 0.0, "tile": [17, 13]}
+  ],
+  "marker": {"alpha": 8.0, "n_pos": 10, "floor": 0.05, "fec": true, "temporal": "static", "K_pilots": 12, "export_crf": 18},
+  "transforms": ["none", "hflip", "rot180", "rot90", "rot_p2", "rot_m5", "scale0.8_pad", "zoom1.25", "crop916", "screen_record", "scale0.6", "rot3_s0.9_crf30", "mirror_s0.75_crf33"],
+  "core_set": ["hflip", "rot180", "rot90", "rot_p2", "rot_m5", "scale0.8_pad", "zoom1.25", "crop916", "screen_record"],
+  "decoders": "blind exact (CRC + 48/48 bits) and closed-set N=1000 with per-file decoy-key calibration (6 decoy keys); pilot/tile arms use decode_geometric (multi-hypothesis chosen by the payload statistic on 4 frames, then one CRC test)",
+  "controls": "unmarked masters of every clip through none, rot_p2, hflip, screen_record for arms pilot1.0 and tile, decode_geometric with 8 extra decoy keys: false-alarm counts of the closed-set rule",
+  "seed": 33033, "key_prefix": "exp033",
+  "hypotheses": {
+    "H_G1": "Pilot arms: pooled exact recovery on the core set (n = 6 clips x 9 transforms, minus crop916 for the 640x272 source = 53 cells) is >= 80% for pilot1.5, and the base arm is <= 20% on the same cells (base cannot undo rotation/zoom; hflip etc. give ~0). Falsified if pilot1.5 < 60% or base > 40%.",
+    "H_G2": "pilot1.0 recovers fewer core cells than pilot1.5 (paired, one-sided exact McNemar alpha 0.05); amplitude is the cost/robustness knob.",
+    "H_G3": "Tile arm: exact recovery >= 70% on {hflip, rot180, rot90} (n=18) and <= 30% on {rot_p2, rot_m5, scale0.8_pad, zoom1.25, crop916, screen_record} (n=35) - i.e. dihedral-only, as probed.",
+    "H_G4": "Cost of pilots: relative to the base arm, pilot1.5 raises the mean Watson D by <= 40% and the size ratio by <= 15%. Falsified otherwise (the cost is then reported, not hidden).",
+    "H_G5": "Controls: unmarked and wrong-key decodes produce 0 closed-set acceptances (report Wilson upper bound), including those with a spurious sync.",
+    "H_G6": "Limits (descriptive, no threshold): scale0.6, rot3_s0.9_crf30 and mirror_s0.75_crf33 - report which arms survive; the pilot arm is expected to fail scale0.6 (pilot frequencies pushed beyond Nyquist) and the harsh combined cases."
+  },
+  "limits": "ffmpeg rotate/scale/pad/crop are stand-ins for user edits; 'screen_record' is a synthetic simulation (scale+pad+overlay+eq+fps60+crf23), NOT a camera-of-screen capture (no perspective, moire, glare); 6 clips from 4 sources; 3-s clips; one marker strength."
+}
