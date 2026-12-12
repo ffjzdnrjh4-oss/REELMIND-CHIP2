@@ -1,0 +1,37 @@
+{
+  "id": "EXP-001",
+  "title": "Architecture B (invisible luma watermark): DCT spread-spectrum vs dithered QIM, local robustness",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 are NOT TESTED here and cannot be established by this experiment.",
+  "source": {"description": "user-supplied video, 1280x720, 30 fps, H.264, ~38.8 s, monochrome kinetic-typography content", "sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false},
+  "canvas": [1280, 720],
+  "segments": {
+    "dev":   {"start": 2.0,  "duration": 3.0},
+    "test_A": {"start": 14.0, "duration": 3.0},
+    "test_B": {"start": 28.0, "duration": 3.0}
+  },
+  "export": {"codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p", "audio": "not used (video-channel experiment)"},
+  "methods": {
+    "ss":  {"n_pos": 10, "masking": true, "temporal": "static", "dev_grid_strength": [1, 2, 4, 8]},
+    "qim": {"n_pos": 4,  "masking": false, "temporal": "static", "dev_grid_strength": [8, 16, 24, 32, 40]}
+  },
+  "dev": {"transforms": ["x264_crf28", "x264_crf33"], "trials": 3, "key_prefix": "dev", "seed": 1001},
+  "selection_rule": "Per method, among dev grid points whose mean pre-codec embedding PSNR (Y) >= 40 dB, choose the one with the highest exact-recovery rate under x264_crf33; ties -> highest PSNR. If no grid point satisfies PSNR >= 40 dB the method is reported FAILED at that constraint. Test segments are never used for selection.",
+  "psnr_floor_db": 40.0,
+  "psnr_floor_note": "A-priori proxy threshold. PSNR/SSIM do not establish human imperceptibility; no human perception study was run.",
+  "test": {
+    "segments": ["test_A", "test_B"], "trials_per_segment": 8, "key_prefix": "test", "seed": 2002,
+    "transforms": ["none", "x264_crf23", "x264_crf28", "x264_crf33", "x264_crf28_twice", "x265_crf28", "scale_0.75", "fps_24", "crop_5_3", "combo_scale_fps_crf28"],
+    "controls": ["unmarked_same_pipeline", "sham_wrong_key"]
+  },
+  "primary_metric": "exact recovery = CRC-16 valid AND all 48 payload bits equal to the embedded payload",
+  "secondary_metrics": ["bit error rate", "mean |z|", "PSNR_Y (pre-codec)", "PSNR/SSIM_Y of marked vs unmarked export", "export size ratio", "wall time"],
+  "statistics": {"exact_recovery_ci": "Wilson 95%", "ber_ci": "percentile bootstrap 95% (2000 resamples, seed 7)", "method_contrast": "paired by (segment, trial): difference of BER with bootstrap CI; difference in exact-recovery rate with Wilson-based note"},
+  "hypotheses": {
+    "H_B1": "DCT spread-spectrum at the selected operating point (PSNR>=40 dB) has exact recovery >= 0.9 under x264_crf28 on held-out segments. Falsified if the Wilson 95% upper bound is < 0.9.",
+    "H_B2": "Dithered QIM at the selected operating point is less robust than SS under resampling (scale_0.75, combo), because the quantisation lattice is not scale-invariant. Falsified if QIM exact recovery >= SS under scale_0.75.",
+    "H_ctrl": "Controls (unmarked, wrong key) produce a valid-CRC detection rate of at most 1/16 per decode; expected about 2^-16 for random bits. Reported as an empirical Wilson upper bound, which is limited by the number of control decodes."
+  },
+  "stop_rules": "Single dev sweep (no re-tuning on test results), single test run. Any failures are reported, not retried with different parameters.",
+  "known_limitations": ["Transformations are generic ffmpeg re-encodes, not Instagram's pipeline", "Video channel only; audio is untouched", "One source video; content generalisation unknown", "Static temporal pattern only; 'pn' temporal mode not evaluated", "Local detection says nothing about platform ingestion (H3)"]
+}

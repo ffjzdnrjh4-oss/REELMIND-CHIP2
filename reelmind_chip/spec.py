@@ -1,0 +1,48 @@
+"""Shared marker specification: the ONLY thing embedder and detector have in common besides the DCT math.
+Everything here is deterministic from (Params, SPEC_VERSION)."""
+import hashlib
+from dataclasses import dataclass
+import numpy as np
+from .payload import NBITS
+
+SPEC_VERSION = 1
+BLOCK = 8
+# mid/low-frequency orthonormal-DCT positions (u=vertical freq, v=horizontal freq). Unexplored design choice, see docs.
+POSITIONS = ((1, 3), (3, 1), (2, 2), (1, 4), (4, 1), (2, 3), (3, 2), (2, 4), (4, 2), (3, 3))
+
+
+@dataclass(frozen=True)
+class Params:
+    method: str = "ss"          # "ss" spread-spectrum | "qim" dithered quantisation index modulation
+    strength: float = 1.5       # ss: alpha (DCT units, before masking gain); qim: quantiser step delta
+    key: str = "dev-key"
+    width: int = 1280           # canonical embedding canvas (luma)
+    height: int = 720
+    n_pos: int = 10             # DCT positions used per block (ss default 10; qim typically 4)
+    masking: bool = True        # ss only: scale by local block activity
+    mask_ref: float = 6.0
+    temporal: str = "static"    # "static" pattern or "pn" (pseudo-random per-frame sign)
+
+    def tag(self):
+        return f"{self.method}-s{self.strength:g}-p{self.n_pos}-{'m' if self.masking else 'n'}-{self.temporal}"
+
+
+class Layout:
+    """Key-derived block->bit map, per-position PN signs, per-position QIM dither."""
+    def __init__(self, p: Params):
+        self.p = p
+        self.nby, self.nbx = p.height // BLOCK, p.width // BLOCK
+        seed = int.from_bytes(hashlib.sha256(f"{p.key}|{SPEC_VERSION}|layout".encode()).digest()[:8], "little")
+        rng = np.random.default_rng(seed)
+        n = self.nby * self.nbx
+        flat = np.empty(n, dtype=np.int16)
+        flat[rng.permutation(n)] = np.arange(n) % NBITS          # balanced random assignment of blocks to bits
+        self.bit_idx = flat.reshape(self.nby, self.nbx)
+        self.signs = rng.choice(np.array([-1, 1], dtype=np.int8), size=(self.nby, self.nbx, len(POSITIONS)))
+        self.dither = rng.random((self.nby, self.nbx, len(POSITIONS))).astype(np.float32) * max(p.strength, 1e-6)
+        self._tseed = int.from_bytes(hashlib.sha256(f"{p.key}|{SPEC_VERSION}|time".encode()).digest()[:8], "little")
+
+    def tsign(self, frame_idx):
+        if self.p.temporal == "static":
+            return 1
+        return 1 if (np.random.default_rng(self._tseed + frame_idx).integers(0, 2)) else -1
