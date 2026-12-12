@@ -1,0 +1,28 @@
+{
+  "id": "EXP-003",
+  "title": "Soft-decision convolutional FEC and inverse-energy weighted detection for the SS marker (paired, fixed encodes)",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+  "motivation": "EXP-002 showed many failing cells with low BER (1-10%) because exact recovery needs all 48 bits and there is no error correction; and equal-weight combination ignores host interference differences between blocks.",
+  "source": {"sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false},
+  "canvas": [1280, 720],
+  "segments": {"E": {"start": 5.0, "duration": 3.0}, "F": {"start": 11.0, "duration": 3.0}, "G": {"start": 17.0, "duration": 3.0}, "H": {"start": 23.0, "duration": 3.0}},
+  "segments_note": "None of these ranges overlap segments used in EXP-001/002 (2-5, 8-11, 14-17, 20-23, 28-31, 34-37 s). No tuning is done in this experiment: all parameters are fixed here.",
+  "export": {"codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p"},
+  "ss": {"n_pos": 10, "masking": true, "temporal": "static", "strengths": [4, 5, 6]},
+  "modes": ["raw", "fec"],
+  "weightings": ["none", "inv_e"],
+  "transforms": ["x264_crf33", "scale75_crf28", "x264_crf36"],
+  "trials_per_segment": 4, "seed": 5005, "key_prefix": "d3",
+  "design": "For every (segment, trial, strength) the SAME content id and key are embedded twice (raw 48 symbols; fec 108 symbols), exported, passed through the same transforms; every received file is decoded by all 4 (mode x weighting) variants, plus a wrong-key decode. Analysis is paired by (segment, trial, strength, transform).",
+  "controls": "unmarked export of each segment through each transform, decoded with 4 keys x both modes x both weightings.",
+  "primary_metric": "exact recovery (CRC valid AND payload equal)",
+  "secondary_metrics": ["BER of decoded payload bits", "mean |z|", "export PSNR_Y/SSIM_Y/size ratio per mode"],
+  "hypotheses": {
+    "H_F1": "FEC raises exact recovery: at strength 5, pooling x264_crf33 and scale75_crf28 (equal weighting), clips where fec is exact and raw is not (b) outnumber the reverse (c), exact two-sided McNemar p < 0.05.",
+    "H_W1": "inverse-energy weighting lowers BER: for raw mode at strengths 5 and 6 pooled over the three transforms, the paired bootstrap 95% CI of mean(BER_inv_e - BER_none) excludes 0 and is negative.",
+    "H_C": "No valid detection in controls (unmarked, wrong key) for any variant beyond the Wilson upper bound of the number of decodes."
+  },
+  "reporting": "All cells are reported including failures. Combined variant (fec + inv_e) vs baseline (raw + none) reported descriptively with counts. No re-run with changed parameters.",
+  "known_limitations": ["Generic ffmpeg transforms, not Instagram's pipeline", "One source video", "FEC halves the number of blocks per symbol (same total energy); net effect is what is measured", "Clips of a segment share content so trials within a segment are not independent in host content (keys/ids differ)", "Local detection says nothing about platform ingestion (H3)"]
+}
