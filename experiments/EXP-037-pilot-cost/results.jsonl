@@ -1,0 +1,2 @@
+{"kind": "env", "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers", "python": "3.13.18", "numpy": "2.5.3", "exp": "EXP-037", "jobs": 48}
+{"source": "user", "start": 12, "arm": "base", "kind": "visibility", "psnr_y": 42.19329940253809, "ssim_mean": 0.9685441217228319, "ssim_p5": 0.9113832273304401, "watson_D_mean": 4.706857378021239, "watson_D_p95": 12.731344824790066, "supra_frac": 0.10478719075520833, "resid_rms": 2.5008294582366943, "temporal_fluct": 1.4552496671676636, "frames_scored": 8, "size_ratio": 1.7207442593774}
