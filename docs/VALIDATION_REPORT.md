@@ -1,5 +1,8 @@
 # VALIDATION REPORT — EXP-001 (local marker robustness, Architecture B)
 
+> **Scope note (2026-12-12).** This file is the **EXP-001 validation report** (one source video, 3-s segments) and is kept as the historical baseline. Its caveats (α8 over-strong, QIM combo failure unexplained, one source) were later addressed: FEC and closed-set decoding (EXP-003, 030/031), replication on 4 + 7 further sources (EXP-029, 042; 69/70 and 98/98 closed-set at α8), geometry pilots (EXP-033/035/037/042/043), the audio channel (EXP-034/036/040), joint decoding (EXP-039b) and two blinded clean-room decoders (EXP-041/041b). The current evidence summary is `docs/REELMIND_CHIP_ARCHITECTURE.md`; the per-architecture comparison is `docs/COMPETING_ARCHITECTURES.md`. **H3–H5 remain NOT TESTED.**
+
+
 **Evidence stage reached: H0 VERIFIED, H1 PARTIALLY VERIFIED (generic ffmpeg re-encodes only), H2 PARTIALLY VERIFIED (own independent decoder only). H3 / H4 / H5: NOT TESTED.** Nothing here shows Instagram reads or uses the marker.
 
 Protocol and hypotheses were committed before any run (`ed97429`); dev selection committed before the test run (`efb6517`). Data: `experiments/EXP-001-marker-ss-vs-qim/` (`results-dev.jsonl`, `results-test.jsonl`, `summary-test.json`, `results-table.md`, `exact-recovery.svg` — SVG generated, not visually inspected). Environment: FFmpeg 6.1.1, Python 3.13, numpy 2.5.3, 4 CPUs. Source: 1280x720/30 fps clip, SHA-256 prefix `cc81f9d97e96230f`; not stored in repo.
