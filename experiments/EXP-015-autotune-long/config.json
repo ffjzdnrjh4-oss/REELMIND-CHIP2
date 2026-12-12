@@ -1,0 +1,33 @@
+{
+  "id": "EXP-015",
+  "title": "Autotune on long (12 s) portrait clips with a duration-aware ladder, judged on a disjoint segment",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+  "motivation": "EXP-011 validated the autotune idea on 3-s excerpts with a ladder starting at alpha 6. EXP-013/014 show 12-s clips carry alpha 4-6 and survive starved bitrates. Test the procedure in that regime: preflight on a 12-s excerpt with a ladder that starts at alpha 4, no margin rung (EXP-011 H_T2), judged on a different 12-s segment through different transforms.",
+  "source": {"sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false},
+  "design": {
+    "canvas": [720, 1280], "clip_s": 12,
+    "contents": {
+      "real_portrait": "user video, crop=405:720 centre, scale 720x1280 bicubic; preflight segment starts at 2 s, held-out segment starts at 24 s",
+      "real_portrait_inv": "same with negate",
+      "testsrc2": "lavfi testsrc2 720x1280 30 fps; preflight [0,12) s, held-out [12,24) s",
+      "gradients": "lavfi gradients 720x1280 30 fps; preflight seed 7, held-out seed 8"
+    },
+    "trials_per_content": 3, "seed": 15015, "key_prefix": "d15",
+    "ladder": [[4, 0.05], [5, 0.05], [6, 0.05], [8, 0.05], [8, 0.35], [12, 0.35]],
+    "preflight_profiles": ["abr_720w_800k", "abr_540w_400k", "x264_crf33"],
+    "heldout_transforms": ["abr_720w_400k", "abr_540w_800k", "x264_crf36", "fps24_crf28"],
+    "margin": 0,
+    "arms": {"fixed": [8, 0.05], "autotune": "first rung passing preflight"},
+    "export": {"codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p"}
+  },
+  "unit_of_analysis": "content x trial (12 units); held-out score = exact recoveries over 4 transforms.",
+  "hypotheses": {
+    "H_L1": "On units where autotune returns a rung: pooled held-out exact recovery of the autotune arm is >= 90 % AND >= fixed alpha 8 minus 5 points.",
+    "H_L2": "Cost: on the two real contents the mean chosen alpha is <= 6 and the mean SSIM_Y of the autotune arm exceeds the fixed arm's by >= 0.003.",
+    "H_L3": "Safe refusal: among units labelled 'unsafe', fixed alpha 8 recovers <= 50 % of held-out cases (if there are no unsafe units the hypothesis is untestable and is reported as such)."
+  },
+  "controls": "wrong-key decode on every held-out marked file; unmarked held-out segment through every held-out transform decoded with 2 keys per content.",
+  "stop_rules": "Single run; no re-tuning of ladder, profiles or thresholds.",
+  "known_limitations": ["12 units; real content comes from one video", "preflight and held-out segments of the same clip share style", "generic ffmpeg ABR/CRF", "local only"]
+}
