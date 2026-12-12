@@ -1,0 +1,24 @@
+{
+  "id": "EXP-006",
+  "title": "Diagnosis of the EXP-005 gradients failure: masking floor sweep on smooth / structured content",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+  "motivation": "EXP-005: with floor 0 the gradients content reached PSNR_Y 57 dB (nearly nothing embedded) and decoded 0/12. Hypothesis: block-activity gain std/6 collapses to ~0 on smooth content. Test whether a non-zero floor restores recovery, and what it costs on real footage.",
+  "contents_used": ["gradients", "testsrc2", "real_dark"],
+  "contents_note": "Built exactly as in EXP-005/config.json (same source commands, same 3 s stand-in originals).",
+  "canvas": [1280, 720],
+  "export": {"codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p"},
+  "ss_base": {"n_pos": 10, "masking": true, "temporal": "static", "fec": true, "alpha": 8},
+  "floors": [0.35, 0.15, 0.05],
+  "transforms": ["x264_crf33", "scale75_crf28", "x264_crf36"],
+  "trials_per_content": 4, "seed": 8008, "key_prefix": "d6",
+  "hypotheses": {
+    "H_D1": "gradients at floor 0.35 (the pre-EXP-004 default) decodes >= 11/12. Supports the 'gain collapse' explanation; if it fails the explanation is rejected.",
+    "H_D2": "gradients at floor 0.05 decodes fewer cells than at floor 0.35 (monotone dependence on floor), descriptive: counts reported.",
+    "H_D3": "real_dark: report SSIM_Y, PSNR_Y, size and exact for each floor to quantify the price of a non-zero floor (descriptive).",
+    "H_D4": "testsrc2 under CRF36: report whether any floor reaches >= 3/4 (descriptive; EXP-005 had 0/4)."
+  },
+  "controls": "wrong-key decode on every marked file.",
+  "stop_rules": "Single run; no re-tuning.",
+  "known_limitations": ["Synthetic contents", "Generic ffmpeg transforms", "Proxy quality metrics", "Local detection says nothing about H3"]
+}
