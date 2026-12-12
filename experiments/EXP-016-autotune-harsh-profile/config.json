@@ -1,0 +1,100 @@
+{
+ "id": "EXP-016",
+ "title": "Autotune on long portrait clips with a harsher preflight profile set and an independent held-out set",
+ "preregistered_before_any_run": true,
+ "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+ "motivation": "EXP-015 diagnosis: autotune chose alpha 4 because no preflight profile was harsher than what alpha 4 survives; held-out x264_crf36 then failed. Replace x264_crf33 by x264_crf36 in the preflight profiles and judge on a held-out set that shares no transform with the preflight set.",
+ "source": {
+  "sha256_prefix": "cc81f9d97e96230f",
+  "stored_in_repo": false
+ },
+ "design": {
+  "canvas": [
+   720,
+   1280
+  ],
+  "clip_s": 12,
+  "contents": {
+   "real_portrait": "user video, crop=405:720 centre, scale 720x1280 bicubic; preflight segment starts at 2 s, held-out segment starts at 24 s",
+   "real_portrait_inv": "same with negate",
+   "testsrc2": "lavfi testsrc2 720x1280 30 fps; preflight [0,12) s, held-out [12,24) s"
+  },
+  "trials_per_content": 3,
+  "seed": 16016,
+  "key_prefix": "d16",
+  "ladder": [
+   [
+    4,
+    0.05
+   ],
+   [
+    5,
+    0.05
+   ],
+   [
+    6,
+    0.05
+   ],
+   [
+    8,
+    0.05
+   ],
+   [
+    8,
+    0.35
+   ],
+   [
+    12,
+    0.35
+   ]
+  ],
+  "preflight_profiles": [
+   "abr_720w_800k",
+   "abr_540w_400k",
+   "x264_crf36"
+  ],
+  "heldout_transforms": [
+   "abr_720w_400k",
+   "x264_crf28_twice",
+   "scale_0.5_crf23",
+   "x264_crf38"
+  ],
+  "margin": 0,
+  "arms": {
+   "fixed": [
+    8,
+    0.05
+   ],
+   "autotune": "first rung passing preflight"
+  },
+  "export": {
+   "codec": "libx264",
+   "crf": 18,
+   "preset": "medium",
+   "pix_fmt": "yuv420p"
+  },
+  "heldout_milder": [
+   "abr_720w_400k",
+   "x264_crf28_twice",
+   "scale_0.5_crf23"
+  ],
+  "heldout_harsher": [
+   "x264_crf38"
+  ]
+ },
+ "unit_of_analysis": "content x trial (9 units); recovery counted over the three milder held-out transforms and, separately, the harsher x264_crf38.",
+ "hypotheses": {
+  "H_P1": "Autotune's pooled exact recovery on the three milder held-out transforms is >= 90 % over all markable units, and >= the fixed alpha 8 arm minus 5 points.",
+  "H_P2": "On the real contents the chosen alpha is >= 5 (the stricter profile moves the rung up from EXP-015's alpha 4) and the mean SSIM_Y of the autotune arm still exceeds the fixed arm's by >= 0.002.",
+  "H_P3": "Descriptive: x264_crf38 recovery of the autotune arm versus fixed alpha 8 (quantifies the safety margin above the harshest preflight profile)."
+ },
+ "controls": "wrong-key decode on every held-out marked file; unmarked held-out segment through every held-out transform decoded with 2 keys per content.",
+ "stop_rules": "Single run; no re-tuning of ladder, profiles or thresholds.",
+ "known_limitations": [
+  "9 units; real contents from one video",
+  "testsrc2 synthetic",
+  "generic ffmpeg",
+  "local only",
+  "a second look at EXP-015's failure with changed profiles; it is a new round, not a re-analysis"
+ ]
+}
