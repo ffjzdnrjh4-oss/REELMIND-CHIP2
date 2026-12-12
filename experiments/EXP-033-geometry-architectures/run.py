@@ -79,11 +79,14 @@ def job(a):
             rows.append({**base, "kind": "control", "transform": tn, "sync": r["sync"], "accepted": bool(r.get("cs_accepted", False)), "null_accepts": r.get("null_accepts", 0), "null_tests": r.get("null_tests", 0)})
             os.remove(tf)
     shutil.rmtree(tmp, ignore_errors=True); return rows
-def main():
+def build_jobs():
     rng = np.random.default_rng(CFG["seed"]); jobs = []; os.makedirs(WORK, exist_ok=True)
     for src, st in CFG["clips"]:
         canvas = lab.native_canvas(src); cid = int(rng.integers(0, 1 << 28))
         for arm in CFG["arms"]:
             jobs.append(dict(src=src, start=st, canvas=canvas, clip=f"{SRC}/clip_{src}_{st}.mp4", unmarked=f"{SRC}/unmarked_{src}_{st}.mp4", arm=arm, cid=cid, key=f"{CFG['key_prefix']}-{src}-{st}", seed=int(rng.integers(0, 2**31))))
+    return jobs
+def main():
+    jobs = build_jobs()
     lab.run_jobs(jobs, job, os.path.join(HERE, "results.jsonl"), 4, header=lab.env_header({"exp": "EXP-033", "jobs": len(jobs)}), label="geo")
 if __name__ == "__main__": main()

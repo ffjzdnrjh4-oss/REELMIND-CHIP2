@@ -216,6 +216,9 @@ def estimate(mean_f, key, canvas, K=8, verbose=False):
                 step *= 0.5
         gref[k] = g0; mag[k] = best
     B = _lsq_B(f, gref, np.ones(K))
+    sv = np.linalg.svd(B, compute_uv=False)
+    if not (np.all(np.isfinite(B)) and sv.min() >= 0.4 and sv.max() <= 2.5):                      # degenerate refinement (spurious peaks, e.g. an unmarked frame):
+        return None                                                                              # without this guard the translation window grew to ~25000 px and
     # translation from the pilot phases, for both candidate signs of B (the sign distinguishes a 180-degree rotation from the identity)
     cand_list = []
     ih, iw = mhp.shape
@@ -227,6 +230,7 @@ def estimate(mean_f, key, canvas, K=8, verbose=False):
         tc = np.array([iw / 2.0, ih / 2.0]) - Asig @ np.array([canvas[0] / 2.0, canvas[1] / 2.0])
         sA = float(np.sqrt(abs(np.linalg.det(Asig))))
         hx, hy = 0.5 * iw + 0.55 * sA * canvas[0], 0.5 * ih + 0.55 * sA * canvas[1]
+        hx, hy = min(hx, 4000.0), min(hy, 4000.0)
         tx = np.arange(tc[0] - hx, tc[0] + hx + 1, 1.0); ty = np.arange(tc[1] - hy, tc[1] + hy + 1, 1.0)
         c = amp * np.exp(1j * (ph - phi))
         EX = np.exp(2j * np.pi * g[:, 0:1] * tx[None, :]); EY = np.exp(2j * np.pi * g[:, 1:2] * ty[None, :])
