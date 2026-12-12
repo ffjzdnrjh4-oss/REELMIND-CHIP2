@@ -52,10 +52,17 @@ def embed(src, dst, key, content_id, strength, floor, start=None, duration=None,
     return {"out": dst, "params": p.tag(), "content_id": content_id}
 
 
-def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid"):
+def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=False):
+    """align=True: search the block-grid phase/shift (crop or pad up to ~23 px at top/left; EXP-012) before the single CRC decision."""
     info = video_io.probe(path)
+    if align and canvas is None:
+        raise SystemExit("--align needs --canvas WxH (the ORIGINALLY marked canvas): the key-derived layout depends on it")
     canvas = canvas or (info["width"], info["height"])
     p = Params(method="ss", strength=float(strength), key=key, width=canvas[0], height=canvas[1], n_pos=int(n_pos), band=band, masking=True, temporal="static", fec=True, mask_floor=float(floor))
+    if align:
+        from .pipeline import decode_aligned
+        r = decode_aligned(path, p)         # no rescale: crop/pad only; the file keeps its own size
+        return {"detected": r["detected"], "mean_abs_z": r["mean_abs_z"], "phase": list(r["phase"]), "shift": list(r["shift"])}
     from .detector import Detector
     d = Detector(p)
     for i, (y, _, _) in enumerate(video_io.read_frames(path, scale_to=None if (info["width"], info["height"]) == canvas else canvas)):
@@ -88,27 +95,39 @@ def preflight(src, key, strength, floor, start=0.0, duration=3.0, profiles=PREFL
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="reelmind_chip")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("embed", "detect", "preflight"):
+    for name in ("embed", "detect", "preflight", "autotune"):
         s = sub.add_parser(name)
         s.add_argument("input")
         if name == "embed":
             s.add_argument("output"); s.add_argument("--id", type=int, required=True)
             s.add_argument("--start", type=float); s.add_argument("--duration", type=float)
-        if name == "preflight":
+        if name in ("preflight", "autotune"):
             s.add_argument("--start", type=float, default=0.0); s.add_argument("--duration", type=float, default=3.0)
+        if name == "autotune":
+            s.add_argument("--long", action="store_true", help="use the 12-s-clip ladder (alpha from 4) instead of the 3-s ladder (alpha from 6)")
+            s.add_argument("--margin", type=int, default=0, help="extra ladder rungs above the first passing one (EXP-011/015: 0 was enough; EXP-002: minimal passing settings can fail other segments)")
+            s.add_argument("--profiles", nargs="+", default=list(PREFLIGHT_PROFILES), help="transforms the chosen setting must survive; it is protected only up to the harshest one listed")
         s.add_argument("--key", help="secret string (visible in process list; prefer --key-file or REELMIND_KEY); never commit it")
         s.add_argument("--n-pos", type=int, default=10, help="DCT positions per block (EXP-017/019: 2-3 survive starved delivery better at equal proxy visibility; use the same value for embed and detect: a mismatch dilutes the detection statistic)")
         s.add_argument("--band", default="mid", choices=("mid", "low", "vlow"))
         s.add_argument("--key-file", help="file whose first line is the secret key (keep it outside the repository)")
-        s.add_argument("--strength", type=float, default=DEFAULT["strength"]); s.add_argument("--floor", type=float, default=DEFAULT["floor"])
+        if name != "autotune":
+            s.add_argument("--strength", type=float, default=DEFAULT["strength"]); s.add_argument("--floor", type=float, default=DEFAULT["floor"])
         if name == "detect":
+            s.add_argument("--align", action="store_true", help="search crop/pad offsets before decoding (about 20 s per 720p file)")
             s.add_argument("--canvas", help="WxH of the originally marked canvas (default: the file's own size)")
     a = ap.parse_args(argv)
     a.key = resolve_key(a.key, a.key_file)
     if a.cmd == "embed":
         res = embed(a.input, a.output, a.key, a.id, a.strength, a.floor, a.start, a.duration, n_pos=a.n_pos, band=a.band)
     elif a.cmd == "detect":
-        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band)
+        res = detect(a.input, a.key, a.strength, a.floor, _parse_canvas(a.canvas) if a.canvas else None, a.n_pos, a.band, a.align)
+    elif a.cmd == "autotune":
+        from . import tune
+        bad = [t for t in a.profiles if t not in transforms.CATALOG]
+        if bad:
+            raise SystemExit(f"unknown profile(s): {bad}; known: {sorted(transforms.CATALOG)}")
+        res = tune.autotune(a.input, a.key, a.start, a.duration, tune.LADDER_LONG if a.long else tune.LADDER, tuple(a.profiles), a.margin, a.n_pos, a.band)
     else:
         res = preflight(a.input, a.key, a.strength, a.floor, a.start, a.duration, n_pos=a.n_pos, band=a.band)
     print(json.dumps(res, indent=1))

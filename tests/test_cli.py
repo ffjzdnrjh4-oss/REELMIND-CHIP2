@@ -73,3 +73,20 @@ def test_n_pos_option_roundtrip_and_dilution(tmp_path):
     assert cli.detect(out, "np-key", 14.0, 0.05, n_pos=2)["content_id"] == 77
     ok, mis = cli.detect(out, "np-key", 14.0, 0.05, n_pos=2), cli.detect(out, "np-key", 14.0, 0.05, n_pos=10)
     assert ok["mean_abs_z"] > mis["mean_abs_z"]      # a mismatched position count only dilutes the statistic (it may still decode on a clean file)
+
+
+def test_detect_align_on_cropped_file_and_requires_canvas(tmp_path):
+    src, out, cr = (str(tmp_path / n) for n in ("s.mp4", "m.mp4", "c.mp4"))
+    _make_clip(src, w=320, h=192)
+    cli.embed(src, out, "al-key", 4711, 12.0, 0.05)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", out, "-vf", "crop=300:176:6:4:exact=1", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", cr], check=True)
+    r = cli.detect(cr, "al-key", 12.0, 0.05, canvas=(320, 192), align=True)
+    assert r["detected"] is True
+    with pytest.raises(SystemExit):
+        cli.detect(cr, "al-key", 12.0, 0.05, align=True)
+
+
+def test_autotune_subcommand_rejects_unknown_profile(tmp_path):
+    src = str(tmp_path / "s.mp4"); _make_clip(src, w=320, h=192)
+    with pytest.raises(SystemExit):
+        cli.main(["autotune", src, "--key", "k", "--profiles", "no_such_transform"])
