@@ -1,0 +1,35 @@
+{
+  "id": "EXP-002",
+  "title": "Operating point: minimum marker strength meeting a robustness target; visibility proxies; QIM failure diagnostic",
+  "preregistered_before_any_run": true,
+  "evidence_stage_targeted": "H0-H2 only (local). H3/H4/H5 NOT TESTED.",
+  "motivation": "EXP-001 selection rule rewarded maximum strength (SS alpha=8: export PSNR_Y 39.95 dB, +34% file size). This experiment searches the lowest strength that still meets the target, on segments never used before.",
+  "source": {"description": "same user-supplied video as EXP-001", "sha256_prefix": "cc81f9d97e96230f", "stored_in_repo": false},
+  "canvas": [1280, 720],
+  "segments": {
+    "dev":    {"start": 8.0,  "duration": 3.0},
+    "test_C": {"start": 20.0, "duration": 3.0},
+    "test_D": {"start": 34.0, "duration": 3.0}
+  },
+  "export": {"codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p"},
+  "methods": {
+    "ss":  {"n_pos": 10, "masking": true, "temporal": "static", "dev_grid_strength": [2, 3, 4, 5, 6, 8]},
+    "qim": {"n_pos": 4,  "masking": false, "temporal": "static", "dev_grid_strength": [16, 24, 32, 40, 48]}
+  },
+  "transforms": ["x264_crf28", "x264_crf33", "x264_crf36", "scale_0.75", "scale75_crf28", "fps24_crf28", "combo_scale_fps_crf28", "scale_0.5_crf23"],
+  "dev": {"trials": 4, "key_prefix": "d2dev", "seed": 3003},
+  "test": {"segments": ["test_C", "test_D"], "trials_per_segment": 8, "key_prefix": "d2test", "seed": 4004, "controls_keys": 1},
+  "target_set": ["x264_crf33", "scale75_crf28"],
+  "selection_rule": "Per method, the SMALLEST grid strength whose dev exact recovery is 4/4 on every transform in target_set. If none, method FAILED the target. Selection uses dev only. The held-out test evaluates the WHOLE grid (robustness curves); the selected point is reported with its own CI and is not re-chosen from test data.",
+  "primary_metric": "exact recovery = CRC-16 valid AND all 48 payload bits equal the embedded payload",
+  "quality_proxies": {"description": "Pre-codec embed residual on first 30 frames of dev/test_C/test_D, one key per op: PSNR_Y, mean |d| inside flat blocks (8x8 source block std < 4), fraction of pixels with |d|>=3, p99.9 |d|, temporal std of per-frame mean |d| (flicker proxy). Export-level PSNR/SSIM_Y and file-size ratio from the marked export. All are proxies; no human perception study.", "flat_block_std": 4.0},
+  "statistics": {"exact_recovery_ci": "Wilson 95%", "ber_ci": "percentile bootstrap 95% (2000, seed 7)"},
+  "hypotheses": {
+    "H_O1": "SS at the dev-selected strength (alpha_sel) has test exact recovery >= 15/16 on both target_set transforms (n=16 per cell). Not supported if fewer.",
+    "H_O2": "alpha_sel yields export PSNR_Y >= 43 dB and size ratio <= 1.15 versus the unmarked export (EXP-001 alpha=8: 39.95 dB, 1.34). Not supported otherwise.",
+    "H_O3": "QIM failure on combo_scale_fps_crf28 is driven by rescale+recompression, not frame-rate conversion: at QIM delta=24 mean test BER(scale75_crf28) > mean BER(fps24_crf28). Falsified if the reverse or equal.",
+    "H_ctrl": "Unmarked and wrong-key decodes give no valid detections beyond the Wilson upper bound of the number of decodes."
+  },
+  "stop_rules": "One dev run, one test run; failures reported, not retried with different parameters. Test grid is fixed above.",
+  "known_limitations": ["Generic ffmpeg re-encodes, not Instagram's pipeline", "Video channel only", "One source video, three new 3-s dev/test segments", "Static temporal pattern", "Visibility proxies are not perceptual evidence", "Local detection says nothing about platform ingestion (H3)"]
+}
