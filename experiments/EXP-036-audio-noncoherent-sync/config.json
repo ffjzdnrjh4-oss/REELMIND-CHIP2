@@ -1,0 +1,144 @@
+{
+  "id": "EXP-036",
+  "title": "Audio marker: non-coherent whole-layout synchronisation, repeat combining, voice-under-music scenarios; level sweep to -62 dB",
+  "status": "pre-registered (committed before the first run)",
+  "evidence_scope": "local lab, H0-H2 with our own detectors; generic ffmpeg codecs. H3-H5 NOT TESTED. Audibility judged ONLY by the unvalidated masking-threshold proxy; no listening test.",
+  "motivation": "EXP-034 showed that at -38/-44/-50 dB nearly all whitened-detector failures (16/17, 25/25, 36/36 failures with a known lag error > 2500 samples) are SYNCHRONISATION failures, not decoding failures: the coherent 8-symbol preamble correlation (0.72 s) is the bottleneck. Exploration on one host (user_a, not in the registered data as the same files: new levels) showed that summing the energy-normalised, whitened cross-correlations over ALL 116 symbols non-coherently (data signs unknown, squares) recovered the payload at -50 dB where coherent sync failed. This experiment measures that change on all 7 sources at paired files, and adds repeat combining and music-bed scenarios.",
+  "marker": {
+    "embedding": "identical to v1 (audio_marker.embed == audio_v2.embed beta=0; repeats>1 writes the same layout back to back)",
+    "key": "exp036-key",
+    "content_id": 55200317,
+    "fs": 48000
+  },
+  "sources_short": [
+    "user_a",
+    "user_b",
+    "speech_a",
+    "speech_b",
+    "flite",
+    "tonal",
+    "pink"
+  ],
+  "sources_long": {
+    "files": [
+      "user_long",
+      "speech_long"
+    ],
+    "length_s": 32,
+    "repeats": [
+      1,
+      3
+    ],
+    "levels_db": [
+      -50,
+      -56,
+      -62,
+      -68
+    ],
+    "transforms": [
+      "none",
+      "aac64",
+      "mp3_64"
+    ]
+  },
+  "levels_db": [
+    -38,
+    -44,
+    -50,
+    -56,
+    -62
+  ],
+  "decoders": {
+    "white_pre": "audio_v2.symbol_stats(whiten=True, sync='preamble'): coherent 8-symbol preamble sync, best peak by preamble statistic = the EXP-034 detector",
+    "white_m": "sync='coherent_m': the 3 best coherent preamble peaks, final lag chosen by the sum of z^2 over all 116 symbols (ablation: better selection among the same candidates)",
+    "white_nc": "sync='noncoherent': + candidates from the non-coherent all-symbol energy-normalised whitened cross-correlation (squares summed over 116 symbols x copies); lag chosen by sum of z^2 over all symbols"
+  },
+  "transforms_short": [
+    "none",
+    "aac128",
+    "aac64",
+    "aac32",
+    "mp3_64",
+    "opus24",
+    "loudnorm_aac64",
+    "noise20_aac64",
+    "echo_aac64",
+    "phone_aac32",
+    "bed_aac64",
+    "delay0p7",
+    "room_mic",
+    "bed0_aac64",
+    "bed6_aac64"
+  ],
+  "transform_notes": {
+    "bed0_aac64": "unrelated audio (another corpus excerpt, rotated source index +3) added at equal rms to the marked track, then AAC 64k (creator puts louder music over the voice)",
+    "bed6_aac64": "same, bed 6 dB LOUDER than the marked track",
+    "others": "as in EXP-034 (config of EXP-034)"
+  },
+  "codec_panel": [
+    "aac128",
+    "aac64",
+    "aac32",
+    "mp3_64",
+    "opus24"
+  ],
+  "controls": {
+    "unmarked_true_key": {
+      "transforms": [
+        "none",
+        "aac64",
+        "aac32",
+        "mp3_64",
+        "loudnorm_aac64"
+      ],
+      "decoders": [
+        "white_pre",
+        "white_m",
+        "white_nc"
+      ]
+    },
+    "marked_wrong_key": {
+      "levels_db": [
+        -44,
+        -56
+      ],
+      "transforms": [
+        "none",
+        "aac64"
+      ],
+      "decoders": [
+        "white_pre",
+        "white_m",
+        "white_nc"
+      ]
+    }
+  },
+  "metrics": [
+    "exact id recovery",
+    "mean |z|",
+    "lag error",
+    "sync class (lag within 2500 samples of 0/expected vs not)",
+    "wall-clock decode time of white_nc for a 14 s clip",
+    "audibility proxies per level"
+  ],
+  "hypotheses": {
+    "H_N1": "Paired on identical files over the codec panel: white_nc recovers >= white_pre at every level (no file that white_pre decodes and white_nc does not, up to 1 exception per level), and the pooled gain at -44 dB and at -50 dB is >= +20 percentage points each.",
+    "H_N2": "Lowest level at which white_nc reaches >= 90% pooled over the codec panel x 7 sources is <= -44 dB (white_pre, EXP-034: -32 dB).",
+    "H_N3": "Controls: 0 false detections for both decoders over all control decodes (non-coherent sync examines more candidate lags, so more chances for a false CRC pass; the count is reported with a Wilson upper bound).",
+    "H_N4": "Repeat combining (3 copies vs 1) on the 32 s sources lowers the 90%-level (codec transforms none/aac64/mp3_64 pooled over 2 sources) by >= 3 dB.",
+    "H_N5": "Descriptive: the stationary pink-noise host remains the weakest source (lowest pooled rate at -44 dB for white_nc).",
+    "H_N6": "Descriptive: voice under louder music. bed0_aac64 (equal level) recovered >= 50% at -44 dB for white_nc; bed6_aac64 reported as a limit.",
+    "H_N7": "Practicality: median wall-clock of white_nc decode for a 14 s clip <= 15 s on this 4-CPU machine (measured while other jobs also run).",
+    "H_N8": "Ablation (descriptive): how much of the gain comes from selecting the lag with the all-symbol statistic (white_m vs white_pre) and how much from the extra non-coherent candidates (white_nc vs white_m); paired McNemar."
+  },
+  "known_limits_before_running": [
+    "same 7 short excerpts as EXP-034 (5 contents)",
+    "generic codecs",
+    "no human audibility data",
+    "time-scale/pitch changes unsolved (speed1p03 not re-tested)",
+    "proxy audibility unvalidated"
+  ],
+  "amendments": [
+    "pre-run: noncoherent flag replaced by sync in {preamble, coherent_m, noncoherent} to separate the two sources of gain"
+  ]
+}

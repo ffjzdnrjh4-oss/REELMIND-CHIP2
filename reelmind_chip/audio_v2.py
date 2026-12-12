@@ -51,22 +51,34 @@ def _unsigned_bursts(key, fs, sym_s, first, count):
     return np.concatenate([_burst(key, f"s{k}", L, fs) for k in range(first, first + count)])
 
 
-def embed(x, fs, bits, key, level_db=-26.0, beta=0.0, sym_s=0.09, start=0):
+def max_repeats(n_samples, fs, sym_s=0.09, start=0, cap=4):
+    _, total = layout_len(fs, sym_s)
+    return int(max(0, min(cap, (n_samples - start) // total)))
+
+
+def embed(x, fs, bits, key, level_db=-26.0, beta=0.0, sym_s=0.09, start=0, repeats=1):
+    """repeats > 1 writes the same 10.4 s layout `repeats` times back to back (use max_repeats() for 'as many as fit'); the detector combines
+    the copies (soft sum, +10 log10(n) dB)."""
     L, total = layout_len(fs, sym_s)
-    if start + total > len(x):
+    if start + total * max(repeats, 1) > len(x):
         raise ValueError("signal too short")
     coded = fec.encode(np.asarray(bits, dtype=np.int8))
     syms = np.concatenate([np.ones(N_PRE), 2.0 * coded - 1.0])
     w = np.concatenate([_burst(key, f"s{k}", L, fs) * syms[k] for k in range(len(syms))])
-    host = x[start:start + total].astype(np.float64)
-    if beta > 0:
-        A = shape_gain(_stft(host), fs, beta)
-        W = _stft(w)
-        w2 = _istft(W * A[: W.shape[0]], total)
-        w = w2 / (np.sqrt(np.mean(w2 ** 2)) + 1e-12)
-    env = np.maximum(_local_rms(host, int(0.05 * fs)), 0.1 * np.sqrt(np.mean(x ** 2)) + 1e-6)
     y = x.astype(np.float64).copy()
-    y[start:start + total] += 10 ** (level_db / 20.0) * env * w
+    floor = 0.1 * np.sqrt(np.mean(x.astype(np.float64) ** 2)) + 1e-6
+    w_flat = w
+    for c in range(max(repeats, 1)):
+        a = start + c * total
+        host = x[a:a + total].astype(np.float64)
+        w = w_flat
+        if beta > 0:
+            A = shape_gain(_stft(host), fs, beta)
+            W = _stft(w_flat)
+            w2 = _istft(W * A[: W.shape[0]], total)
+            w = w2 / (np.sqrt(np.mean(w2 ** 2)) + 1e-12)
+        env = np.maximum(_local_rms(host, int(0.05 * fs)), floor)
+        y[a:a + total] += 10 ** (level_db / 20.0) * env * w
     return y.astype(np.float32)
 
 
@@ -114,6 +126,7 @@ def _stats_at(y, fs, keys, lag, beta, whiten, sym_s, nsym_total, first=0):
 
 
 def _cands(y, fs, key, sym_s, max_lag_s, expected_start, ncand=6, global_whiten=True):
+    """Candidate layout start lags from the coherent cross-correlation with the 8-symbol preamble (whitened globally)."""
     L, total = layout_len(fs, sym_s)
     pre = _unsigned_bursts(key, fs, sym_s, 0, N_PRE)
     lo, hi = max(0, expected_start - int(max_lag_s * fs)), min(len(y) - total, expected_start + int(max_lag_s * fs))
@@ -123,42 +136,127 @@ def _cands(y, fs, key, sym_s, max_lag_s, expected_start, ncand=6, global_whiten=
     n = 1 << int(np.ceil(np.log2(len(seg) + len(pre))))
     S, Pf = np.fft.rfft(seg, n), np.fft.rfft(pre, n)
     if global_whiten:
-        ps = np.abs(S) ** 2
-        k = np.ones(101) / 101
-        ps = np.convolve(ps, k, mode="same")
+        ps = np.convolve(np.abs(S) ** 2, np.ones(101) / 101, mode="same")
         S2 = S / np.sqrt(ps + 1e-12 * ps.max() + 1e-30)
     else:
         S2 = S
     cc = np.abs(np.fft.irfft(S2 * np.conj(Pf), n)[: hi - lo + 1])
-    out = []
-    c = cc.copy()
+    return _peaks(cc, lo, ncand, 200)
+
+
+def _peaks(c, lo, ncand, sep):
+    c = c.copy(); out = []
     for _ in range(ncand):
         i = int(np.argmax(c))
         if c[i] <= 0:
             break
         out.append(lo + i)
-        c[max(0, i - 200):i + 200] = 0
+        c[max(0, i - sep):i + sep] = 0
     return out
 
 
-def symbol_stats(y, fs, key, beta=0.0, whiten=True, sym_s=0.09, max_lag_s=2.0, expected_start=0, ncand=6, decoy_keys=()):
-    """Return (z, lag, sync_score) or, if decoy_keys is given, (z, lag, sync_score, [z_decoy...]) at the same lag. z (108,) are coded-symbol
-    statistics (z>0 -> coded bit 1). The lag is chosen among the cross-correlation peaks of the preamble by the preamble statistic of the
-    STFT detector (sum of z over the 8 known +1 symbols)."""
+def _whiten_time(seg, fs):
+    """Time-varying whitening of a time-domain segment (STFT weights 1/sqrt(smoothed power), band-limited), back to the time domain."""
+    f, band = _band(fs)
+    Y = _stft(seg)
+    g = np.sqrt(_weights(Y)); g = g / (np.max(g, axis=1, keepdims=True) + 1e-30)
+    Y2 = Y * g * band[None, :]
+    return _istft(Y2, len(seg))
+
+
+def _decimate(x, d):
+    """FFT-domain decimation by integer d (input already band-limited well below fs/(2d))."""
+    n = len(x) // d * d
+    X = np.fft.rfft(x[:n]); m = n // d
+    return np.fft.irfft(X[: m // 2 + 1], m) / d
+
+
+def _cands_noncoherent(y, fs, key, sym_s, max_lag_s, expected_start, ncand=6, copies=1, d=4):
+    """Candidate layout start lags from NON-coherent combination over ALL 116 symbols of every copy: sum_k rho_k(l + kL)^2, where rho_k is the
+    energy-normalised cross-correlation of the (time-varying whitened, decimated) received signal with symbol k's unsigned burst. Data signs are unknown,
+    so squares are used; this uses ~14x more symbols than the 8-symbol preamble."""
+    L, total = layout_len(fs, sym_s)
+    nsym = N_PRE + fec.coded_len(payload.NBITS)
+    lo, hi = max(0, expected_start - int(max_lag_s * fs)), min(len(y) - total, expected_start + int(max_lag_s * fs))
+    if hi < lo:
+        return []
+    end = min(len(y), hi + total * copies)
+    z = _whiten_time(y[lo:end], fs)
+    zd = _decimate(z, d)
+    Ld = L // d
+    nl = (hi - lo) // d + 1
+    n = 1 << int(np.ceil(np.log2(len(zd) + Ld)))
+    Zf = np.fft.rfft(zd, n)
+    e = np.concatenate([[0.0], np.cumsum(zd ** 2)])
+    En = np.sqrt(np.maximum(e[Ld:] - e[:-Ld], 1e-30))                  # window energy at each start index
+    S = np.zeros(nl)
+    for c in range(copies):
+        for k in range(nsym):
+            b = _burst(key, f"s{k}", L, fs)
+            bd = _decimate(b, d)[:Ld]; bd = bd / (np.linalg.norm(bd) + 1e-30)
+            cc = np.fft.irfft(Zf * np.conj(np.fft.rfft(bd, n)), n)
+            off = (c * nsym + k) * Ld
+            idx = np.arange(nl) + off
+            ok = idx < len(En)
+            r = np.zeros(nl); r[ok] = cc[idx[ok]] / En[idx[ok]]
+            S += r ** 2
+    return [lo + p * d for p in _peaks(S, 0, ncand, 3)]
+
+
+def symbol_stats(y, fs, key, beta=0.0, whiten=True, sym_s=0.09, max_lag_s=2.0, expected_start=0, ncand=6, decoy_keys=(), max_copies=4, min_pre=6.0, sync="noncoherent"):
+    """Return (z, lag, sync_score) or, with decoy_keys, (z, lag, sync_score, [z_decoy...]) at the same lags. z (108,) are coded-symbol
+    statistics (z>0 -> coded bit 1). sync = "preamble" (EXP-034: best coherent preamble peak), "coherent_m" (best 3 preamble peaks, chosen by
+    the sum of z^2 over all 116 symbols) or "noncoherent" (default: plus candidates from the non-coherent all-symbol cross-correlation). The lag of the first copy is chosen among the cross-correlation peaks of the preamble by the STFT
+    preamble statistic (sum of z over the 8 known +1 symbols). Further copies (embed(repeats=n)) are located at lag + c*total (+-48 samples,
+    refined by the preamble statistic) and used only if their preamble sum is >= min_pre (null sd = sqrt(8) = 2.8); the copies are combined
+    as sum(z_c)/sqrt(n), which keeps the null variance at 1 and gains 10 log10(n) dB for the signal."""
     y = y.astype(np.float64)
+    L, total = layout_len(fs, sym_s)
     best = None
-    for lag in _cands(y, fs, key, sym_s, max_lag_s, expected_start, ncand):
+    n_max = int(max(1, min(max_copies, (len(y) - max(0, expected_start - int(max_lag_s * fs))) // total)))
+    cands = list(_cands(y, fs, key, sym_s, max_lag_s, expected_start, ncand))
+    nc_cands = []
+    if sync == "noncoherent":
+        for nc in sorted({1, n_max}):
+            nc_cands += [r for l in _cands_noncoherent(y, fs, key, sym_s, max_lag_s, expected_start, 2, nc) for r in range(l - 4, l + 5, 2) if r >= 0]
+    scored = []
+    for lag in cands:
         zp = _stats_at(y, fs, key, lag, beta, whiten, sym_s, N_PRE, 0)
-        if zp is None:
-            continue
-        sc = float(np.sum(zp))
-        if best is None or sc > best[1]:
-            best = (lag, sc)
+        if zp is not None:
+            scored.append((float(np.sum(zp)), lag))
+    scored.sort(reverse=True)
+    if sync == "preamble":
+        best = (scored[0][1], scored[0][0]) if scored else None
+    else:
+        # the full-layout statistic (sum of z^2 over the preamble and all data symbols) decides between the best few candidates
+        pool = list(dict.fromkeys([l for _, l in scored[:3]] + nc_cands))
+        for lag in pool:
+            zall = _stats_at(y, fs, key, lag, beta, whiten, sym_s, N_PRE + fec.coded_len(payload.NBITS), 0)
+            if zall is None:
+                continue
+            M = float(np.sum(zall ** 2))
+            if best is None or M > best[1]:
+                best = (lag, M)
     if best is None:
         return (None, None, None, []) if decoy_keys else (None, None, None)
     nd = fec.coded_len(payload.NBITS)
-    zs = _stats_at(y, fs, [key] + list(decoy_keys), best[0], beta, whiten, sym_s, nd, N_PRE)
-    return (zs[0], best[0], best[1], zs[1:]) if decoy_keys else (zs[0], best[0], best[1])
+    keys = [key] + list(decoy_keys)
+    lags = [best[0]]
+    for c in range(1, max_copies):
+        e = best[0] + c * total
+        if e + total > len(y):
+            break
+        cand = max(range(e - 48, e + 49, 4), key=lambda l: float(np.sum(_stats_at(y, fs, key, l, beta, whiten, sym_s, N_PRE, 0))) if l >= 0 and l + total <= len(y) else -1e9)
+        fine = max(range(cand - 3, cand + 4), key=lambda l: float(np.sum(_stats_at(y, fs, key, l, beta, whiten, sym_s, N_PRE, 0))) if l >= 0 and l + total <= len(y) else -1e9)
+        if float(np.sum(_stats_at(y, fs, key, fine, beta, whiten, sym_s, N_PRE, 0))) < min_pre:
+            break
+        lags.append(fine)
+    zsum = None
+    for l in lags:
+        zs = _stats_at(y, fs, keys, l, beta, whiten, sym_s, nd, N_PRE)
+        zsum = [np.array(v) for v in zs] if zsum is None else [a + b for a, b in zip(zsum, zs)]
+    zsum = [v / np.sqrt(len(lags)) for v in zsum]
+    return (zsum[0], best[0], best[1], zsum[1:]) if decoy_keys else (zsum[0], best[0], best[1])
 
 
 def decode_z(z):
