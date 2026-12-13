@@ -318,7 +318,11 @@ def _audio_db_arg(v):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="reelmind_chip")
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv and argv[0] == "profile":                  # REELMIND PROFILE COMPILER (profile_compiler.py): its own option set, `profile --help` lists it
+        from . import profile_compiler
+        return profile_compiler.main(argv[1:])
+    ap = argparse.ArgumentParser(prog="reelmind_chip", epilog="also: `profile --video V --profile P --out DIR` - the profile compiler (see docs/PROFILE_COMPILER.md)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("embed", "detect", "preflight", "autotune"):
         s = sub.add_parser(name)

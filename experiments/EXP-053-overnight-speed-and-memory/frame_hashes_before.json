@@ -1,0 +1,12 @@
+{
+ "0.0": {
+  "sha": "52de5dcaace4af4b579de130a17d7d7b2673e48b3c63873d40fd372b81ccf0ea",
+  "sec": 1.34,
+  "frames": 60
+ },
+ "0.6": {
+  "sha": "8a79d0c8c4261e8935d4a901c2acaaef834ead05abc6637799833fce3d1ad9ee",
+  "sec": 10.38,
+  "frames": 60
+ }
+}

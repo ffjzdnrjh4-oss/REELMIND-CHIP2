@@ -23,6 +23,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("chip-lock", "selfcheck", "jobs"):
         sub.add_parser(name)
+    sub.choices["chip-lock"].add_argument("--reissue", action="store_true", help="the chip was changed ON PURPOSE (reviewed commit): keep the old lock as chip/CHIP.lock.<old commit>.json and write a new one that records its predecessor")
     c = sub.add_parser("chip-info"); c.add_argument("--json", action="store_true"); c.add_argument("--code", action="store_true", help="include source texts (for the interface)")
     i = sub.add_parser("ingest"); i.add_argument("job_json"); i.add_argument("video", nargs="+", help="the video, or its downloaded parts in order (joined and checked against the uploaded sha256)")
     for name in ("validate", "probe", "process", "state"):
@@ -32,10 +33,21 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         if a.cmd == "chip-lock":
+            prev = None
             if os.path.exists(w.CHIP_LOCK):
-                raise w.WorkspaceError("lock already exists; it is written once, at integration time")
+                if not a.reissue:
+                    raise w.WorkspaceError("lock already exists; it is written once, at integration time (use --reissue after a deliberate, reviewed chip change)")
+                old = w.read_json(w.CHIP_LOCK)
+                archived = os.path.join(os.path.dirname(w.CHIP_LOCK), f"CHIP.lock.{old['commit'][:7]}.json")
+                if os.path.exists(archived):
+                    raise w.WorkspaceError(f"{archived} already exists")
+                os.replace(w.CHIP_LOCK, archived)
+                prev = {"commit": old["commit"], "locked": old["locked"], "file": os.path.basename(archived)}
             info = w.chip_info(light=True)
-            w.write_json(w.CHIP_LOCK, {"commit": info["commit"], "branch": info["branch"], "locked": w.now(), "files": [{"path": f["path"], "sha256": f["sha256"]} for f in info["files"]]})
+            lock = {"commit": info["commit"], "branch": info["branch"], "locked": w.now(), "files": [{"path": f["path"], "sha256": f["sha256"]} for f in info["files"]]}
+            if prev:
+                lock["previous"] = prev
+            w.write_json(w.CHIP_LOCK, lock)
             print("locked", len(info["files"]), "files at", info["commit"][:7])
         elif a.cmd == "chip-info":
             info = w.chip_info()

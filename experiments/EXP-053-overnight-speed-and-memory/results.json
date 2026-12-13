@@ -1,0 +1,58 @@
+{
+ "clip": "synthetic 12 s 720x1280 30 fps testsrc-style clip with AAC audio (not in the repo)",
+ "machine": "4 vCPU cloud container, single run each (no repeats), other load absent",
+ "rows": [
+  {
+   "operation": "embed_plain",
+   "before_s": 8.8,
+   "after_s": 5.91,
+   "speedup": 1.49,
+   "before_rss_mb": 81,
+   "after_rss_mb": 188
+  },
+  {
+   "operation": "embed_pilots",
+   "before_s": 63.13,
+   "after_s": 8.41,
+   "speedup": 7.51,
+   "before_rss_mb": 80,
+   "after_rss_mb": 214
+  },
+  {
+   "operation": "detect_blind",
+   "before_s": 4.28,
+   "after_s": 3.59,
+   "speedup": 1.19,
+   "before_rss_mb": 59,
+   "after_rss_mb": 59
+  },
+  {
+   "operation": "detect_closed",
+   "before_s": 19.44,
+   "after_s": 9.0,
+   "speedup": 2.16,
+   "before_rss_mb": 77,
+   "after_rss_mb": 78
+  },
+  {
+   "operation": "detect_geometry",
+   "before_s": 23.94,
+   "after_s": 24.41,
+   "speedup": 0.98,
+   "before_rss_mb": 811,
+   "after_rss_mb": 475
+  },
+  {
+   "operation": "detect_align",
+   "before_s": 49.22,
+   "after_s": 30.0,
+   "speedup": 1.64,
+   "before_rss_mb": 443,
+   "after_rss_mb": 104
+  }
+ ],
+ "outputs_identical": {
+  "embed_plain": true,
+  "embed_pilots": true
+ }
+}

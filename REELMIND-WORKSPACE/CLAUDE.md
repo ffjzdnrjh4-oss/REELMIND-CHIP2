@@ -2,6 +2,7 @@
 
 This folder wraps the EXISTING REELMIND CHIP (`../reelmind_chip`) into one job flow. **Do not edit, move, copy or "improve" the chip here**
 (`python3 ws.py chip-info` must keep saying «без изменений»; `tests/test_workspace.py::test_chip_files_unchanged_against_lock` enforces it).
+The only way the baseline moves is a deliberate, reviewed chip commit followed by `python3 ws.py chip-lock --reissue` (the old lock is kept as `chip/CHIP.lock.<commit>.json`; the new one records its predecessor). That was done once, for the overnight hardening commit (see `../docs/OVERNIGHT_ENGINEERING_REPORT.md`). The questionnaire rules now live in `../reelmind_chip/target_profile.py` (+ `profile_options.json`, linked as `config/profile_options.json`) and are shared with `python3 -m reelmind_chip profile`.
 Chip development happens elsewhere, later. Project rules in `../CLAUDE.md` still apply (no Instagram-effect claims without evidence, no secrets in the repo).
 
 ## Where things are
