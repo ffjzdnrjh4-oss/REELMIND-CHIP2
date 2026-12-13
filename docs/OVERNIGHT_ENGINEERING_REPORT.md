@@ -40,7 +40,7 @@ Output files of embed (plain and pilots) are **byte-identical** to the old ones 
 
 ### Real run (the documented command, `docs/examples/demo_run/`)
 Input: synthetic 12 s 720×1280 30 fps clip with AAC audio (not user data); Target Profile: the fictional `docs/examples/target_profile.example.json`; `--robustness`.
-Result **verified** (job `RM-20261213-052208-043c`, content id 237132840): all 20 checks OK — chip blind CRC/id OK, closed-set accepted (score 5537 vs threshold 437), **independent video decoder id OK, independent audio decoder id OK**, chip audio OK, negative controls (chip and independent) not detected, source unchanged, 360/360 frames, 12.0 s, audio stream kept, **PSNR 44.4 dB, SSIM 0.994**, size 1.24× of the source; robustness proxies (informational): x264 CRF33 ✔, 75 % scale + CRF28 ✔ (z 21.0 / 25.9).
+Result **verified** (job `RM-20261213-052208-043c`, content id 237132840): all 20 checks OK — chip blind CRC/id OK, closed-set accepted (score 5536 vs threshold 431), **independent video decoder id OK, independent audio decoder id OK**, chip audio OK, negative controls (chip and independent) not detected, source unchanged, 360/360 frames, 12.0 s, audio stream kept, **PSNR 44.4 dB, SSIM 0.994**, size 1.25× of the source; robustness proxies (informational): x264 CRF33 ✔, 75 % scale + CRF28 ✔ (z 21.1 / 25.6).
 Time: analysis 1.0 s · **embed 36.1 s** (video + audio marking with closed-loop level search) · **verification 56.1 s** · total 93.3 s. The marked video itself is `demo-output/RM-…/t12_marked.mp4` (git-ignored; 7.9 MB). A second run on a rotation-90 clip is also `verified` (display size 192×320 recognised, PSNR 39 dB).
 
 ## 5. Tests run
