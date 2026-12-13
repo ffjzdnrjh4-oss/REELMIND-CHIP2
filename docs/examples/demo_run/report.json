@@ -1,0 +1,311 @@
+{
+ "job_id": "RM-20261213-052208-043c",
+ "content_id": 237132840,
+ "status": "verified",
+ "failure": null,
+ "checks": [
+  {
+   "name": "source_file_unchanged",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "sha256": "0673bfab7d292d19622219561c5d8b558b9816ad68fea4a576cab4cae430b1f9"
+   }
+  },
+  {
+   "name": "output_decodable",
+   "ok": true,
+   "required": true,
+   "detail": "720x1280, 360 frames, 12.00 s"
+  },
+  {
+   "name": "frame_size_preserved",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "output": [
+     720,
+     1280
+    ],
+    "expected": [
+     720,
+     1280
+    ]
+   }
+  },
+  {
+   "name": "frame_count_preserved",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "output": 360,
+    "source": 360
+   }
+  },
+  {
+   "name": "duration_preserved",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "output_s": 12.0,
+    "source_s": 12.0
+   }
+  },
+  {
+   "name": "audio_stream_present",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "source": "aac",
+    "output": "aac"
+   }
+  },
+  {
+   "name": "audio_duration_preserved",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "output_s": 11.989,
+    "source_s": 12.0
+   }
+  },
+  {
+   "name": "quality_psnr",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "psnr_db": 44.425431,
+    "min": 35.0
+   }
+  },
+  {
+   "name": "quality_ssim",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "ssim": 0.994118,
+    "min": 0.95
+   }
+  },
+  {
+   "name": "size_ratio",
+   "ok": true,
+   "required": false,
+   "detail": {
+    "output_over_source": 1.25,
+    "warn_above": 3.0
+   }
+  },
+  {
+   "name": "chip_blind_decode",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "content_id": 237132840,
+    "mean_abs_z": 51.26
+   }
+  },
+  {
+   "name": "chip_payload_crc_and_id",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "decoded": 237132840,
+    "job": 237132840,
+    "crc": "checked inside the decoder (CRC-16 + version)"
+   }
+  },
+  {
+   "name": "chip_closed_set",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "id": 237132840,
+    "accepted": true,
+    "score": 5535.6,
+    "threshold": 431.4
+   }
+  },
+  {
+   "name": "independent_video_decode",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "detected": true,
+    "content_id": 237132840,
+    "job": 237132840,
+    "decoder": "clean-room (EXP-041b)"
+   }
+  },
+  {
+   "name": "independent_audio_decode",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "detected": true,
+    "content_id": 237132840,
+    "job": 237132840
+   }
+  },
+  {
+   "name": "chip_audio_decode",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "detected": true,
+    "content_id": 237132840,
+    "mean_abs_z": 4.75
+   }
+  },
+  {
+   "name": "negative_control_chip",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "detected": false,
+    "closed_set_accepted": false
+   }
+  },
+  {
+   "name": "negative_control_independent",
+   "ok": true,
+   "required": true,
+   "detail": {
+    "detected": false,
+    "version": 15,
+    "content_id": null,
+    "frames": 360
+   }
+  },
+  {
+   "name": "robustness_x264_crf33",
+   "ok": true,
+   "required": false,
+   "detail": {
+    "detected": true,
+    "id_ok": true,
+    "closed_set_ok": true,
+    "mean_abs_z": 21.12,
+    "sec": 10.9
+   }
+  },
+  {
+   "name": "robustness_scale75_crf28",
+   "ok": true,
+   "required": false,
+   "detail": {
+    "detected": true,
+    "id_ok": true,
+    "closed_set_ok": true,
+    "mean_abs_z": 25.6,
+    "sec": 10.7
+   }
+  }
+ ],
+ "details": {
+  "quality": {
+   "psnr_db": 44.425431,
+   "ssim": 0.994118
+  },
+  "size_ratio": 1.25,
+  "t_integrity_s": 3.34,
+  "chip_video": {
+   "detected": true,
+   "content_id": 237132840,
+   "mean_abs_z": 51.26,
+   "frames": 360,
+   "closed_set": {
+    "id": 237132840,
+    "accepted": true,
+    "score": 5535.6,
+    "threshold": 431.4,
+    "sigma_null": 10.82
+   }
+  },
+  "t_chip_decode_s": 8.53,
+  "independent": {
+   "video": {
+    "detected": true,
+    "version": 1,
+    "content_id": 237132840,
+    "frames": 360
+   },
+   "audio": {
+    "detected": true,
+    "content_id": 237132840,
+    "valid_hypotheses": 2,
+    "ids": [
+     237132840
+    ]
+   }
+  },
+  "t_independent_s": 8.4,
+  "chip_audio": {
+   "detected": true,
+   "content_id": 237132840,
+   "mean_abs_z": 4.75,
+   "lag_samples": 0,
+   "route": "plain"
+  },
+  "t_chip_audio_s": 1.98,
+  "negative_control_chip": {
+   "detected": false,
+   "content_id": null,
+   "mean_abs_z": 2.87,
+   "frames": 360,
+   "closed_set": {
+    "id": 45450022,
+    "accepted": false,
+    "score": 57.8,
+    "threshold": 206.4,
+    "sigma_null": 5.18
+   }
+  },
+  "negative_control_independent": {
+   "video": {
+    "detected": false,
+    "version": 15,
+    "content_id": null,
+    "frames": 360
+   },
+   "audio": null
+  },
+  "t_negative_control_s": 12.28,
+  "robustness": {
+   "x264_crf33": {
+    "detected": true,
+    "id_ok": true,
+    "closed_set_ok": true,
+    "mean_abs_z": 21.12,
+    "sec": 10.9
+   },
+   "scale75_crf28": {
+    "detected": true,
+    "id_ok": true,
+    "closed_set_ok": true,
+    "mean_abs_z": 25.6,
+    "sec": 10.7
+   }
+  }
+ },
+ "timings": {
+  "analyse_s": 0.98,
+  "embed_s": 36.13,
+  "verify_s": 56.13,
+  "total_s": 93.31,
+  "wall_s": 93.31
+ },
+ "output": {
+  "file": "t12_marked.mp4",
+  "sha256": "ccd71bd4e7d2c010f132a5bac44fb5aaa24ae281434e9d3a26e150d5d7ac7797",
+  "size_bytes": 7899109,
+  "size_ratio_vs_source": 1.25
+ },
+ "limits": [
+  "Local laboratory evidence only (H0-H2): the marker was embedded and read back by local decoders.",
+  "Nothing here shows that Instagram/Meta reads, ingests, or ranks on the marker (H3-H5 untested); a local decode is not platform recognition.",
+  "The Target Profile is stored as metadata and checked for consistency; it does not change the marker or the payload.",
+  "Platform re-encoding is unknown: robustness proxies (if requested) are local ffmpeg re-encodes, not Instagram's pipeline.",
+  "Perceptual impact is unmeasured on humans (PSNR/SSIM are sanity guards); the human viewing test remains a separate stage."
+ ]
+}

@@ -32,3 +32,6 @@ No H3–H5 evidence · no human perception result · generic ffmpeg ≠ Instagra
 
 ## Resume commands
 `python3 -m pytest -q tests` · experiments: `cd experiments/EXP-0NN-*/ && python3 run.py [--workers N] && python3 analyze.py` (corpus in `$REELMIND_CORPUS_DIR`, default `/tmp/corpus`, audio hosts in `/tmp/aud_corpus*`; none of it is in the repo; EXP-042 builds `/tmp/exp042` for EXP-043/046/050/051; EXP-052 builds `/tmp/exp052`). Environment: Python 3.13, numpy, ffmpeg 6.1.1, 4 CPUs, no GPU/scipy/cv2/torch.
+
+## Update 2026-12-13 (overnight engineering phase) — read `docs/OVERNIGHT_ENGINEERING_REPORT.md`
+Branch `claude/reelmind-engineering-hardening-1797137622` (local only, not pushed): rotation/input-error fixes, speed/memory work (EXP-053, byte-identical output), **REELMIND PROFILE COMPILER** (`python3 -m reelmind_chip profile …`, `docs/PROFILE_COMPILER.md`), workspace chip lock re-issued deliberately. Tests: 137 passed (`python3 -m pytest -q tests`, ≈ 3.5 min). Backups: tags `backup/before-overnight-hardening`, `backup/chip-before-workspace`. Evidence stage unchanged (H0–H2).

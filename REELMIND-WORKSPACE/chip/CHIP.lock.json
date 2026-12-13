@@ -1,6 +1,6 @@
 {
- "branch": "claude/reelmind-workspace-1797129322",
- "commit": "c246c1d8b96010cc9606a75b565341037e4842ae",
+ "branch": "claude/reelmind-engineering-hardening-1797137622",
+ "commit": "66a01f6f208a0dca8dbc7a30a09cef40ddda573d",
  "files": [
   {
    "path": "reelmind_chip/__init__.py",
@@ -8,7 +8,7 @@
   },
   {
    "path": "reelmind_chip/__main__.py",
-   "sha256": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3"
+   "sha256": "996a7201590a5dd90afe0869b930e2e67d11a678aa6826dc02e48895f5977245"
   },
   {
    "path": "reelmind_chip/audio_codecs.py",
@@ -28,7 +28,7 @@
   },
   {
    "path": "reelmind_chip/cli.py",
-   "sha256": "c763fa2d461bcba6dc4a50c5c73ca4268cf8baa6e1cb3ef48d2f3ea363d9b8d2"
+   "sha256": "684664530e964998fad9630f21b1ed9d748ddc01f1b675fb750f92a7b219884a"
   },
   {
    "path": "reelmind_chip/closed_set.py",
@@ -40,7 +40,7 @@
   },
   {
    "path": "reelmind_chip/detector.py",
-   "sha256": "7e3b14fa43eec27c7232857991834f017b4f009318d78d54e90f4aa0ab9c60a0"
+   "sha256": "e76b6df714546417cbf290e5b14fda57245aec95dc33306519407aca8e6d50b1"
   },
   {
    "path": "reelmind_chip/embedder.py",
@@ -56,11 +56,15 @@
   },
   {
    "path": "reelmind_chip/geometry.py",
-   "sha256": "0502d9e24955899b5d02b76583dbd331f19fdf3308738a617efe3cec15400e23"
+   "sha256": "fb7facdd8790991ab5d4a175b06de16b234eb2d6044379afcfd1e4b4be210a54"
   },
   {
    "path": "reelmind_chip/geometry_tile.py",
    "sha256": "f2a34d2e32938ba8f0361cf972341aafa2f508bef8e91c9194ba8821e1cda9f5"
+  },
+  {
+   "path": "reelmind_chip/independent_check.py",
+   "sha256": "4b4ea971e10be10484fb1f31bd9f456fd579b9b621366421151d4a9996afa02a"
   },
   {
    "path": "reelmind_chip/informed.py",
@@ -84,7 +88,11 @@
   },
   {
    "path": "reelmind_chip/pipeline.py",
-   "sha256": "824d9f7e9fda4320516ed7a6f032b00901d0c322601b042118239d894d953bc8"
+   "sha256": "123c27b9426dae54f263ded7404d9b2315a4008158af43b2ed50b9ed823a20ae"
+  },
+  {
+   "path": "reelmind_chip/profile_compiler.py",
+   "sha256": "255789d69a45cabb941c62cce6f05cdbefaab4d1276956ff26dc63a1dc5af0b9"
   },
   {
    "path": "reelmind_chip/registry.py",
@@ -99,6 +107,10 @@
    "sha256": "a2fad4e475758ecc7856cb91e12599103c104c58cf90f1c542d26ab9acba153d"
   },
   {
+   "path": "reelmind_chip/target_profile.py",
+   "sha256": "f01ab422f7a626cf28000f05f7ba1f6f747aa4e6335460fb1995b1793a15cc12"
+  },
+  {
    "path": "reelmind_chip/transforms.py",
    "sha256": "f00dd60718e9d3dadc834c695cbe727626aff50a83fe182f3802e6b01bbe4ab0"
   },
@@ -108,8 +120,13 @@
   },
   {
    "path": "reelmind_chip/video_io.py",
-   "sha256": "c40a8c93beb87af553ba39a42fd737844fc30f7e6959d13a0042bd7011aa9e24"
+   "sha256": "7f997deb221ef5fa1c978eb7b50d191a6c70529a828b9f300be25a3344544dbb"
   }
  ],
- "locked": "2026-12-13T02:40:16Z"
+ "locked": "2026-12-13T05:21:59Z",
+ "previous": {
+  "commit": "c246c1d8b96010cc9606a75b565341037e4842ae",
+  "file": "CHIP.lock.c246c1d.json",
+  "locked": "2026-12-13T02:40:16Z"
+ }
 }

@@ -1,0 +1,555 @@
+{
+ "schema": "reelmind.job-profile.v1",
+ "job_id": "RM-20261213-052208-043c",
+ "content_id": 237132840,
+ "status": "verified",
+ "created_at": "2026-12-13T05:22:08Z",
+ "updated_at": "2026-12-13T05:23:40Z",
+ "encoder": {
+  "chip_version": "0.1.0",
+  "chip_files": 30,
+  "chip_sha256": "0d152bd58fd93c52a32893fe512c677dd049f25c5d9056594649c71256283e08",
+  "python": "3.13.18",
+  "git_commit": "66a01f6f208a0dca8dbc7a30a09cef40ddda573d",
+  "git_dirty": false,
+  "numpy": "2.5.3",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+ },
+ "key": {
+  "fingerprint": "c3ca0c3d",
+  "note": "fingerprint only; the key itself is never stored"
+ },
+ "video": {
+  "file": "t12.mp4",
+  "sha256": "0673bfab7d292d19622219561c5d8b558b9816ad68fea4a576cab4cae430b1f9",
+  "facts": {
+   "width": 720,
+   "height": 1280,
+   "stored_width": 720,
+   "stored_height": 1280,
+   "rotation": 0,
+   "fps": 30.0,
+   "r_fps": 30.0,
+   "vfr": false,
+   "codec": "h264",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "video_bitrate": 4133441,
+   "duration": 12.0,
+   "size_bytes": 6318888,
+   "container": "mov,mp4,m4a,3gp,3g2,mj2",
+   "frames": 360,
+   "aspect": "9:16",
+   "orientation": "portrait",
+   "frame_size_multiple_of_8": true,
+   "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 1,
+    "bit_rate": 69304,
+    "duration": 12.0
+   }
+  }
+ },
+ "target_profile": {
+  "file": "target_profile.example.json",
+  "sha256": "27c9a4b001af435a7bd1591d3a2a946ea910205ebdb27516d0ebeda4234a339b",
+  "answers": {
+   "gender": [
+    "any"
+   ],
+   "age": [
+    "18-24",
+    "25-34"
+   ],
+   "geo": [
+    "ru",
+    "kz"
+   ],
+   "geo_text": "Москва, Санкт-Петербург, Алма-Ата",
+   "language": [
+    "ru"
+   ],
+   "language_text": "",
+   "topics": [
+    "tech_ai",
+    "education"
+   ],
+   "topics_text": "Как устроена видеотехника: кодеки, сжатие, цветовые полосы",
+   "goals": [
+    "views",
+    "retention",
+    "saves"
+   ],
+   "main_goal": "retention",
+   "description": "ВЫМЫШЛЕННЫЙ ПРИМЕР для проверки техпроцесса: синтетический вертикальный ролик (цветные полосы, бегущая диагональ, таймкод) со звуковой дорожкой. Содержательного сообщения нет; профиль показывает формат заполнения анкеты.",
+   "extra": "Пример, не реальное задание. Аудитория выдумана; ролик вертикальный, звук есть."
+  },
+  "manual_comments": {
+   "geo_text": "Москва, Санкт-Петербург, Алма-Ата",
+   "topics_text": "Как устроена видеотехника: кодеки, сжатие, цветовые полосы",
+   "main_goal": "retention",
+   "description": "ВЫМЫШЛЕННЫЙ ПРИМЕР для проверки техпроцесса: синтетический вертикальный ролик (цветные полосы, бегущая диагональ, таймкод) со звуковой дорожкой. Содержательного сообщения нет; профиль показывает формат заполнения анкеты.",
+   "extra": "Пример, не реальное задание. Аудитория выдумана; ролик вертикальный, звук есть."
+  },
+  "validation": {
+   "errors": [],
+   "conflicts": [],
+   "warnings": []
+  },
+  "conflicts_acknowledged": false
+ },
+ "chip_config": {
+  "video": {
+   "method": "ss",
+   "strength": 8.0,
+   "floor": 0.05,
+   "n_pos": 10,
+   "band": "mid",
+   "fec": "rate-1/2 K=7 soft Viterbi",
+   "payload": "v1 48 bit = 4 bit version | 28 bit content id | CRC-16 (unchanged)"
+  },
+  "prepare": null,
+  "canvas": [
+   720,
+   1280
+  ],
+  "audio": {
+   "enabled": true,
+   "mode": "auto",
+   "db": "auto (closed-loop on the first 14 s; may refuse an UNSUITABLE host)",
+   "codec_out": "aac 128k",
+   "reason": "audio present and long enough"
+  },
+  "pilots": {
+   "enabled": false,
+   "reason": "off (opt-in: pilots cost visibility proxy and file size)"
+  },
+  "export": {
+   "container": "mp4 (+faststart)",
+   "video_codec": "libx264",
+   "crf": 18,
+   "preset": "medium",
+   "pix_fmt": "yuv420p",
+   "audio": "aac 128k (marked)"
+  },
+  "workers": null,
+  "verification": {
+   "robustness_proxies": [
+    "x264_crf33",
+    "scale75_crf28"
+   ]
+  }
+ },
+ "decisions": [
+  {
+   "param": "video.strength/floor",
+   "value": [
+    8.0,
+    0.05
+   ],
+   "rule": "chip defaults unless overridden on the command line",
+   "evidence": "cli.DEFAULT; docs/MARKER_SPECIFICATION.md"
+  },
+  {
+   "param": "audio",
+   "value": {
+    "enabled": true,
+    "mode": "auto",
+    "db": "auto (closed-loop on the first 14 s; may refuse an UNSUITABLE host)",
+    "codec_out": "aac 128k",
+    "reason": "audio present and long enough"
+   },
+   "rule": "audio marker only when >= 10.4 s of audio exists (otherwise cli raises)",
+   "evidence": "EXP-034/036/040; cli._mux_marked_audio"
+  },
+  {
+   "param": "pilots",
+   "value": {
+    "enabled": false,
+    "reason": "off (opt-in: pilots cost visibility proxy and file size)"
+   },
+   "rule": "pilots are opt-in; auto picks the measured amplitude for the clip length",
+   "evidence": "EXP-043/046/048; unvalidated visibility proxy"
+  },
+  {
+   "param": "export",
+   "value": {
+    "container": "mp4 (+faststart)",
+    "video_codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p",
+    "audio": "aac 128k (marked)"
+   },
+   "rule": "encoder defaults (video_io.write_video)",
+   "evidence": "crf 18 is the chip's default; a lower crf costs size, a higher one weakens the marker"
+  },
+  {
+   "param": "target_profile -> marker",
+   "value": null,
+   "rule": "no rule: no experiment links audience answers to any marker parameter, so none is applied",
+   "evidence": "the profile is stored as metadata and used for validation only; the 28-bit id is linked to it via registry.json, not via the payload"
+  }
+ ],
+ "success_criteria": {
+  "required": [
+   "source file unchanged (sha256)",
+   "output decodable with the same size, frame count, duration",
+   "audio stream present when the source has one",
+   "chip blind decode: CRC-16 ok, version 1, content id == job content id",
+   "chip closed-set identification accepts the job id",
+   "clean-room independent decoder recovers the same id",
+   "negative control: the unmarked source is NOT detected (chip and independent)",
+   "audio marker recovered by the chip and by the independent decoder"
+  ],
+  "guards": {
+   "min_psnr_db": 35.0,
+   "min_ssim": 0.95,
+   "max_size_ratio_warn": 3.0,
+   "duration_tolerance_s": 0.25
+  },
+  "level": "local lab, evidence stage H0-H2 only"
+ },
+ "marker_link": {
+  "registry": "../registry.json",
+  "key": "237132840",
+  "note": "the payload carries only version + 28-bit content id + CRC; the profile is linked to it through registry.json"
+ },
+ "timeline": [
+  {
+   "t": "2026-12-13T05:22:08Z",
+   "status": "created"
+  },
+  {
+   "t": "2026-12-13T05:22:08Z",
+   "status": "embedding"
+  },
+  {
+   "t": "2026-12-13T05:22:44Z",
+   "status": "verifying"
+  },
+  {
+   "t": "2026-12-13T05:23:40Z",
+   "status": "verified"
+  }
+ ],
+ "limits": [
+  "Local laboratory evidence only (H0-H2): the marker was embedded and read back by local decoders.",
+  "Nothing here shows that Instagram/Meta reads, ingests, or ranks on the marker (H3-H5 untested); a local decode is not platform recognition.",
+  "The Target Profile is stored as metadata and checked for consistency; it does not change the marker or the payload.",
+  "Platform re-encoding is unknown: robustness proxies (if requested) are local ffmpeg re-encodes, not Instagram's pipeline.",
+  "Perceptual impact is unmeasured on humans (PSNR/SSIM are sanity guards); the human viewing test remains a separate stage."
+ ],
+ "embed_result": {
+  "params": "ss-s8-p10-m-static-fec",
+  "content_id": 237132840,
+  "audio_db": -20.0,
+  "pilots": 0.0,
+  "audio_autotune": {
+   "lowest_passing_db": -24.0,
+   "margin_db": 4.0,
+   "floor_db": -48.0
+  }
+ },
+ "output": {
+  "file": "t12_marked.mp4",
+  "sha256": "ccd71bd4e7d2c010f132a5bac44fb5aaa24ae281434e9d3a26e150d5d7ac7797",
+  "size_bytes": 7899109,
+  "size_ratio_vs_source": 1.25
+ },
+ "timings": {
+  "analyse_s": 0.98,
+  "embed_s": 36.13,
+  "verify_s": 56.13,
+  "total_s": 93.31
+ },
+ "verification": {
+  "checks": [
+   {
+    "name": "source_file_unchanged",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "sha256": "0673bfab7d292d19622219561c5d8b558b9816ad68fea4a576cab4cae430b1f9"
+    }
+   },
+   {
+    "name": "output_decodable",
+    "ok": true,
+    "required": true,
+    "detail": "720x1280, 360 frames, 12.00 s"
+   },
+   {
+    "name": "frame_size_preserved",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "output": [
+      720,
+      1280
+     ],
+     "expected": [
+      720,
+      1280
+     ]
+    }
+   },
+   {
+    "name": "frame_count_preserved",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "output": 360,
+     "source": 360
+    }
+   },
+   {
+    "name": "duration_preserved",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "output_s": 12.0,
+     "source_s": 12.0
+    }
+   },
+   {
+    "name": "audio_stream_present",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "source": "aac",
+     "output": "aac"
+    }
+   },
+   {
+    "name": "audio_duration_preserved",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "output_s": 11.989,
+     "source_s": 12.0
+    }
+   },
+   {
+    "name": "quality_psnr",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "psnr_db": 44.425431,
+     "min": 35.0
+    }
+   },
+   {
+    "name": "quality_ssim",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "ssim": 0.994118,
+     "min": 0.95
+    }
+   },
+   {
+    "name": "size_ratio",
+    "ok": true,
+    "required": false,
+    "detail": {
+     "output_over_source": 1.25,
+     "warn_above": 3.0
+    }
+   },
+   {
+    "name": "chip_blind_decode",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "content_id": 237132840,
+     "mean_abs_z": 51.26
+    }
+   },
+   {
+    "name": "chip_payload_crc_and_id",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "decoded": 237132840,
+     "job": 237132840,
+     "crc": "checked inside the decoder (CRC-16 + version)"
+    }
+   },
+   {
+    "name": "chip_closed_set",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "id": 237132840,
+     "accepted": true,
+     "score": 5535.6,
+     "threshold": 431.4
+    }
+   },
+   {
+    "name": "independent_video_decode",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "detected": true,
+     "content_id": 237132840,
+     "job": 237132840,
+     "decoder": "clean-room (EXP-041b)"
+    }
+   },
+   {
+    "name": "independent_audio_decode",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "detected": true,
+     "content_id": 237132840,
+     "job": 237132840
+    }
+   },
+   {
+    "name": "chip_audio_decode",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "detected": true,
+     "content_id": 237132840,
+     "mean_abs_z": 4.75
+    }
+   },
+   {
+    "name": "negative_control_chip",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "detected": false,
+     "closed_set_accepted": false
+    }
+   },
+   {
+    "name": "negative_control_independent",
+    "ok": true,
+    "required": true,
+    "detail": {
+     "detected": false,
+     "version": 15,
+     "content_id": null,
+     "frames": 360
+    }
+   },
+   {
+    "name": "robustness_x264_crf33",
+    "ok": true,
+    "required": false,
+    "detail": {
+     "detected": true,
+     "id_ok": true,
+     "closed_set_ok": true,
+     "mean_abs_z": 21.12,
+     "sec": 10.9
+    }
+   },
+   {
+    "name": "robustness_scale75_crf28",
+    "ok": true,
+    "required": false,
+    "detail": {
+     "detected": true,
+     "id_ok": true,
+     "closed_set_ok": true,
+     "mean_abs_z": 25.6,
+     "sec": 10.7
+    }
+   }
+  ],
+  "details": {
+   "quality": {
+    "psnr_db": 44.425431,
+    "ssim": 0.994118
+   },
+   "size_ratio": 1.25,
+   "t_integrity_s": 3.34,
+   "chip_video": {
+    "detected": true,
+    "content_id": 237132840,
+    "mean_abs_z": 51.26,
+    "frames": 360,
+    "closed_set": {
+     "id": 237132840,
+     "accepted": true,
+     "score": 5535.6,
+     "threshold": 431.4,
+     "sigma_null": 10.82
+    }
+   },
+   "t_chip_decode_s": 8.53,
+   "independent": {
+    "video": {
+     "detected": true,
+     "version": 1,
+     "content_id": 237132840,
+     "frames": 360
+    },
+    "audio": {
+     "detected": true,
+     "content_id": 237132840,
+     "valid_hypotheses": 2,
+     "ids": [
+      237132840
+     ]
+    }
+   },
+   "t_independent_s": 8.4,
+   "chip_audio": {
+    "detected": true,
+    "content_id": 237132840,
+    "mean_abs_z": 4.75,
+    "lag_samples": 0,
+    "route": "plain"
+   },
+   "t_chip_audio_s": 1.98,
+   "negative_control_chip": {
+    "detected": false,
+    "content_id": null,
+    "mean_abs_z": 2.87,
+    "frames": 360,
+    "closed_set": {
+     "id": 45450022,
+     "accepted": false,
+     "score": 57.8,
+     "threshold": 206.4,
+     "sigma_null": 5.18
+    }
+   },
+   "negative_control_independent": {
+    "video": {
+     "detected": false,
+     "version": 15,
+     "content_id": null,
+     "frames": 360
+    },
+    "audio": null
+   },
+   "t_negative_control_s": 12.28,
+   "robustness": {
+    "x264_crf33": {
+     "detected": true,
+     "id_ok": true,
+     "closed_set_ok": true,
+     "mean_abs_z": 21.12,
+     "sec": 10.9
+    },
+    "scale75_crf28": {
+     "detected": true,
+     "id_ok": true,
+     "closed_set_ok": true,
+     "mean_abs_z": 25.6,
+     "sec": 10.7
+    }
+   }
+  },
+  "passed": true
+ }
+}
