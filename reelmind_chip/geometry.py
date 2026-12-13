@@ -5,6 +5,7 @@ frequency-domain matrix B), refines B and the pilots' complex amplitudes by dire
 phases, and finally resamples every received frame back onto the canonical canvas, where the ordinary block-DCT decoder runs.
 Model: received coordinate x' = A x + t (x canonical, x' received, pixel units), pilot frequencies transform as g = B f with B = A^{-T}.
 Everything is numpy. This is a lab prototype; no claim about any platform's processing."""
+import functools
 import hashlib
 from dataclasses import dataclass
 import numpy as np
@@ -36,14 +37,23 @@ def pilot_constellation(key, K=8, rmin=0.075, rmax=0.26, min_sep=0.03, axis_guar
 
 
 def pilot_image(shape, key, amp, K=8, band=(0.075, 0.26)):
-    """Sum of K cosines of amplitude `amp` (luma levels, before any gate); shape = (h, w)."""
+    """Sum of K cosines of amplitude `amp` (luma levels, before any gate); shape = (h, w).
+    The image does not depend on the frame, only on (shape, key, amp, K, band), so it is computed once and reused for every frame of a clip
+    (speed-up only; the values are bit-identical to the uncached computation). The returned array is READ-ONLY: copy before modifying."""
+    return _pilot_image_cached((int(shape[0]), int(shape[1])), str(key), float(amp), int(K), (float(band[0]), float(band[1])))
+
+
+@functools.lru_cache(maxsize=4)
+def _pilot_image_cached(shape, key, amp, K, band):
     h, w = shape
     f, phi = pilot_constellation(key, K, band[0], band[1])
     x = np.arange(w, dtype=np.float64); y = np.arange(h, dtype=np.float64)
     out = np.zeros((h, w), dtype=np.float64)
     for (fx, fy), ph in zip(f, phi):
         out += np.cos(2 * np.pi * fy * y[:, None] + 2 * np.pi * fx * x[None, :] + ph)
-    return (amp * out).astype(np.float32)
+    img = (amp * out).astype(np.float32)
+    img.setflags(write=False)
+    return img
 
 
 def activity_gate(y, floor=0.15, win=16, ref=6.0, cap=2.0):

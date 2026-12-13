@@ -1,4 +1,5 @@
 """Small shared helpers for experiments: decode a received file with several detector variants in one pass."""
+import itertools
 import numpy as np
 from . import video_io, metrics
 from .detector import Detector
@@ -38,12 +39,13 @@ def decode_aligned(path, p, canvas=None, search_frames=3, max_shift=3, true_bits
     info = video_io.probe(path)
     W, H = canvas or (info["width"], info["height"])
     scale = None if (info["width"], info["height"]) == (W, H) else (W, H)
-    frames = [y for y, _, _ in video_io.read_frames(path, scale_to=scale)]
-    if not frames:
+    stream = (y for y, _, _ in video_io.read_frames(path, scale_to=scale))       # streamed: only the first `search_frames` frames are held (was: every frame of the file)
+    head = list(itertools.islice(stream, search_frames))
+    if not head:
         raise RuntimeError("no frames decoded")
-    phase, shift = search_alignment(p, frames[:search_frames], max_shift=max_shift, signed=True)
+    phase, shift = search_alignment(p, head, max_shift=max_shift, signed=True)
     d = Detector(p)
-    for i, y in enumerate(frames):
+    for i, y in enumerate(itertools.chain(head, stream)):
         d.update(y, i, phase, shift)
     r = d.result()
     row = {"detected": r.detected, "mean_abs_z": round(r.mean_abs_z, 3), "phase": phase, "shift": shift}
@@ -74,6 +76,8 @@ def decode_closed_set(path, p, canvas, ids, n_decoy_keys=8, alpha=1e-3, extra_nu
     out = cs.identify(zs[0], cb, ids, alpha, sigma)
     out["sigma_null"] = sigma
     out["z"] = [round(float(v), 2) for v in zs[0]]
+    r0 = dets[0].result()                                # the true-key detector IS the ordinary blind detector (same Params, same frames): callers need not decode again
+    out["blind"] = {"detected": r0.detected, "content_id": int(r0.content_id) if r0.detected else None, "mean_abs_z": float(r0.mean_abs_z), "frames": r0.n_frames}
     thr = out["threshold"]
     out["null_accepts"] = int(sum(1 for z in zs[1 + n_decoy_keys:] if float((cb @ np.asarray(z, dtype=np.float32)).max()) > thr))
     out["null_tests"] = extra_null_keys
@@ -90,33 +94,46 @@ def decode_geometric(path, p, canvas, ids=None, K=8, sync_frames=30, n_decoy_key
     from . import geometry as G, geometry_tile as GT, closed_set as cs
     W, H = canvas
     info = video_io.probe(path)
-    frames = [y for y, _, _ in video_io.read_frames(path)]
-    if not frames:
+    # Memory: the file is never held whole (was a list of every luma frame: ~2 MB per 1080x1920 frame). Pass 1 counts the frames, pass 2 keeps only the
+    # frames the synchronisation needs (the sync-frame mean is accumulated on the fly), pass 3 streams every frame through the detectors.
+    n_frames = sum(1 for _ in video_io.read_frames(path))
+    if n_frames == 0:
         raise RuntimeError("no frames decoded")
-    idx = np.linspace(0, len(frames) - 1, min(sync_frames, len(frames))).astype(int)
-    mf, _ = G.mean_frame([frames[i] for i in idx])
+    idx = np.linspace(0, n_frames - 1, min(sync_frames, n_frames)).astype(int)
+    sidx = np.linspace(0, n_frames - 1, min(4, n_frames)).astype(int)
+    want_idx, keep_idx = set(int(i) for i in idx), set(int(i) for i in sidx) | {0}
+    kept = {}
+
+    def _sync_stream():
+        for i, (y, _, _) in enumerate(video_io.read_frames(path)):
+            if i in keep_idx:
+                kept[i] = y
+            if i in want_idx:
+                yield y
+    mf, _ = G.mean_frame(_sync_stream())
+    frame0_shape = kept[0].shape
     est = G.estimate(mf, p.key, canvas, K, band=band) if method == "pilot" else GT.estimate_tile(mf, p)
     out = {"sync": est is not None}
     if est is None:
         return out
     cands = est.get("cands", [est])
     if len(cands) > 1:                                   # choose among the geometric hypotheses with the payload statistic itself (a handful of frames)
-        sidx = np.linspace(0, len(frames) - 1, min(4, len(frames))).astype(int)
         best = None
         for c in cands:
-            rs_c = G.Resampler(c["A"], c["t"], (H, W), frames[0].shape)
+            rs_c = G.Resampler(c["A"], c["t"], (H, W), frame0_shape)
             dd = Detector(p)
             for i in sidx:
-                dd.update(rs_c.apply(frames[i]), int(i))
+                dd.update(rs_c.apply(kept[int(i)]), int(i))
             sc_ = dd.result().mean_abs_z
             if best is None or sc_ > best[0]:
                 best = (sc_, c)
         est = {**est, **best[1]}
         out["n_cands"] = len(cands)
-    rs = G.Resampler(est["A"], est["t"], (H, W), frames[0].shape)
+    rs = G.Resampler(est["A"], est["t"], (H, W), frame0_shape)
     keys = [p.key] + [f"{p.key}|decoy{i}" for i in range(n_decoy_keys + extra_null_keys)] if ids is not None else [p.key]
     dets = [Detector(replace(p, key=k)) for k in keys]
-    for i, y in enumerate(frames):
+    del kept
+    for i, (y, _, _) in enumerate(video_io.read_frames(path)):
         coefs = dets[0].coefs_for(rs.apply(y))
         for d in dets:
             d.update_coefs(coefs, i)

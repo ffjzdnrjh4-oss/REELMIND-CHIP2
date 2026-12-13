@@ -54,7 +54,8 @@ class Detector:
         idx, sg, dither = lay.bit_idx[sl], lay.signs[sl], lay.dither[sl]
         stat = np.zeros((nby, nbx), dtype=np.float64)
         if p.method == "ss":
-            e = np.zeros((nby, nbx), dtype=np.float64)
+            need_e = self.weighting == "inv_e"                 # block energy is only used by the inv_e weighting (was computed, then discarded, for every detector)
+            e = np.zeros((nby, nbx), dtype=np.float64) if need_e else None
             mk = None
             if self.weighting.startswith("mask:"):
                 from .perceptual import watson_mask
@@ -62,7 +63,8 @@ class Detector:
             for j, (u, v) in enumerate(positions(p)):
                 w = 1.0 if mk is None else mk[:, :, u, v]
                 stat += sg[:, :, j] * coefs[:, :, u, v] * w
-                e += coefs[:, :, u, v].astype(np.float64) ** 2
+                if need_e:
+                    e += coefs[:, :, u, v].astype(np.float64) ** 2
             stat *= lay.tsign(frame_idx)
             if self.weighting == "inv_e":
                 stat = stat / (e + e.mean() + 1e-9)

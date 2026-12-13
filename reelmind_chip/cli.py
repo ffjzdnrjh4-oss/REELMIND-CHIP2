@@ -1,7 +1,7 @@
 """Command line: python -m reelmind_chip {embed,detect,preflight} ...
 Operating defaults = the measured candidate (SS, FEC, alpha 8). Defaults are NOT a platform claim: see docs/VALIDATION_REPORT.md
 and experiments/*/REPORT.md for what was and was not tested."""
-import argparse, json, os, tempfile
+import argparse, json, os, sys, tempfile
 import numpy as np
 from . import payload, video_io, transforms, fec
 from .spec import Params
@@ -97,11 +97,50 @@ def _embed_luma(y, i, bits, p, key, pilots, pilot_k):
     return out
 
 
-def embed(src, dst, key, content_id, strength, floor, start=None, duration=None, crf=18, n_pos=10, band="mid", audio_db=None, pilots=0.0, pilot_k=12):
+def _default_workers():
+    """Frame-level worker threads for the encoder (frames are independent; numpy releases the GIL). REELMIND_WORKERS overrides; 1 = serial."""
+    env = os.environ.get("REELMIND_WORKERS")
+    if env:
+        try:
+            return max(1, int(env))
+        except ValueError:
+            raise SystemExit(f"REELMIND_WORKERS must be an integer, got {env!r}")
+    return max(1, min(4, os.cpu_count() or 1))
+
+
+def _ordered_map(fn, items, workers=None):
+    """Like map(), but runs fn on up to `workers` threads while keeping the ORDER of the results and bounding the number of frames in flight
+    (memory stays O(workers) frames). workers=1 runs serially in the calling thread. Results are identical to the serial map."""
+    workers = _default_workers() if workers is None else max(1, int(workers))
+    if workers == 1:
+        for it in items:
+            yield fn(it)
+        return
+    from collections import deque
+    from concurrent.futures import ThreadPoolExecutor
+    window = workers * 2
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        pending = deque()
+        try:
+            for it in items:
+                pending.append(ex.submit(fn, it))
+                if len(pending) >= window:
+                    yield pending.popleft().result()
+            while pending:
+                yield pending.popleft().result()
+        finally:
+            for f in pending:
+                f.cancel()
+
+
+def embed(src, dst, key, content_id, strength, floor, start=None, duration=None, crf=18, n_pos=10, band="mid", audio_db=None, pilots=0.0, pilot_k=12, workers=None):
     info = video_io.probe(src)
     p = _params(info, key, strength, floor, n_pos, band)
     bits = payload.pack(content_id)
-    frames = ((_embed_luma(y, i, bits, p, key, pilots, pilot_k), u, v) for i, (y, u, v) in enumerate(video_io.read_frames(src, start, duration)))
+    def _one(item):
+        i, (y, u, v) = item
+        return _embed_luma(y, i, bits, p, key, pilots, pilot_k), u, v
+    frames = _ordered_map(_one, enumerate(video_io.read_frames(src, start, duration)), workers)
     if audio_db is not None:
         if not info["audio"]:
             raise SystemExit("--audio-db needs a source with an audio stream")
@@ -143,8 +182,14 @@ def detect_audio(path, key, rate_scan=False):
 
 
 def _read_ids(path):
-    with open(path, encoding="utf-8") as f:
-        ids = [int(l.split()[0]) for l in f if l.strip() and not l.lstrip().startswith("#")]
+    """--ids FILE: one content id per line (first token; '#' lines are comments). A clear one-line error instead of a traceback for a missing or malformed file."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            ids = [int(l.split()[0]) for l in f if l.strip() and not l.lstrip().startswith("#")]
+    except OSError as e:
+        raise SystemExit(f"--ids: cannot read the id list {path!r}: {e.strerror or e} (it must be a FILE with one content id per line, not a comma list)")
+    except ValueError:
+        raise SystemExit(f"--ids: {path!r} must contain one integer content id per line")
     if not ids:
         raise SystemExit("--ids file is empty")
     return ids
@@ -197,7 +242,8 @@ def detect(path, key, strength, floor, canvas=None, n_pos=10, band="mid", align=
         return res
     if ids is not None:
         r = decode_closed_set(path, p, canvas, ids, 8, 1e-3, 0)
-        d0 = detect(path, key, strength, floor, canvas, n_pos, band, False)
+        b = r["blind"]                      # same detector as the ordinary blind pass: no second read of the file
+        d0 = {"detected": b["detected"], "content_id": b["content_id"], "mean_abs_z": round(b["mean_abs_z"], 2), "frames": b["frames"]}
         d0["closed_set"] = {"id": r["id"], "accepted": bool(r["accepted"]), "score": round(r["score"], 1), "threshold": round(r["threshold"], 1), "sigma_null": round(r["sigma_null"], 2)}
         return d0
     if align:
@@ -333,5 +379,14 @@ def main(argv=None):
     print(json.dumps(res, indent=1))
 
 
+def run(argv=None):
+    """Entry point used by `python -m reelmind_chip`: unusable input is reported in one line with exit code 2 instead of a traceback."""
+    try:
+        return main(argv)
+    except video_io.VideoError as e:
+        print(f"reelmind_chip: error: {e}", file=sys.stderr)
+        return 2
+
+
 if __name__ == "__main__":
-    main()
+    sys.exit(run())
