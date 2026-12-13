@@ -1,0 +1,14 @@
+# User data never goes into the (public) repository: videos, questionnaires, jobs, results, reports, the marker key.
+.secrets/
+.local/
+uploads/*
+profiles/*
+jobs/*
+processed-videos/*
+reports/*
+!uploads/.gitkeep
+!profiles/.gitkeep
+!jobs/.gitkeep
+!processed-videos/.gitkeep
+!reports/.gitkeep
+__pycache__/
