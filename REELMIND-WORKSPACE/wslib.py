@@ -474,7 +474,15 @@ def chip_info(light=False):
         locked = {f["path"]: f["sha256"] for f in lock["files"]}
         cur = {f["path"]: f["sha256"] for f in files}
         changed = sorted([p for p in locked if cur.get(p) != locked[p]] + [p for p in cur if p not in locked])
-    integrity = {"locked_commit": lock["commit"] if lock else None, "changed_files": changed,
+    delta = None                                     # what the last deliberate re-issue of the lock changed (from the archived predecessor lock)
+    prev = (lock or {}).get("previous")
+    prev_lock = read_json(os.path.join(os.path.dirname(CHIP_LOCK), prev["file"])) if prev and prev.get("file") else None
+    if prev_lock:
+        before = {f["path"]: f["sha256"] for f in prev_lock["files"]}
+        now_ = {f["path"]: f["sha256"] for f in files}
+        delta = {"since": prev["commit"], "added": sorted(p for p in now_ if p not in before), "modified": sorted(p for p in now_ if p in before and before[p] != now_[p]),
+                 "removed": sorted(p for p in before if p not in now_)}
+    integrity = {"locked_commit": lock["commit"] if lock else None, "changed_files": changed, "delta": delta,
                  "summary": ("без изменений с момента интеграции (%d файлов, sha256)" % len(files)) if lock and not changed else (f"ИЗМЕНЁН: {len(changed)} файл(ов)" if lock else "lock-файл отсутствует")}
     info = {"name": "REELMIND CHIP", "commit": _git("rev-parse", "HEAD"), "branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
             "dirty_chip_files": [l[3:] for l in _git("status", "--porcelain", "--", "reelmind_chip").splitlines()],
