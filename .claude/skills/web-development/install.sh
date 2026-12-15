@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Run from the repository root. Each command fetches one named skill from
-# its explicit upstream repository and installs it for Claude Code only.
+# Run from the repository root. These commands fetch skills from their
+# explicit upstream maintainers and install them for Claude Code only.
 
 npx skills add anthropics/skills --skill frontend-design -a claude-code
-npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -a claude-code
+npx ui-ux-pro-max-cli init --ai claude
 npx skills add vercel-labs/agent-skills --skill react-best-practices -a claude-code
 npx skills add vercel-labs/agent-skills --skill composition-patterns -a claude-code
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code
